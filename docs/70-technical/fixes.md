@@ -15,8 +15,9 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury hides that warning when Unity 2022.3 is the recommended version
 * The VRCSDK can [lose track of the active upload after switching platforms](https://feedback.vrchat.com/sdk-bug-reports/p/multi-platform-build-does-not-set-vrc-sdkbuilderactivebuildtype-after-the-first) during a multi-platform build
   * VRCFury recognizes the later platform builds so upload-only steps still run
-* The VRCSDK Control Panel [blocks switching tabs during Play Mode](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-the-vrcsdk-panel-doesnt-work-properly-in-play-mode)
-  * VRCFury keeps the tabs usable and shows **Exit Play Mode to Build** on the Builder tab when the SDK has no other build warning to show
+* ~~The VRCSDK Control Panel [blocks switching tabs during Play Mode](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-the-vrcsdk-panel-doesnt-work-properly-in-play-mode)~~
+  * ~~VRCFury keeps the tabs usable and shows **Exit Play Mode to Build** on the Builder tab when the SDK has no other build warning to show~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
 * ~~Having the VRCSDK in a project creates a useless folder called XR in the Assets root~~
   * ~~VRCFury automatically moves the Assets/XR folder into its own temporary package to keep your project clean~~
   * ~~Fixed in VRCSDK 3.10.5~~
@@ -34,18 +35,21 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury detects this condition and shows a useful error message with the icon paths
 * Contact receiver debug values in the VRCSDK inspector do not update during play mode unless something triggers a repaint, such as hovering over the inspector
   * VRCFury keeps those values updating while the receiver inspector is open in play mode
-* The VRCSDK counts default contacts created by Gesture Manager and Av3Emulator, such as finger contacts, toward the avatar's performance rank in Play Mode
-  * VRCFury excludes those contacts from the count while keeping them available for interaction testing
-* The VRCSDK [counts contacts on objects tagged `EditorOnly` or on their children](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-performance-rank-improperly-includes-editoronly-dontsaveinbuild-c), even though those objects are removed from the uploaded avatar
-  * VRCFury excludes those contacts from both the avatar's performance rank and the contact upload limit
-* A contact receiver enabled during Play Mode can [trigger an `IndexOutOfRangeException` before it is ready](https://feedback.vrchat.com/open-beta/p/sdk-3110-beta1-indexoutofrangeexception-thrown-when-reload-domain-is-disabled)
-  * VRCFury delays the receiver's first update until the SDK has registered it
-* On Unity 6, PhysBones and constraints can [flood the Console with `Adding null Transform to TransformAccessArray` warnings](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-physbones-flood-play-mode-console-with-adding-null-transform-to-t)
-  * VRCFury prevents these warnings when the SDK is setting up empty slots
-* Opening an Expression Parameters asset in Unity 6 can [reset custom bit widths and signedness](https://feedback.vrchat.com/unity-6-sdk/p/u6sdk-3110-truncated-unsigned-parameters-arent-saved)
-  * VRCFury preserves those settings when the inspector loads
-* The VRCSDK can [prompt you to import TextMesh Pro Essentials in avatar projects](https://feedback.vrchat.com/unity-6-sdk/p/avatar-6-template-immediately-opens-tmp-importer-prompt)
-  * VRCFury skips the automatic import prompt
+* ~~The VRCSDK [counts contacts on objects tagged `EditorOnly` or on their children](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-performance-rank-improperly-includes-editoronly-dontsaveinbuild-c), even though those objects are removed from the uploaded avatar~~
+  * ~~VRCFury excludes those contacts from both the avatar's performance rank and the contact upload limit~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~A contact receiver enabled during Play Mode can [trigger an `IndexOutOfRangeException` before it is ready](https://feedback.vrchat.com/open-beta/p/sdk-3110-beta1-indexoutofrangeexception-thrown-when-reload-domain-is-disabled)~~
+  * ~~VRCFury delays the receiver's first update until the SDK has registered it~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~On Unity 6, PhysBones and constraints can [flood the Console with `Adding null Transform to TransformAccessArray` warnings](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-physbones-flood-play-mode-console-with-adding-null-transform-to-t)~~
+  * ~~VRCFury prevents these warnings when the SDK is setting up empty slots~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~Opening an Expression Parameters asset in Unity 6 can [reset custom bit widths and signedness](https://feedback.vrchat.com/unity-6-sdk/p/u6sdk-3110-truncated-unsigned-parameters-arent-saved)~~
+  * ~~VRCFury preserves those settings when the inspector loads~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~The VRCSDK can [prompt you to import TextMesh Pro Essentials in avatar projects](https://feedback.vrchat.com/unity-6-sdk/p/avatar-6-template-immediately-opens-tmp-importer-prompt)~~
+  * ~~VRCFury skips the automatic import prompt~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
 * The VRCSDK adds unwanted Undo entries when it synchronizes Gesture and FX layer masks while opening an avatar descriptor or finishing a build
   * VRCFury applies these automatic mask updates without recording them in the Undo history
 * The VRCSDK switches back to the Authentication tab every time you reload scripts
@@ -274,9 +278,6 @@ When VRCFury is present in a project, it applies several fixes to resolve common
 
 ## Av3Emulator
 
-* Older versions of Av3Emulator can make the avatar's Play Mode contact count appear higher by adding default senders such as finger contacts
-  * VRCFury keeps those senders working for interaction testing while excluding them from the SDK's contact counts
-  * [Av3Emulator pull request #231](https://github.com/lyuma/Av3Emulator/pull/231)
 * Av3Emulator's older 200 ms sync default can make compressed expression parameters behave differently on remote clones than they do in VRChat
   * VRCFury changes the older default to 100 ms to match VRChat's usual fast sync rate
   * [Av3Emulator pull request #233](https://github.com/lyuma/Av3Emulator/pull/233)
