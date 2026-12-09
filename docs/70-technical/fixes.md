@@ -35,6 +35,8 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury detects this condition and shows a useful error message with the icon paths
 * Contact receiver debug values in the VRCSDK inspector do not update during play mode unless something triggers a repaint, such as hovering over the inspector
   * VRCFury keeps those values updating while the receiver inspector is open in play mode
+* Edits in several VRCSDK inspectors can revert after reopening Unity, even if you saved the project. [VRChat bug report](https://feedback.vrchat.com/sdk-bug-reports/p/vrc-animator-tracking-control-does-not-save-and-reverts-on-unity-restart)
+  * VRCFury makes Unity save edits to Animator Tracking Control, Animator Locomotion Control, Temporary Pose Space, and Avatar Station settings. It also preserves parameters added through the Expression Parameters inspector.
 * ~~The VRCSDK [counts contacts on objects tagged `EditorOnly` or on their children](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-performance-rank-improperly-includes-editoronly-dontsaveinbuild-c), even though those objects are removed from the uploaded avatar~~
   * ~~VRCFury excludes those contacts from both the avatar's performance rank and the contact upload limit~~
   * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
@@ -135,8 +137,8 @@ When VRCFury is present in a project, it applies several fixes to resolve common
 * ~~The VRCSDK collider editor doesn't mirror offsets properly if the avatar is not at `x=0`~~
   * ~~VRCFury patches the mirroring logic so colliders mirror properly across the avatar origin~~
   * ~~Fixed in VRCSDK 3.10.5~~
-* ~~[Overlapping contacts can fail to register](https://feedback.vrchat.com/bug-reports/p/overlapping-on-load-receivers-are-still-broken) when the avatar loads or changes scale~~
-  * ~~VRCFury briefly disables receivers so existing overlaps can register when they turn back on~~
+* ~~In Unity Play Mode with older SDKs, [overlapping contacts can stop reporting](https://feedback.vrchat.com/bug-reports/p/overlapping-on-load-receivers-are-still-broken) when a receiver is disabled and reenabled in the same frame~~
+  * ~~VRCFury restores existing overlaps on SDK versions before 3.11.0-beta.1~~
   * ~~Fixed by [VRChat 2026.4.2 open beta, build 1952](https://docs.vrchat.com/docs/vrchat-202642-open-beta)~~
 
 ## VRCSDK (Worlds)
