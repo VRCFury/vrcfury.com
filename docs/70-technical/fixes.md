@@ -15,6 +15,9 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury hides that warning when Unity 2022.3 is the recommended version
 * The VRCSDK can [lose track of the active upload after switching platforms](https://feedback.vrchat.com/sdk-bug-reports/p/multi-platform-build-does-not-set-vrc-sdkbuilderactivebuildtype-after-the-first) during a multi-platform build
   * VRCFury recognizes the later platform builds so upload-only steps still run
+* On Apple Silicon, Unity can repeatedly warn that it couldn't open `AudioPluginOculusSpatializer` because the VRCSDK includes an Intel-only version of the plugin.
+  * When Unity runs natively on Apple Silicon, VRCFury sets the affected plugin's **Editor CPU** to `x86_64`. This keeps it available to Intel editors and leaves build settings unchanged.
+  * You may still see the warning on the first import, before VRCFury can apply the fix.
 * ~~The VRCSDK Control Panel [blocks switching tabs during Play Mode](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-the-vrcsdk-panel-doesnt-work-properly-in-play-mode)~~
   * ~~VRCFury keeps the tabs usable and shows **Exit Play Mode to Build** on the Builder tab when the SDK has no other build warning to show~~
   * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
@@ -24,6 +27,9 @@ When VRCFury is present in a project, it applies several fixes to resolve common
 * ~~Some versions of the VRCSDK save assets for no useful reason during script reloads~~
   * ~~VRCFury removes that extra save step to reduce unnecessary scene and asset churn~~
   * ~~Fixed in VRCSDK 3.10.5~~
+* ~~Harmony 2.0.5 can fail to apply patches when Unity runs natively on Apple Silicon, preventing other VRCFury fixes from working.~~
+  * ~~VRCFury patches Harmony 2.0.5 in older VRCSDK versions so Unity can run without Rosetta.~~
+  * ~~Fixed in the [VRCSDK 3.11.0 beta for Unity 6](https://vrc-beta-docs.netlify.app/releases/release-3-11-0/#unity-6-support) with the update to Harmony 2.4.3.~~
 
 ## VRCSDK (Avatars)
 
@@ -37,27 +43,10 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury keeps those values updating while the receiver inspector is open in play mode
 * Edits in several VRCSDK inspectors can revert after reopening Unity, even if you saved the project. [VRChat bug report](https://feedback.vrchat.com/sdk-bug-reports/p/vrc-animator-tracking-control-does-not-save-and-reverts-on-unity-restart)
   * VRCFury makes Unity save edits to Animator Tracking Control, Animator Locomotion Control, Temporary Pose Space, and Avatar Station settings. It also preserves parameters added through the Expression Parameters inspector.
-* ~~The VRCSDK [counts contacts on objects tagged `EditorOnly` or on their children](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-performance-rank-improperly-includes-editoronly-dontsaveinbuild-c), even though those objects are removed from the uploaded avatar~~
-  * ~~VRCFury excludes those contacts from both the avatar's performance rank and the contact upload limit~~
-  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
-* ~~A contact receiver enabled during Play Mode can [trigger an `IndexOutOfRangeException` before it is ready](https://feedback.vrchat.com/open-beta/p/sdk-3110-beta1-indexoutofrangeexception-thrown-when-reload-domain-is-disabled)~~
-  * ~~VRCFury delays the receiver's first update until the SDK has registered it~~
-  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
-* ~~On Unity 6, PhysBones and constraints can [flood the Console with `Adding null Transform to TransformAccessArray` warnings](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-physbones-flood-play-mode-console-with-adding-null-transform-to-t)~~
-  * ~~VRCFury prevents these warnings when the SDK is setting up empty slots~~
-  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
-* ~~Opening an Expression Parameters asset in Unity 6 can [reset custom bit widths and signedness](https://feedback.vrchat.com/unity-6-sdk/p/u6sdk-3110-truncated-unsigned-parameters-arent-saved)~~
-  * ~~VRCFury preserves those settings when the inspector loads~~
-  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
-* ~~The VRCSDK can [prompt you to import TextMesh Pro Essentials in avatar projects](https://feedback.vrchat.com/unity-6-sdk/p/avatar-6-template-immediately-opens-tmp-importer-prompt)~~
-  * ~~VRCFury skips the automatic import prompt~~
-  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
 * The VRCSDK adds unwanted Undo entries when it synchronizes Gesture and FX layer masks while opening an avatar descriptor or finishing a build
   * VRCFury applies these automatic mask updates without recording them in the Undo history
 * The VRCSDK switches back to the Authentication tab every time you reload scripts
   * VRCFury automatically switches the VRCSDK to the Builder tab if you are already logged in when scripts reload
-* Removing an avatar can [cause the VRCSDK avatar dropdown to throw an error](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-removed-descriptors-can-cause-vrcsdk-panel-to-crash-until-reloade)
-  * VRCFury keeps the dropdown usable and labels removed entries **(Missing Avatar)** until the SDK refreshes the list
 * [Avatar colliders can be unset or set to incorrect transforms](https://feedback.vrchat.com/sdk-bug-reports/p/avatar-auto-collider-transforms-are-not-updated-before-an-upload) if the rig is modified and then the VRCSDK collider section is not viewed afterward
   * VRCFury forces the VRCSDK to recalculate collider transforms at the beginning of each build
 * The built-in [`ScaleFactor` parameter can be wrong for other players](https://feedback.vrchat.com/bug-reports/p/scalefactor-is-not-synchronized-to-late-joiners-or-existing-players-in-newly-joi) when an avatar joins an instance
@@ -140,6 +129,24 @@ When VRCFury is present in a project, it applies several fixes to resolve common
 * ~~In Unity Play Mode with older SDKs, [overlapping contacts can stop reporting](https://feedback.vrchat.com/bug-reports/p/overlapping-on-load-receivers-are-still-broken) when a receiver is disabled and reenabled in the same frame~~
   * ~~VRCFury restores existing overlaps on SDK versions before 3.11.0-beta.1~~
   * ~~Fixed by [VRChat 2026.4.2 open beta, build 1952](https://docs.vrchat.com/docs/vrchat-202642-open-beta)~~
+* ~~The VRCSDK [counts contacts on objects tagged `EditorOnly` or on their children](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-performance-rank-improperly-includes-editoronly-dontsaveinbuild-c), even though those objects are removed from the uploaded avatar~~
+  * ~~VRCFury excludes those contacts from both the avatar's performance rank and the contact upload limit~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~A contact receiver enabled during Play Mode can [trigger an `IndexOutOfRangeException` before it is ready](https://feedback.vrchat.com/open-beta/p/sdk-3110-beta1-indexoutofrangeexception-thrown-when-reload-domain-is-disabled)~~
+  * ~~VRCFury delays the receiver's first update until the SDK has registered it~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~On Unity 6, PhysBones and constraints can [flood the Console with `Adding null Transform to TransformAccessArray` warnings](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-physbones-flood-play-mode-console-with-adding-null-transform-to-t)~~
+  * ~~VRCFury prevents these warnings when the SDK is setting up empty slots~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~Opening an Expression Parameters asset in Unity 6 can [reset custom bit widths and signedness](https://feedback.vrchat.com/unity-6-sdk/p/u6sdk-3110-truncated-unsigned-parameters-arent-saved)~~
+  * ~~VRCFury preserves those settings when the inspector loads~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~The VRCSDK can [prompt you to import TextMesh Pro Essentials in avatar projects](https://feedback.vrchat.com/unity-6-sdk/p/avatar-6-template-immediately-opens-tmp-importer-prompt)~~
+  * ~~VRCFury skips the automatic import prompt~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.2](https://vrc-beta-docs.netlify.app/releases/release-3-11-0#fixes--changes-in-3110-beta2)~~
+* ~~Removing an avatar can [cause the VRCSDK avatar dropdown to throw an error](https://feedback.vrchat.com/sdk-bug-reports/p/sdk-3110-beta1-removed-descriptors-can-cause-vrcsdk-panel-to-crash-until-reloade)~~
+  * ~~VRCFury keeps the dropdown usable and labels removed entries **(Missing Avatar)** until the SDK refreshes the list~~
+  * ~~Fixed in [VRCSDK 3.11.0-beta.3](https://vrc-beta-docs.netlify.app/releases/release-3-11-0/#fixes--changes-in-3110-beta3)~~
 
 ## VRCSDK (Worlds)
 
@@ -219,6 +226,10 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury prevents you from dragging controller states while previewing them in live-link
 * Unity's controller layer list scrolls all the way to the top any time you move or delete a layer
   * VRCFury patches this issue
+* Unity can show **Missing Script** on VRCFury components even after scripts compile successfully.
+  * VRCFury reimports the affected scripts and reloads them. If Unity still can't match a script to its class, VRCFury requests a clean recompile.
+* In Unity 6, a skinned mesh can disappear from view after Unity imports a mesh that VRCFury generated during a build.
+  * VRCFury reassigns the mesh to its renderer after import so Unity displays it again.
 * ~~Unity 2019 does not properly apply changes from nested prefabs when those changes are made externally (for example, using version management) until the outer prefab is reimported~~
   * ~~VRCFury automatically recursively triggers unity to reimport prefabs in inside-out order prior to loading their vrcfury components~~
   * ~~This bug is resolved in Unity 2022~~
