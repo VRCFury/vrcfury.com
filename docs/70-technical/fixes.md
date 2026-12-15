@@ -209,6 +209,8 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury patches the animator controller editor to work properly with controller mixers
 * When Unity highlights an asset in the Project window, the highlight can be hidden behind another tab
   * VRCFury brings the Project window forward when an asset is highlighted and the Project window is in the background
+* Unity leaves an extra pixel at the bottom of collapsed component headers in the Inspector
+  * VRCFury removes that extra space while keeping the border on expanded headers
 * Double-clicking an animation clip in an Animator state can leave the Animation window on the previous clip, especially when the clip is embedded in a controller
   * VRCFury opens the selected clip in the Animation window when you double-click a state, its Motion field, or a clip node in a blend tree
 * Unity's blend tree graph editor becomes extremely slow when viewing large trees
