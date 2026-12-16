@@ -15,6 +15,8 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury hides that warning when Unity 2022.3 is the recommended version
 * The VRCSDK can [lose track of the active upload after switching platforms](https://feedback.vrchat.com/sdk-bug-reports/p/multi-platform-build-does-not-set-vrc-sdkbuilderactivebuildtype-after-the-first) during a multi-platform build
   * VRCFury recognizes the later platform builds so upload-only steps still run
+* Starting with VRCSDK 3.10.5, Unity can [repeatedly warn that it can't save `XRGeneralSettings.asset`](https://feedback.vrchat.com/sdk-bug-reports/p/vrcsdk-causes-repeated-xrgeneralsettingsasset-save-failure) because the SDK stores XR settings inside its protected package
+  * VRCFury lets Unity save files in the SDK's `Editor/XR/` folder while keeping the rest of the package protected
 * On Apple Silicon, Unity can repeatedly warn that it couldn't open `AudioPluginOculusSpatializer` because the VRCSDK includes an Intel-only version of the plugin.
   * When Unity runs natively on Apple Silicon, VRCFury sets the affected plugin's **Editor CPU** to `x86_64`. This keeps it available to Intel editors and leaves build settings unchanged.
   * You may still see the warning on the first import, before VRCFury can apply the fix.
