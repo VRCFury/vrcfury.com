@@ -7,7 +7,7 @@ If a switch turns off in the menu but the prop stays visible, check whether anot
 ## Check the avatar root
 
 1. Select the object with the VRC Avatar Descriptor and find [Fix Write Defaults](../components/fix-write-defaults/).
-2. If the mode is **Disabled**, change it to **Auto**. Choosing **Skip and stop asking** can leave it disabled.
+2. If the mode is **Disabled**, **change it to Auto**. VRCFury saves **Disabled** when you choose **Skip and stop asking** during a build.
 3. Start a new Play Mode session. Switch the prop on and off twice, then try another expression while it’s on.
 
 [![Fix Write Defaults in the Inspector](/img/components/fix-write-defaults.png)](/img/components/fix-write-defaults.png)

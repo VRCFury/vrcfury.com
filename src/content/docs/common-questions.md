@@ -1,80 +1,99 @@
 ---
-title: "Common Questions"
+title: Common questions
+description: Solutions for Unity errors, missing dependencies and failed VRChat uploads.
 ---
 
-## VRCFury doesn't show up or install or update
+## Installing packages
 
-See [Script Errors](../script-errors/)
+<details id="vrcfury-doesnt-show-up-or-install-or-update">
+<summary>VRCFury is missing from Unity after installation</summary>
 
-## Toggles or other properties "stick" or do not work at all
+Adding the repository makes VRCFury available to install. In **VRChat Creator Companion**, open **Manage Project** for the project you actually have open in Unity. If the VRCFury row still has a plus button, click it. In ALCOM, check the package list for that project.
 
-See [Broken WD](../broken-wd/)
+[![The plus button beside VRCFury in Creator Companion](/img/vcc-manage.png)](/img/vcc-manage.png)
 
-## 'Client' does not contain a definition for 'Resolve' {#2019-vrm}
+If the package is missing from the list, [add the repository](../download/). If it’s installed but the menu is missing, [check the Console](../script-errors/).
 
-* You may have accidentally updated the VRChat Package Resolver Tool in Creator Companion to 0.1.27 or newer while using unity 2019.
-* First, upgrade Creator Companion itself. Newer versions would have prevented you from experiencing this issue.
-* Then, choose one:
-  * Upgrade the project to Unity 2022 follow the instructions in Creator Companion
-  * Or, downgrade the VRChat Package Resolver Tool in your project to 0.1.26
+</details>
 
-## Extra Field can't be serialized
+<details id="missing-script">
+<summary>My prefab has a missing script</summary>
 
-See [Script Errors](../script-errors/)
+Before removing anything, check the creator’s list of required packages. If the missing script belongs to VRCFury, [check for compilation errors](../script-errors/).
 
-## Poiyomi is broken
+On older avatars, missing scripts on ears, tails or skirts may be Dynamic Bones. If the creator confirms that, back up the project, import the [Dynamic Bones stub](https://github.com/VRLabs/Dynamic-Bones-Stub/releases/tag/v1.0.0), select the avatar root and choose **VRChat SDK → Utilities → Convert DynamicBones to PhysBones**.
 
-`Assets\_PoiyomiShaders\Scripts\... error: No overload for method...`<br/>
-`Assets\_PoiyomiShaders\Scripts\... error: ... does not contain a definition for ...`<br/>
-`Assets\_PoiyomiShaders\Scripts\... error: etc`<br/>
+</details>
 
-* This is not a VRCFury issue.
-* Your Poiyomi is out of date and broken, and it is breaking all scripts in your project.
-* Update Poiyomi using Creator Companion at https://poiyomi.github.io/vpm/
+<details id="poiyomi-is-broken">
+<summary>Errors mention _PoiyomiShaders or “No overload for method”</summary>
 
-## Preprocess Callback Failed
+If the file path points to _PoiyomiShaders/Scripts, update Poiyomi through its [package repository](https://poiyomi.github.io/vpm/). Wait for Unity to finish compiling before checking VRCFury again.
 
-`The VRCSDK build was aborted because the VRCSDKPreprocessAvatarCallback 'PreuploadHook' reported a failure`<br/>
+</details>
 
-* This error just means 'The build failed for some reason', and has no meaning.
-* For the root cause, check the popup or error that occurred before this one.
+## Building and uploading
 
-## Failed to create state behaviour
+<details id="preprocess-callback-failed">
+<summary>Preprocess Callback Failed</summary>
 
-See [Script Errors](../script-errors/)
+The SDK reports this after an earlier error stops the build. Check the VRCFury popup or scroll up in the Console to the first red error before `VRCSDKPreprocessAvatarCallback`. That message usually names the asset or script that failed.
 
-## Missing script
+</details>
 
-`You are trying to replace or create a Prefab from the instance ... that references a missing script. This is not allowed.`<br/>
+<details id="extra-field-cant-be-serialized">
+<summary>Extra field can’t be serialized</summary>
 
-* If you believe the missing script is VRCFury, follow the instructions
-  at [Script Errors](../script-errors/)
-* Some unity packages still come with old dynamic bones. If your missing scripts are on places where dynamic bones may exist
-  (like ears, tails, dresses, etc), import the [dynamic bones stub](https://github.com/VRLabs/Dynamic-Bones-Stub/releases/tag/v1.0.0)
-  then in unity, select your avatar's root and choose `VRChat SDK > Utilities > Convert DynamicBones to PhysBones`. Note that this is not an issue related to VRCFury, so we cannot provide support regarding Dynamic Bones.
-* If you don't know what the missing script is, refer to the instructions of the asset you imported and look for any dependencies you missed, or ask the creator. Note that this is also not an issue related to VRCFury, so we cannot provide support regarding this either.
+Unity may still have an older version of a script loaded. [Check compilation and rebuild the script cache](../script-errors/) before saving the prefab.
 
-## Blendshapes are clamped from 0 to 100
+</details>
 
-* This is a VRChat limitation.
-* Although the unity editor allows blendshapes to be outside this range, once in game, VRChat uses a unity setting called
-  `Clamp BlendShapes (Deprecated)` which forces them to remain within the 0-100 range.
-* You can enable this `Clamp Blendshapes` option in the Player settings in the editor to replicate how it will work in game. In version 3.5.1 or newer of the VRChat SDK, this option is enabled automatically.
+<details id="failed-to-create-state-behaviour">
+<summary>Failed to create state behaviour</summary>
 
-## The type or namespace name 'AndroidExternalToolsSettings' does not exist in the namespace 'UnityEditor.Android' (are you missing an assembly reference?)
+Check the [Unity Console](../script-errors/) for an earlier compiler error. Unity needs the behaviour’s script to load before it can create the Animator state.
 
-This is not related to VRCFury. This can happen if you install unity android support, then switch to android in a project without restarting unity first.
+</details>
 
-## Errors caused by really old VRCFury installs
+<details id="the-type-or-namespace-name-androidexternaltoolssettings-does-not-exist-in-the-namespace-unityeditorandroid-are-you-missing-an-assembly-reference">
+<summary id="android">UnityEditor.Android is missing AndroidExternalToolsSettings</summary>
 
-`Failed to resolve packages: Tarball package [com.vrcfury.installer] cannot be found at path`
+If you just installed Android Build Support, close and restart Unity before switching to Android again.
 
-`VRCFury encountered an error while installing`
+</details>
 
-`Ambiguous match found. Check the unity console for details.`
+## In VRChat
 
-You have a version of VRCFury installed in your project that is so old (several years) that it cannot be automatically removed.
+<details id="toggles-or-other-properties-stick-or-do-not-work-at-all">
+<summary>The switch turns off but my prop stays visible</summary>
 
-* Using windows explorer, open Packages/manifest.json in notepad (or a text editor of your choice) and remove all lines containing the word `vrcfury`. There may be more than one.
-* Check if the issue is resolved. If it's not, search your project's Assets folder for folders or files named VRCFury or VRCFury Installer, and remove them.
-* Check if the issue is resolved. If it's not, remove and re-add VRCFury from the project in the Creator Companion.
+Check whether another animation controls that object. If several unrelated toggles stick, [check Write Defaults on the avatar root](../broken-wd/).
+
+</details>
+
+<details id="blendshapes-are-clamped-from-0-to-100">
+<summary>Blendshapes stop at 0 or 100</summary>
+
+VRChat clamps blendshapes to 0–100. To preview the same range, enable **Clamp BlendShapes (Deprecated)** in Unity’s Player settings. SDK 3.5.1 and later enable it automatically.
+
+</details>
+
+## Older projects
+
+<details id="2019-vrm">
+<summary>‘Client’ does not contain a definition for ‘Resolve’</summary>
+
+Unity 2019 projects can run into this with VRChat Package Resolver Tool 0.1.27 or later. Update Creator Companion first. Upgrade the project to Unity 2022 through Creator Companion or use Resolver 0.1.26 if you must keep Unity 2019.
+
+</details>
+
+<details id="errors-caused-by-really-old-vrcfury-installs">
+<summary>Tarball package [com.vrcfury.installer] cannot be found</summary>
+
+Very old installers can also report `Ambiguous match found` or `VRCFury encountered an error while installing`. Back up the project and close Unity first.
+
+1. Remove the old VRCFury entries from `Packages/manifest.json`. Check the commas between entries.
+2. If the error persists, look under `Assets` for an old copy of VRCFury or VRCFury Installer. Remove only the old installation.
+3. If necessary, [reinstall VRCFury](../download/) in the project.
+
+</details>

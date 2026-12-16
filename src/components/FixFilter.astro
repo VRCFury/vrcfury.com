@@ -1,0 +1,84 @@
+---
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+const label = ja ? 'ツール名、エラー、バージョン' : 'Filter by tool, error or version';
+---
+<div data-pagefind-ignore class="fix-filter" hidden>
+  <input type="search" aria-label={label} placeholder={label} />
+  <output></output>
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('.fix-filter');
+  if (filter) {
+    const input = filter.querySelector('input')!;
+    const result = filter.querySelector('output')!;
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('.sl-markdown-content h2'), heading => {
+      const title = heading.closest<HTMLElement>('.sl-heading-wrapper') ?? heading;
+      const list = title.nextElementSibling as HTMLUListElement;
+      const resolved = list.nextElementSibling;
+      const details = resolved instanceof HTMLDetailsElement ? resolved : null;
+      const items = [...list.querySelectorAll('li'), ...(details?.querySelectorAll('li') ?? [])];
+      return { title, list, details, items, name: heading.textContent.toLowerCase() };
+    });
+
+    function update() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const { title, list, details, items, name } of groups) {
+        for (const item of items) {
+          item.hidden = !name.includes(query) && !item.textContent.toLowerCase().includes(query);
+          if (!item.hidden) count++;
+        }
+        list.hidden = !list.querySelector('li:not([hidden])');
+        if (details) {
+          const matched = details.querySelectorAll('li:not([hidden])').length;
+          details.hidden = !matched;
+          const summary = details.querySelector('summary')!;
+          summary.textContent = summary.textContent.replace(/\(\d+\)$/, '(' + matched + ')');
+          details.open = !!query && !details.hidden;
+        }
+        title.hidden = list.hidden && (!details || details.hidden);
+      }
+      result.value = document.documentElement.lang === 'ja' ? count + ' 件' : count + (count === 1 ? ' fix' : ' fixes');
+    }
+
+    input.addEventListener('input', update);
+    // A table of contents link may point into a filtered-out category.
+    window.addEventListener('hashchange', () => {
+      if (input.value) {
+        input.value = '';
+        update();
+        document.querySelector('main :target')?.scrollIntoView();
+      }
+    });
+    update();
+    filter.hidden = false;
+  }
+</script>
+
+<style>
+  .fix-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  input {
+    flex: 1 1 18rem;
+    min-width: 0;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-gray-4);
+    padding: .65rem;
+    border-radius: .6rem;
+    font: inherit;
+  }
+  output { font-size: var(--sl-text-sm); }
+  :global(main:has(.fix-filter) .sl-markdown-content [hidden]) { display: none; }
+  :global(main:has(.fix-filter) .sl-markdown-content li) {
+    padding-block: .45rem;
+    overflow-wrap: anywhere;
+  }
+  :global(main:has(.fix-filter) del strong) { color: var(--sl-color-white); }
+</style>

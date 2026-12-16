@@ -1,5 +1,8 @@
 ---
 import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { getEntry } from 'astro:content';
+import FixFilter from './FixFilter.astro';
+import { aliases } from '../search.mjs';
 import { componentGroups } from '../componentGroups.mjs';
 import { actionGroups } from '../actionGroups.mjs';
 
@@ -8,6 +11,9 @@ const slug = entry.id.split('/').at(-1);
 const section = entry.id.split('/').at(-2);
 const groups = section === 'actions' ? actionGroups : section === 'components' ? componentGroups : [];
 const group = groups.find(g => g.items.includes(slug));
+const id = entry.id.replace(/^ja\//, '');
+const english = lang === 'ja' ? await getEntry('docs', id) : undefined;
+const terms = aliases[id]?.[lang === 'ja' ? 1 : 0];
 ---
 
 {group ? (
@@ -18,6 +24,21 @@ const group = groups.find(g => g.items.includes(slug));
     <PageTitle />
   </div>
 ) : <PageTitle />}
+
+<span hidden data-pagefind-weight="6">
+  {english && english.data.title !== entry.data.title && english.data.title}
+  {terms} {entry.data.description}
+</span>
+{slug === 'fixes' && <FixFilter />}
+
+<script>
+  function openAnswer() {
+    const answer = document.getElementById(location.hash.slice(1))?.closest('main details');
+    if (answer instanceof HTMLDetailsElement) answer.open = true;
+  }
+  openAnswer();
+  window.addEventListener('hashchange', openAnswer);
+</script>
 
 <style>
   a {

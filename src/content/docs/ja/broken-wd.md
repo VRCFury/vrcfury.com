@@ -7,7 +7,7 @@ title: トグルをオフにしても元に戻らない
 ## アバターのルートを確認する {#check-the-avatar-root}
 
 1. VRC Avatar Descriptor のあるオブジェクトで [Write Defaults の修正](../components/fix-write-defaults/)を探します。
-2. 無効なら自動に変更します。以前に修正をスキップして確認を止めた場合、無効になっていることがあります。
+2. モードが「無効」なら、**「自動」に変更してください**。ビルド時に「スキップして今後は確認しない」を選ぶと、設定が「無効」で保存されます。
 3. 再生モードに入り直し、小物を2回オン・オフします。オンのまま表情を変えた場合も試します。
 
 [![Write Defaults の修正の設定](/img/components/ja-fix-write-defaults.png)](/img/components/ja-fix-write-defaults.png)

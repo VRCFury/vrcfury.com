@@ -28,7 +28,7 @@ function headingIds() {
     for (const node of tree.children) {
       if (node.type !== 'heading') continue;
       const text = node.children.at(-1);
-      const match = text?.value?.match(/ \{#([\w-]+)\}$/);
+      const match = text?.value?.match(/ \{#([\p{L}\p{M}\d_-]+)\}$/u);
       if (!match) continue;
       text.value = text.value.slice(0, match.index);
       node.data = { hProperties: { id: match[1] } };
@@ -122,7 +122,7 @@ export default defineConfig({
           label: 'Technical Reference',
           collapsed: true,
           translations: { ja: '技術資料' },
-          items: ['technical/wd', 'api', 'fixes'],
+          items: ['technical/nomenclature', 'technical/wd', 'api', 'fixes'],
         },
         {
           label: 'Support Discord',

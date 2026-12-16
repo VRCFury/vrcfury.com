@@ -3,16 +3,18 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,6 +23,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
         with:
           standalone: true
@@ -28,20 +33,35 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
+      - name: Read public component and action names
+        uses: actions/checkout@v7
+        with:
+          repository: VRCFury/VRCFury
+          path: product
+          sparse-checkout: com.vrcfury.vrcfury
+          persist-credentials: false
+      - name: Check documentation
+        run: python3 scripts/check-docs.py product/com.vrcfury.vrcfury HEAD^
       - name: Upload artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

@@ -3,11 +3,15 @@ import { getCollection } from 'astro:content';
 import { LinkCard } from '@astrojs/starlight/components';
 import { componentGroups } from '../componentGroups.mjs';
 import { actionGroups } from '../actionGroups.mjs';
+import { aliases } from '../search.mjs';
 
 const { lang, siteTitleHref } = Astro.locals.starlightRoute;
 const ja = lang === 'ja';
 const pages = new Map((await getCollection('docs')).map(page => [page.id, page.data]));
 const { section } = Astro.props;
+const label = section === 'actions'
+  ? (ja ? 'アクションを検索' : 'Find an action')
+  : (ja ? 'コンポーネントを検索' : 'Find a component');
 const groups = (section === 'actions' ? actionGroups : componentGroups).map(group => ({
   label: ja ? group.ja : group.label,
   id: section === 'actions' ? 'group-' + group.items[0] : group.items[0],
@@ -17,6 +21,7 @@ const groups = (section === 'actions' ? actionGroups : componentGroups).map(grou
     if (!page) throw new Error(`Missing reference page ${path}`);
     return {
       slug,
+      terms: [pages.get(section + '/' + slug)?.title, ...aliases[section + '/' + slug] ?? []].join(' '),
       title: page.title,
       description: page.description,
       href: path + '/',
@@ -25,6 +30,10 @@ const groups = (section === 'actions' ? actionGroups : componentGroups).map(grou
 }));
 ---
 
+<div class="directory-filter" hidden data-pagefind-ignore>
+  <input type="search" aria-label={label} placeholder={label} />
+  <output hidden>{ja ? '該当する項目がありません。' : 'No matches.'}</output>
+</div>
 <nav aria-label={ja ? 'カテゴリー' : 'Categories'}>
   {groups.map(group => <a href={'#' + group.id}>{group.label}</a>)}
 </nav>
@@ -32,8 +41,8 @@ const groups = (section === 'actions' ? actionGroups : componentGroups).map(grou
   <section>
     <h2 id={group.id}>{group.label}</h2>
     <div class="entries">
-      {group.entries.map(({ slug, ...entry }) => (
-        <div id={section === 'actions' ? slug : undefined}>
+      {group.entries.map(({ slug, terms, ...entry }) => (
+        <div data-terms={terms} id={section === 'actions' ? slug : undefined}>
           <LinkCard {...entry} />
         </div>
       ))}
@@ -41,7 +50,45 @@ const groups = (section === 'actions' ? actionGroups : componentGroups).map(grou
   </section>
 ))}
 
+<script>
+  const field = document.querySelector<HTMLElement>('.directory-filter');
+  if (field) {
+    const input = field.querySelector('input')!;
+    const categories = field.nextElementSibling!.querySelectorAll('a');
+    const normalize = (text: string) => text.normalize('NFKC').toLowerCase();
+    function update() {
+      const words = normalize(input.value).trim().split(/\s+/);
+      let matches = 0;
+      for (const link of categories) {
+        const group = document.getElementById(link.hash.slice(1))!.closest('section')!;
+        for (const card of group.querySelectorAll<HTMLElement>('[data-terms]')) {
+          const text = normalize([link.textContent, card.textContent, card.dataset.terms].join(' '));
+          card.hidden = !words.every(word => text.includes(word));
+          if (!card.hidden) matches++;
+        }
+        link.hidden = group.hidden = !group.querySelector('[data-terms]:not([hidden])');
+      }
+      field!.querySelector('output')!.hidden = matches > 0;
+    }
+    input.addEventListener('input', update);
+    field.hidden = false;
+    update();
+  }
+</script>
+
 <style>
+  input {
+    width: 100%;
+    border: 1px solid var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    padding: .65rem;
+    border-radius: .6rem;
+    font: inherit;
+  }
+
+  [hidden] { display: none; }
+
   nav {
     display: flex;
     flex-wrap: wrap;

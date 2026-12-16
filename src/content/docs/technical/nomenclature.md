@@ -1,21 +1,16 @@
 ---
-title: "Nomenclature"
-description: This page lists and explains some of the terms used within VRCFury.
-pagefind: false
-head:
-  - tag: meta
-    attrs:
-      name: robots
-      content: noindex
+title: Glossary
+description: Global parameters, menu paths, and the avatar root in VRCFury.
 ---
 
-This page lists and explains the terms used within VRCFury.
-
 ## Global Parameter
-Global parameters keep their name as is and are not prefixed with a VF## number.
+
+A global parameter keeps its original name when VRCFury merges controllers. Use it when another controller or OSC needs that exact name. [Full Controller](../../components/full-controller/#global-parameters) normally gives a prefab’s parameters unique names so copies work independently.
 
 ## Menu Path
-Menu Path refers to the path where menu items are found, as seen when navigating the radial menu in-game. It does not refer to the file path of the VRChat expression menu assets.
+
+A menu path describes what you select in the expressions menu. For example, `Props/Camera` puts **Camera** inside **Props**. It’s independent of where the menu asset lives in Unity. See [Toggle](../../components/toggle/#menu-path).
 
 ## Root-only components
-To avoid abuse by prefab creators, some VRCFury components are "root-only". This means they can only be placed directly on the root object of the avatar, or on VRCFury-only children of the root.
+
+The avatar root is the GameObject with the VRC Avatar Descriptor. A root-only component belongs there or on a direct child reserved for VRCFury components. This keeps a nested prefab from changing avatar-wide settings unexpectedly.

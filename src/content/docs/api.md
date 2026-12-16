@@ -1,47 +1,35 @@
 ---
-title: "VRCFury API (Writing your own VRCFury Addon)"
+title: Writing a VRCFury add-on
+description: Generate a controller, menu, and expression parameters in a Unity editor script and let VRCFury merge them.
 ---
 
-Before deciding to write your own script which integrates with VRCFury, first consider if you really need to.
-99% of props, addons, clothes, and even full avatars can be implemented using VRCFury's built-in components,
-Full Controller, Toggle, Armature Link, etc.
+The public C# API creates the same components you can add in the Inspector. If a prefab already contains the files you want to distribute, [Full Controller](../components/full-controller/) can include them without a script. A preprocessor is useful when you need to generate files for each avatar.
 
-If for some reason you are not able to achieve your goals with the built-in components, and you are capable of writing
-your own unity c# editor scripts, you can take advantage of VRCFury's built-in merging logic.
+## Run before VRCFury {#step-1-create-a-vrc-avatar-preprocessor-hook-that-runs-before-vrcfury}
 
-## Step 1: Create a VRC Avatar Preprocessor Hook that runs before VRCFury
+Implement `IVRCSDKPreprocessAvatarCallback` in an editor assembly. VRCFury runs at `-10000`, so a callback order of `-20000` runs first. Add a reference to `com.vrcfury.api` in your assembly definition.
 
-A good priority for your preprocessor might be -20000. You must run before VRCFury (which runs at -10000). Details about how
-to create an avatar preprocessor (IVRCSDKPreprocessAvatarCallback) are beyond the scope of this document.
+## Generate temporary assets {#step-2-generate-temporary-assets-during-your-hook}
 
-## Step 2: Generate temporary assets during your hook
+Create a new controller, expressions menu, and parameter asset during the callback. Save them in a temporary location. Leave the assets on the original Avatar Descriptor untouched.
 
-Create an animator controller / VRC params / menu(s) in your script that you would like to merge into the avatar. DO NOT edit the files on the
-user's avatar descriptor directly. You should only be creating NEW assets and saving them to some temporary location.
+## Merge your files {#step-3-instruct-vrcfury-to-merge-the-controller-for-you}
 
-## Step 3: Instruct VRCFury to merge the controller for you
+For a camera, pass the camera object on the build copy to `CreateFullController`. Clips can then use paths relative to the camera. The default playable layer is FX.
 
-In your asmdef, add a reference on `com.vrcfury.api`. This will give you access to the FuryComponents class, which
-allows you to create a vrcfury Full Controller component on the avatar, specifying your controller, params, and menu.
-This dynamically-added component will work just as if the user had added it to their avatar by hand.
-You can also use FuryComponents to dynamically add an Armature Link or Toggle component if needed (although this is even more rare).
+```csharp
+var feature = com.vrcfury.api.FuryComponents.CreateFullController(cameraObject);
+feature.AddController(controller);
+feature.AddMenu(menu, "Props/Camera");
+feature.AddParams(parameters);
+```
 
-That's it! During the build, your hook will run first, generate its temp files, create the vrcfury components, and then VRCFury will run,
-and handle applying those components for you.
+VRCFury processes the new component later in the build. The same API offers `CreateArmatureLink`, `CreateToggle`, and `CreateSocket`.
 
-## Warning: DO NOT run AFTER VRCFury
+## Why callback order matters {#warning-do-not-run-after-vrcfury}
 
-Do not modify the user's avatar files (controllers/menu/params) directly, and do not count on vrcfury to make a clone "first."
-There are many, many reasons for this:
-* VRCFury may be disabled, causing you to accidentally modify the original files
-* The parameters in the controller may not be of the types you expect due to parameter coercion, causing you to merge in modifications improperly
-* VRCFury's controller merge has been battle-tested over many years and covers basically every edge case
+A later callback can miss the merge. It also can’t assume the SDK is holding cloned assets. If VRCFury is disabled, editing the descriptor’s files could change the originals. The merge can also change parameter names and types.
 
-## Alternative method: "Installer"
+## One-time installation {#alternative-method-installer}
 
-If you intend for your system to be installed once and not require a long-term preprocessor during each build, you can use the
-FuryComponents class directly on the user's main avatar object (during a setup wizard rather than in a preprocessor).
-This allows you to create a VRCFury Full Controller "permanently," and then your install script could be removed.
-
-This method has its uses, but is easier for users to accidentally break if they delete your generated assets
-or remove your added components.
+A setup wizard can add the component directly to the editable prefab instead. Save its assets permanently. Users can remove the installer, but deleting those assets or the component will break the setup.

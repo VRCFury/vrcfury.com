@@ -1,0 +1,20 @@
+// Search terms people use before they know the name shown in the Inspector.
+export const aliases = {
+  'components/toggle': ['Menu switch, radial puppet, on/off button.', 'メニュー切り替え、ラジアルパペット、オン・オフボタン。'],
+  'components/armature-link': ['Merge armatures, attach clothing, bone transfer.', '着せ替え、衣装のボーン統合、アーマチュア結合。'],
+  'components/blendshape-link': ['Sync shape keys, fit clothing.', 'シェイプキー連動、衣装の貫通対策。'],
+  'components/full-controller': ['Merge FX controllers and expression menus.', 'FX 統合、表情メニューの結合。'],
+  'components/advanced-visemes': ['Lip sync, lipsync, mouth shapes.', '口パク、リップシンク、母音。'],
+  'components/gestures': ['Hand signs and facial expressions.', 'ハンドサイン、表情変更。'],
+  'components/direct-tree-optimizer': ['DBT, layer to tree optimizer.', 'DBT、レイヤーの最適化。'],
+  'components/show-in-first-person': ['Head accessories in first person, head chop.', '一人称視点、頭のアクセサリー、ヘッドチョップ。'],
+  'components/security-pin-number': ['Passcode, avatar lock.', '暗証番号、アバターロック。'],
+  'actions/object-toggle': ['Show or hide a GameObject.', 'オブジェクトの表示・非表示。'],
+  'actions/blendshape': ['Morphs, shape keys.', 'モーフ、シェイプキー。'],
+  'actions/material-swap': ['Change colors, replace a material.', '色替え、マテリアル差し替え。'],
+  'guides/outfits': ['Wardrobe, mutually exclusive toggles.', '衣装切り替え、排他制御。'],
+  'script-errors': ['Missing Script, compile errors.', 'スクリプトが見つからない、コンパイルエラー。'],
+  'broken-wd': ['Stuck toggles, mixed WD.', 'トグルが戻らない、WD 混在。'],
+  'quest': ['Android, mobile avatar sync.', 'Android、モバイル版の同期。'],
+  'download': ['Installation, package repository, VCC, ALCOM.', '導入方法、リポジトリ追加、VCC、ALCOM。'],
+};

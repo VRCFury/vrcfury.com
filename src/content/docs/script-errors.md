@@ -1,34 +1,33 @@
 ---
-title: "Unity Script Errors"
+title: Unity script errors
+description: Restore missing VRCFury menus and scripts after a compiler error or a damaged Library cache.
 ---
 
-Is one of these issues happening to you?
+If VRCFury is installed but missing from **Add Component**, avoid saving affected prefabs until Unity can load their scripts again. The same advice applies to **The associated script can not be loaded** and **Type has an extra field**.
 
-* `Type x has an extra field`
-* `The associated script can not be loaded. Please fix any compile errors and assign a valid script.`
-* You installed VRCFury, but none of the components show up in the components menu
+## Check the first compiler error {#possible-cause-1-one-of-your-other-plugins-failed-to-compile}
 
-## Possible Cause 1: One of your other plugins failed to compile
+Open **Window → General → Console** and make sure the red error icon is enabled. Note the first error, then click **Clear**. Compiler errors usually remain. A single broken package can keep other tools from loading.
 
-This is usually caused by some plugin /other/ than VRCFury. If any plugin in your project fails to compile, then every plugin, including VRCFury, will fail to load.
+<details>
+<summary>Which package should I update?</summary>
 
-Try this:
+Read the file path at the start of the error. Close Unity before changing packages in VRChat Creator Companion or ALCOM.
 
-* Open the Unity Console tab by pressing Ctrl+Shift+C Unity, then click Clear on the top left. Take note of any errors.
-* If there are errors related to AV3Manager, remove it in Creator Companion or delete the folder for that plugin.
-* If there are errors related to AV3Emulator, remove it in Creator Companion or delete the folder for that plugin and (optionally) use Gesture Manager instead.
-* If there are errors related to Poiyomi, reimport it using Creator Companion from https://poiyomi.github.io/vpm/.
-* If there are errors related to Gesture Manager, ensure it is up to date in Creator Companion.
-* If there are errors related to some other script, try deleting it if you don't need it.
-* If there are NO errors after clearing, continue to the next section.
+* **Poiyomi**. Update from the [Poiyomi repository](https://poiyomi.github.io/vpm/).
+* **Gesture Manager**. Check for an update in the project’s package list.
+* **AV3Manager or Av3Emulator**. If the error persists after updating, try removing the affected tool in a backup copy of the project. Gesture Manager is another way to test your avatar.
 
-## Possible Cause 2: Unity Cache Corruption
+Reopen the project and let Unity finish compiling. If a downloaded prefab still has a [missing script](../common-questions/#missing-script), check its dependencies with the creator.
 
-Unity’s script cache can become corrupted if Unity crashes, you force it to close, or you switch to the Unity window while Creator Companion is updating packages.
+</details>
 
-Try this:
+## No compiler errors, but scripts are still missing {#possible-cause-2-unity-cache-corruption}
 
-* Close the project
-* Delete the `Library` SUBFOLDER from the project in windows explorer (this is just a cache, you will not lose data)
-* Re-open the project (it will take a while to re-import assets)
-* If the error persists after this solution, you likely saved assets WHILE you had corrupted scripts, resulting in the assets also becoming corrupt. There is no solution to this, aside from restoring from a backup or re-creating the broken components.
+A crash or interrupted package update can leave Unity’s script cache out of date.
+
+1. Close Unity and back up the project.
+2. In the project folder, delete **only the Library folder**. Leave Assets, Packages and ProjectSettings in place.
+3. Reopen the project. Unity rebuilds the cache by importing the assets again, which can take a while.
+
+If only one prefab is still broken, compare it with a backup from before the error. Rebuilding the cache can’t restore references that were lost when the prefab was saved.
