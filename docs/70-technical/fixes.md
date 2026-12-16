@@ -15,6 +15,8 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury hides that warning when Unity 2022.3 is the recommended version
 * The VRCSDK can [lose track of the active upload after switching platforms](https://feedback.vrchat.com/sdk-bug-reports/p/multi-platform-build-does-not-set-vrc-sdkbuilderactivebuildtype-after-the-first) during a multi-platform build
   * VRCFury recognizes the later platform builds so upload-only steps still run
+* Starting with VRCSDK 3.7.5, changing **Override Kaiser mipmapping** with Parallel Import enabled can [cause errors when the SDK reads its settings](https://feedback.vrchat.com/sdk-bug-reports/p/375-parallel-import-encounters-null-exception-following-migration-from-vrcsettin)
+  * VRCFury lets Unity generate mipmaps normally in parallel import workers, where the SDK's override can't run. To use the override, disable Parallel Import and reimport the affected textures.
 * Starting with VRCSDK 3.10.5, Unity can [repeatedly warn that it can't save `XRGeneralSettings.asset`](https://feedback.vrchat.com/sdk-bug-reports/p/vrcsdk-causes-repeated-xrgeneralsettingsasset-save-failure) because the SDK stores XR settings inside its protected package
   * VRCFury lets Unity save files in the SDK's `Editor/XR/` folder while keeping the rest of the package protected
 * On Apple Silicon, Unity can repeatedly warn that it couldn't open `AudioPluginOculusSpatializer` because the VRCSDK includes an Intel-only version of the plugin.
@@ -234,6 +236,9 @@ When VRCFury is present in a project, it applies several fixes to resolve common
   * VRCFury reimports the affected scripts and reloads them. If Unity still can't match a script to its class, VRCFury requests a clean recompile.
 * In Unity 6, a skinned mesh can disappear from view after Unity imports a mesh that VRCFury generated during a build.
   * VRCFury reassigns the mesh to its renderer after import so Unity displays it again.
+* ~~Unity 6000.0.67f1 can log a `kDontSaveInEditor` assertion when displaying many distinct characters, such as Japanese kanji, in the Inspector~~
+  * ~~VRCFury prevents Unity from trying to save temporary font textures while still letting the editor display those characters~~
+  * ~~Confirmed fixed in Unity 6000.0.80f1~~
 * ~~Unity 2019 does not properly apply changes from nested prefabs when those changes are made externally (for example, using version management) until the outer prefab is reimported~~
   * ~~VRCFury automatically recursively triggers unity to reimport prefabs in inside-out order prior to loading their vrcfury components~~
   * ~~This bug is resolved in Unity 2022~~
