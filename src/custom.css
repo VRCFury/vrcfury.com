@@ -125,18 +125,23 @@ html:has(.start-paths) {
 
   /* Splash pages have no mobile sidebar to hold the language switcher. */
   @media (width < 50rem) {
-    .header .right-group {
+    &:not([data-has-sidebar]) .header .right-group {
       display: flex;
     }
 
-    .right-group .social-icons,
-    .right-group starlight-theme-select {
+    &:not([data-has-sidebar]) .right-group .social-icons,
+    &:not([data-has-sidebar]) .right-group starlight-theme-select {
       display: none;
     }
 
     .hero .sl-link-button {
       width: min(100%, 17rem);
       justify-content: center;
+    }
+
+    &:has(.install) .hero .sl-link-button {
+      width: min(100%, 23rem);
+      text-align: center;
     }
   }
 }

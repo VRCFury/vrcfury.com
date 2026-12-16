@@ -3,7 +3,7 @@ title: "VRCFury for Worlds"
 description: Udon utilities, SPS support, Udon Cleaner, and world editor fixes included with VRCFury.
 ---
 
-VRCFury for Worlds is included in the normal VRCFury VCC package. There is no separate "worlds edition" to install.
+VRCFury for Worlds is included in the standard VRCFury package. There is no separate "worlds edition" to install.
 
 If your project is a VRChat World project with Udon available, VRCFury adds a set of world-specific tools:
 

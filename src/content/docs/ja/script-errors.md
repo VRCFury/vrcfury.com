@@ -14,16 +14,16 @@ title: "Unityのスクリプトエラー"
 
 Unityで Ctrl+Shift+C を押してコンソールを開き、左上の `Clear` をクリックします。残ったエラーに応じて、以下を試してください。
 
-* AV3Managerの場合は、VCCから削除するか、プラグインのフォルダーを削除します。
+* AV3Managerの場合は、Creator Companionから削除するか、プラグインのフォルダーを削除します。
 * AV3Emulatorの場合も同様に削除します。必要なら代わりにGesture Managerを使えます。
-* Poiyomiの場合は、[公式リポジトリ](https://poiyomi.github.io/vpm/)からVCC経由で再インポートします。
-* Gesture Managerの場合は、VCCで最新版になっているか確認します。
+* Poiyomiの場合は、[公式リポジトリ](https://poiyomi.github.io/vpm/)からCreator Companion経由で再インポートします。
+* Gesture Managerの場合は、Creator Companionで最新版になっているか確認します。
 * その他のスクリプトで、使っていないものなら削除を試してください。
 * エラーが残っていなければ、次の項目に進みます。
 
 ## 原因2. Unityのキャッシュの破損
 
-Unityを強制終了した場合や、突然クラッシュした場合、VCCで依存パッケージを更新中にUnityのウィンドウに切り替えた場合に、スクリプトのキャッシュが壊れることがあります。
+Unityを強制終了した場合や、突然クラッシュした場合、Creator Companionで依存パッケージを更新中にUnityのウィンドウに切り替えた場合に、スクリプトのキャッシュが壊れることがあります。
 
 1. プロジェクトを閉じます。
 2. エクスプローラーでプロジェクトの中の **`Library` フォルダーだけ** を削除します。これは再生成できるキャッシュです。

@@ -12,10 +12,10 @@ See [Broken WD](../broken-wd/)
 
 ## 'Client' does not contain a definition for 'Resolve' {#2019-vrm}
 
-* You may have accidentally updated the VRChat Package Resolver Tool in the VCC to 0.1.27 or newer while using unity 2019.
-* First, upgrade the VCC itself. Newer versions would have prevented you from experiencing this issue.
+* You may have accidentally updated the VRChat Package Resolver Tool in Creator Companion to 0.1.27 or newer while using unity 2019.
+* First, upgrade Creator Companion itself. Newer versions would have prevented you from experiencing this issue.
 * Then, choose one:
-  * Upgrade the project to Unity 2022 follow the instructions in the VCC
+  * Upgrade the project to Unity 2022 follow the instructions in Creator Companion
   * Or, downgrade the VRChat Package Resolver Tool in your project to 0.1.26
 
 ## Extra Field can't be serialized
@@ -30,7 +30,7 @@ See [Script Errors](../script-errors/)
 
 * This is not a VRCFury issue.
 * Your Poiyomi is out of date and broken, and it is breaking all scripts in your project.
-* Update Poiyomi using the VCC at https://poiyomi.github.io/vpm/
+* Update Poiyomi using Creator Companion at https://poiyomi.github.io/vpm/
 
 ## Preprocess Callback Failed
 
