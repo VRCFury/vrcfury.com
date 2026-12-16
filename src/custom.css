@@ -18,15 +18,308 @@
   opacity: 0.6;
 }
 
-.hero {
-  padding-block: 1.5rem;
+html:has(.start-paths) {
+  --brand: #ff971d;
+  --sl-color-text-accent: var(--brand);
+
+  &[data-theme='light'] {
+    --brand: #b94d00;
+  }
+
+  .site-title {
+    color: var(--sl-color-white);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .hero {
+    display: block;
+    padding-block: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  .hero .copy {
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 7vw, 5.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    font-weight: 700;
+  }
+
+  &:lang(ja) .hero h1 {
+    font-size: clamp(1.8rem, 6vw, 4.5rem);
+    line-height: 1.2;
+  }
+
+  .hero h1 span {
+    color: var(--brand);
+  }
+
+  &:has(.home) .hero h1 span {
+    display: block;
+  }
+
+  .hero .tagline {
+    max-width: 37rem;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  .hero .actions {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .hero .sl-link-button {
+    border-radius: 0.6rem;
+    font-weight: 650;
+    font-size: 1rem;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .hero .primary {
+    color: #1b1005;
+    background: #ff971d;
+    border-color: transparent;
+    flex-direction: row-reverse;
+  }
+
+  .hero .primary:hover {
+    background: #ffb150;
+  }
+
+  .hero .secondary {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .home > p {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .sl-link-card {
+    margin: 0;
+    align-items: start;
+    padding: 1.5rem;
+    background: var(--sl-color-bg-nav);
+    border-radius: 0.85rem;
+    box-shadow: none;
+  }
+
+  .sl-link-card .icon {
+    color: var(--brand);
+  }
+
+  .sl-link-card .description {
+    color: var(--sl-color-gray-2);
+  }
+
+  .sl-link-card:is(:hover, :focus-within),
+  .hero .secondary:hover {
+    border-color: var(--brand);
+  }
+
+  /* Splash pages have no mobile sidebar to hold the language switcher. */
+  @media (width < 50rem) {
+    .header .right-group {
+      display: flex;
+    }
+
+    .right-group .social-icons,
+    .right-group starlight-theme-select {
+      display: none;
+    }
+
+    .hero .sl-link-button {
+      width: min(100%, 17rem);
+      justify-content: center;
+    }
+  }
 }
 
-.hero-html img {
-  width: 100%;
-  height: auto;
-}
+html:has(.install, .getting-started) {
+  .hero {
+    padding-bottom: 0;
+  }
 
-.hero h1 {
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+  }
+
+  &:lang(ja) .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    word-break: keep-all;
+  }
+
+  .hero .tagline {
+    max-width: 43rem;
+  }
+
+  .install, .getting-started {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  .getting-started > section {
+    margin-top: 2rem;
+    scroll-margin-top: min(25rem, 45svh);
+  }
+
+  /* A link to a heading inside a guide should also open that guide. */
+  @media screen {
+    .getting-started > section:not(:target, :has(:target)) {
+      display: none;
+    }
+  }
+
+  .getting-started .start-paths .icon {
+    transform: rotate(90deg);
+  }
+
+  .getting-started:has(#using-assets:is(:target, :has(:target))) .sl-link-card:has(a[href$="#using-assets"]),
+  .getting-started:has(#creating:is(:target, :has(:target))) .sl-link-card:has(a[href$="#creating"]) {
+    border-color: var(--brand);
+  }
+
+  .getting-started dt {
+    color: var(--sl-color-white);
+    font-weight: 650;
+  }
+
+  .getting-started dd {
+    margin: 0.25rem 0 1rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--brand);
+  }
+
+  .getting-started .sl-link-card {
+    margin-top: 1.5rem;
+  }
+
+  .start-paths .sl-link-card {
+    margin: 0;
+  }
+
+  .install > details:first-child:not([open]) {
+    text-align: center;
+  }
+
+  .install > details:first-child {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .install summary {
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .install-help {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.85rem;
+    background: var(--sl-color-bg-nav);
+  }
+
+  .install-help details {
+    margin: 0;
+    padding: 0 1.25rem;
+    border: 0;
+  }
+
+  .install-help details + details {
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .install-help summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .install-help summary::before {
+    flex: none;
+    margin: 0;
+    color: var(--brand);
+  }
+
+  .install-help summary:is(:hover, :focus-visible),
+  .install-help details[open] summary {
+    color: var(--brand);
+  }
+
+  .install-help summary span {
+    margin-inline-start: auto;
+    font-size: 0.8rem;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+
+  .install-help summary + p {
+    margin-top: 0;
+  }
+
+  .install-help p:last-child {
+    padding-bottom: 1.25rem;
+  }
+
+  h2 {
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: 1.75rem;
+  }
+
+  .sl-steps > li::before {
+    background: #ff971d;
+    color: #1b1005;
+    font-weight: 700;
+  }
+
+  .sl-steps > li > p:first-child {
+    font-size: 1.25rem;
+  }
+
+  .sl-steps a:has(img) {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+  }
+
+  .sl-steps img {
+    border-radius: 0.5rem;
+    width: 100%;
+  }
+
+  .sl-steps a[href$="vcc-add.png"] {
+    max-width: 30rem;
+  }
+
+  /* Outline the VCC controls without baking highlights into the screenshots. */
+  .sl-steps a:has(img)::after {
+    content: "";
+    position: absolute;
+    border: 2px solid #ff971d;
+    border-radius: 0.4rem;
+  }
+
+  .sl-steps a[href$="vcc-add.png"]::after {
+    inset: 86% 3% 4% 59%;
+  }
+
+  .sl-steps a[href$="vcc-start.png"]::after {
+    inset: 59% 7% 14% 77.7%;
+  }
+
+  .sl-steps a[href$="vcc-manage.png"]::after {
+    inset: 63% 6.5% 13% 90%;
+  }
 }

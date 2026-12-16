@@ -1,0 +1,102 @@
+---
+title: ダウンロードとインストール
+description: VRChat Creator Companionを使ってUnityプロジェクトにVRCFuryを導入する方法
+template: splash
+hero:
+  title: <span>VRCFury</span>をインストール
+  tagline: 初回はVRChat Creator Companion（VCC）またはALCOMにVRCFuryのリポジトリを追加します。パッケージはUnityプロジェクトごとにインストールします。
+  actions:
+    - text: VCC / ALCOM に追加
+      link: vcc://vpm/addRepo?url=https%3A%2F%2Fvcc.vrcfury.com
+      icon: external
+    - text: VCCをダウンロード
+      link: https://vrchat.com/download/vcc
+      variant: secondary
+      icon: download
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import StartPaths from '../../../components/StartPaths.astro';
+
+<div class="install">
+
+<details>
+<summary>リポジトリを手動で追加する方法</summary>
+
+VCCでは **Settings → Packages → Add Repository**、ALCOMでは **VPMリポジトリ → VPMリポジトリを追加** を開きます。以下のURLを貼り付け、**VRCFury Repo** と表示されることを確認して追加します。
+
+```text
+https://vcc.vrcfury.com
+```
+</details>
+
+<h2 id="how-to-install-vrcfury">VCCでの設定手順</h2>
+
+<Steps>
+
+1. **リポジトリを確認する**
+
+   上の **VCC / ALCOM に追加** をクリックします。ブラウザーに確認画面が表示されたら、VCCを開くことを許可します。名前が **VRCFury Repo**、作成者が **VRCFury Developers** であることを確認し、**I Understand, Add Repository** をクリックします。
+
+   [![VCCのリポジトリ追加画面。右下に確認ボタンがあります。](/img/vcc-add.png)](/img/vcc-add.png)
+
+   追加済みの場合は、**Settings → Packages** で **VRCFury Repo** にチェックが入っているか確認してください。
+
+2. **Unityプロジェクトを選ぶ**
+
+   Unityでプロジェクトを開いている場合は、作業内容を保存して閉じます。VCCの **Projects** で、アバターを入れるプロジェクトの右にある **Manage Project** をクリックします。
+
+   [![プロジェクト一覧のOpen Projectの右にあるManage Projectボタン](/img/vcc-start.png)](/img/vcc-start.png)
+
+3. **パッケージをインストールする**
+
+   **Manage Packages** で **VRCFury** を検索し、右端の **+** をクリックします。**Installed Version** にバージョン番号が表示されたら、**Open Project** をクリックします。
+
+   [![VRCFuryの行の右端にあるプラスボタン](/img/vcc-manage.png)](/img/vcc-manage.png)
+
+   アップデートも同じ画面から行えます。
+
+</Steps>
+
+## インストールが終わったら
+
+<StartPaths />
+
+<h2 id="troubleshooting">トラブルシューティング</h2>
+
+<div class="install-help">
+<details>
+<summary>リポジトリを追加したのにインストールされていない</summary>
+
+リポジトリを追加すると、パッケージ一覧にVRCFuryが表示されます。インストールはプロジェクトごとに必要です。VCCで対象のプロジェクトの **Manage Project** を開き、**VRCFury** の右にある **+** をクリックしてください。
+
+</details>
+<details>
+<summary>パッケージ一覧にVRCFuryが表示されない</summary>
+
+**VCC** では **Manage Project → Selected Repos** を開き、**VRCFury Repo** にチェックが入っているか確認してください。**ALCOM** では **VPMリポジトリ** で **VRCFury Repo** が有効になっているか確認してください。
+
+一覧にない場合は、[リポジトリを追加](#_top)してから、もう一度 `VRCFury` を検索してください。
+
+</details>
+<details>
+<summary>インストールしたのにUnityにVRCFuryが表示されない</summary>
+
+VRCFuryをインストールしたプロジェクトを開いているか確認してください。インポートが終わると、Unityの **Tools** メニューに **VRCFury** が表示されます。
+
+表示されない場合は **Window → General → Console** を開き、[スクリプトエラー](../script-errors/)がないか確認してください。別のパッケージのエラーでもVRCFuryが読み込まれないことがあります。
+
+</details>
+
+<details data-pagefind-ignore>
+<summary id="方法2-vrcfury-installer">VCCやALCOMを使わずにインストールする <span>サポート対象外</span></summary>
+
+**単体インストーラーはサポート対象外であり、推奨していません。** できる限り[VRChat Creator Companion](#how-to-install-vrcfury)をお使いください。
+
+どちらも使えない場合は、[VRCFury Installer](https://vrcfury.com/installer)をダウンロードしてUnityプロジェクトにインポートします。更新はUnityの **Tools → VRCFury → Update VRCFury** から確認できます。
+
+</details>
+</div>
+
+[Discordで質問する](https://vrcfury.com/discord)
+</div>

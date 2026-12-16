@@ -1,0 +1,49 @@
+---
+title: はじめに
+description: VRCFury対応のアバターやプレハブの使い方と、自作のアバターやプレハブに機能を追加する方法を紹介します。
+template: splash
+prev: false
+next: false
+hero:
+  title: <span>VRCFury</span>の使い方
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+import StartPaths from '../../../components/StartPaths.astro';
+
+<div class="getting-started">
+
+<StartPaths />
+
+<section id="using-assets">
+<h2>アバターやプレハブを使う</h2>
+
+[VRCFuryをインストール](../download/)したら、アバターやプレハブに付属の説明に従ってください。**通常はVRCFuryの設定を変更する必要はありません。**
+
+<dl>
+  <dt>アバター本体</dt>
+  <dd>アバターをインポートしたら、付属のシーンを開きます。プレハブだけが付属している場合は、プレハブをシーンにドラッグします。</dd>
+  <dt>衣装や小物などの追加アセット</dt>
+  <dd>制作者から配置場所の指定がなければ、プロジェクトウィンドウからプレハブをヒエラルキーのアバター名の上にドラッグします。アバターの下に一段下がって表示されれば、正しく配置できています。</dd>
+</dl>
+
+VRCFuryはアバターのアップロード時に自動で動作します。
+</section>
+
+<section id="creating">
+<h2>アバターやプレハブを制作する</h2>
+
+VRCFuryのコンポーネントを使うと、[衣装を着せたり](../clothes/)、[手の形に合わせて表情を変えたり](../components/gestures/)、[小物に専用のアニメーターやメニューを付けたり](../components/full-controller/)できます。
+
+<LinkCard title="VRCFuryのコンポーネント一覧" href="../components/" />
+
+[プレハブを配布する](../artists/)場合は、プレハブ自体にコンポーネントを追加しておくと、設定も一緒に配布できます。
+
+### Unityでコンポーネントを追加する
+
+[VRCFuryをインストール](../download/)したら、ヒエラルキーでアバターや設定したいオブジェクトを選びます。インスペクターの一番下にある **コンポーネントを追加** をクリックし、**VRCFury** を検索します。使いたいコンポーネントを選び、インスペクターで設定してください。
+
+再生モードに入るときやアップロード時に、VRCFuryがアバターのコピーに設定を反映します。
+</section>
+
+</div>

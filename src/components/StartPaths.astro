@@ -1,0 +1,31 @@
+---
+import { LinkCard } from '@astrojs/starlight/components';
+
+const { lang, siteTitleHref } = Astro.locals.starlightRoute;
+const guide = siteTitleHref + 'getting-started/';
+---
+
+<div class="start-paths">
+  <LinkCard
+    href={guide + '#using-assets'}
+    title={lang === 'ja' ? 'アバターやプレハブにVRCFuryが必要な方' : 'My avatar or prefab requires VRCFury'}
+    description={lang === 'ja'
+      ? '制作者が設定を済ませているので、通常はUnityプロジェクトにVRCFuryをインストールするだけで使えます。'
+      : 'If the creator has already set everything up, you just need to install VRCFury in your Unity project.'}
+  />
+  <LinkCard
+    href={guide + '#creating'}
+    title={lang === 'ja' ? 'アバターやプレハブを制作する方' : 'I’m making my own avatar or prefab'}
+    description={lang === 'ja'
+      ? 'Unityで衣装を取り付けたり、表情を設定したり、プレハブにメニューを組み込んだりできます。'
+      : 'Use VRCFury to attach clothing, set up facial expressions, or give a prefab its own menu.'}
+  />
+</div>
+
+<style>
+  .start-paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+title: Getting Started
+description: How to use an avatar that requires VRCFury or add VRCFury components to your own avatar or prefab.
+template: splash
+prev: false
+next: false
+hero:
+  title: Getting <span>started</span>
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+import StartPaths from '../../components/StartPaths.astro';
+
+<div class="getting-started">
+
+<StartPaths />
+
+<section id="using-assets">
+<h2>Use an avatar or prefab</h2>
+
+Once you’ve [installed VRCFury](../download/), follow the instructions that came with your avatar or prefab. **You usually won’t need to change any VRCFury settings.**
+
+<dl>
+  <dt>Avatar base</dt>
+  <dd>After importing the avatar, open the scene that came with it. If the creator only provided a prefab, drag it into your scene.</dd>
+  <dt>Clothing, prop, or other add-on</dt>
+  <dd>Unless the creator specifies a different location, drag the prefab from the Project window onto your avatar’s name in the Hierarchy. It should appear one level below the avatar.</dd>
+</dl>
+
+VRCFury runs automatically when you upload your avatar.
+</section>
+
+<section id="creating">
+<h2>Creating an avatar or prefab</h2>
+
+You can use VRCFury components to [attach clothing](../clothes/), [change expressions with hand gestures](../components/gestures/), or [give a prop its own animator and menu](../components/full-controller/).
+
+<LinkCard title="All VRCFury components" href="../components/" />
+
+If you’re [distributing a prefab](../artists/), put the components on the prefab itself so your settings go with it.
+
+### Adding a component in Unity
+
+After [installing VRCFury](../download/), select your avatar or prop in the Hierarchy. Click **Add Component** at the bottom of the Inspector and search for **VRCFury**. Select a component to edit its settings.
+
+When you enter Play Mode or upload, VRCFury applies your settings to a temporary copy of the avatar.
+</section>
+
+</div>
