@@ -8,6 +8,7 @@ import { actionGroups } from './src/actionGroups.mjs';
 function reference(section, label, ja, groups) {
   return {
     label,
+    collapsed: true,
     translations: { ja },
     items: [
       section,
@@ -75,6 +76,7 @@ export default defineConfig({
         'getting-started',
         {
           label: 'Guides',
+          collapsed: true,
           translations: { ja: 'ガイド' },
           items: [
             'clothes',
@@ -91,6 +93,7 @@ export default defineConfig({
         reference('actions', 'Actions', 'アクション', actionGroups),
         {
           label: 'SPS',
+          collapsed: true,
           items: [
             'sps',
             'sps/plug',
@@ -106,6 +109,7 @@ export default defineConfig({
         },
         {
           label: 'Troubleshooting',
+          collapsed: true,
           translations: { ja: 'トラブルシューティング' },
           items: [
             'faq',
@@ -116,6 +120,7 @@ export default defineConfig({
         },
         {
           label: 'Technical Reference',
+          collapsed: true,
           translations: { ja: '技術資料' },
           items: ['technical/wd', 'api', 'fixes'],
         },

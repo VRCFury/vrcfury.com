@@ -3,7 +3,7 @@ title: "World Drop"
 description: "Leave a prop in place as you walk away."
 ---
 
-Holds an object in place in the world while you move away. When the action ends, the object follows your avatar again.
+World Drop holds an object in place in the world while you move away. When the action ends, the object follows your avatar again.
 
 ## Example
 

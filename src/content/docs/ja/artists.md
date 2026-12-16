@@ -6,7 +6,9 @@ title: プレハブを配布する
 
 小物と VRCFury の設定を同じプレハブにまとめます。アップロード時にアバターのコピーに設定が反映されるので、プレハブを外して再ビルドすれば元に戻ります。
 
-## コントローラーとメニュー {#merge-in-a-custom-controller--menu--parameters}
+<span id="merge-in-a-custom-controller--menu--parameters"></span>
+
+## コントローラーとメニュー {#include-a-controller-and-menu}
 
 [フルコントローラー](../components/full-controller/)でコントローラー、メニュー、パラメーターを統合します。プレハブを基準に録画すれば、利用者が名前を変えても動きます。複数置いても独立して動くように、共有するパラメーターだけをグローバルにします。
 

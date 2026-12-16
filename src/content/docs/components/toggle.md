@@ -88,3 +88,5 @@ Give each shirt the tag `tops` and each pair of pants `bottoms`. A jumpsuit tagg
 #### One slider with several presets {#solution-2-create-a-slider}
 
 Enable **Use a Slider (Radial)** and add a [Flipbook Builder](../../actions/flipbook-builder/) action. Make one page per outfit and assign actions such as [Material Swap](../../actions/material-swap/) to each page. With passthrough enabled, zero is reserved for the off state.
+
+The [outfit selector guide](../../guides/outfits/) shows both approaches with the same wardrobe.

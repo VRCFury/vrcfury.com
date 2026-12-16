@@ -50,6 +50,6 @@ TPS depth animations are not automatically imported; recreate any needed effects
 
 ## Interacting with Older Avatars
 
-SPS3 remains compatible with older systems when the relevant [SPS Options compatibility settings](../#legacy-compatibility-options) are enabled.
+SPS3 remains compatible with older systems when the relevant [SPS Options compatibility settings](../compatibility/#legacy-compatibility-options) are enabled.
 
-Check the [cross-version limitations](../#cross-version-limitations), especially for SPS2 Legacy Mode, custom channels, guided paths, and radius offset. Deformation compatibility alone does not guarantee that every older animation or haptic feature works.
+Check the [cross-version limitations](../compatibility/#cross-version-limitations), especially for SPS2 Legacy Mode, custom channels, guided paths, and radius offset. Deformation compatibility alone does not guarantee that every older animation or haptic feature works.

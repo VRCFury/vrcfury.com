@@ -3,7 +3,7 @@ title: "Change SPS Channels"
 description: "Temporarily change which plugs and sockets match."
 ---
 
-Temporarily replaces the [channels](../../sps/channels/) on a plug or socket. Select an object with exactly one plug or socket. You can include the public channel and up to two custom channels, each with its own **Allow Self** and **Allow Others** settings.
+Change SPS Channels temporarily replaces the [channels](../../sps/channels/) on a plug or socket. Select an object with exactly one plug or socket. You can include the public channel and up to two custom channels, each with its own **Allow Self** and **Allow Others** settings.
 
 **Final channel list** includes automatic channels. At least one channel must remain. Hip avoidance still follows the component’s settings and location. The original channels return when the action ends.
 

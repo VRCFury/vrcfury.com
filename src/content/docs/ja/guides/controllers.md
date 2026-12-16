@@ -7,7 +7,7 @@ title: コントローラー付きプレハブを配布する
 
 1. レンズと画面を `Camera` の子にします。Camera を基準に録画し、レンズのパスが `Lens` になるようにします。
 2. FX コントローラーと表情パラメーターに Float の `Zoom` を作り、表情メニューのラジアルパペットにも同じ名前を指定します。
-3. Camera に[フルコントローラー](../../components/full-controller/)を追加し、FX コントローラー、メニュー、表情パラメーターを指定します。メニューの接頭辞は `Props/Camera` にします。
+3. Camera に[フルコントローラー](../../components/full-controller/)を追加し、FX コントローラー、メニュー、表情パラメーターを指定します。メニューの **統合先のパス** は `Props/Camera` にします。
 
 [![カメラのコントローラー、メニュー、パラメーター](/img/components/ja-full-controller.png)](/img/components/ja-full-controller.png)
 

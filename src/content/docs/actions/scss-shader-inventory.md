@@ -3,7 +3,7 @@ title: "SCSS Shader Inventory"
 description: "Switch an inventory slot in Silent’s shader."
 ---
 
-Shows or hides parts of a mesh set up with Shader Inventory in [Silent’s SCSS](https://github.com/s-ilent/scss).
+Shader Inventory in [Silent’s SCSS](https://github.com/s-ilent/scss) groups parts of a mesh into slots. This action controls one slot at a time.
 
 ## Example
 

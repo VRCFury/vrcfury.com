@@ -77,7 +77,7 @@ OSC や[フルコントローラー](../full-controller/#global-parameters)と�
 
 [![Props/Camera で Camera をオンにする設定](/img/components/ja-toggle.png)](/img/components/ja-toggle.png)
 
-カメラの画面も同時に切り替えるには、アクションの下の **+** から[マテリアルの交換](../../actions/material-swap/)を追加します。
+カメラの画面も同時に切り替えるには、アクションの下の **+** から[マテリアルの切り替え](../../actions/material-swap/)を追加します。
 
 ### 衣装を1つずつ選ぶ {#toggle-sets-one-at-a-time}
 
@@ -87,4 +87,6 @@ OSC や[フルコントローラー](../full-controller/#global-parameters)と�
 
 #### 1本のスライダーで切り替える {#solution-2-create-a-slider}
 
-スライダーを有効にし、[フリップブック](../../actions/flipbook-builder/)を追加します。衣装ごとにページを作り、[マテリアルの差し替え](../../actions/material-swap/)などを設定します。パススルーが有効なときはゼロがオフ用に確保されます。
+スライダーを有効にし、[フリップブックビルダー](../../actions/flipbook-builder/)を追加します。衣装ごとにページを作り、[マテリアルの切り替え](../../actions/material-swap/)などを設定します。パススルーが有効なときはゼロがオフ用に確保されます。
+
+[衣装の切り替えガイド](../../guides/outfits/)では、同じ衣装をボタンとスライダーで切り替える方法を比較できます。

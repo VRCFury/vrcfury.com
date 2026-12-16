@@ -45,4 +45,4 @@ Names change to describe the counterpart of the selected plug/socket. The true/f
 
 For measurements with units, **Local** is usually preferred because it scales with the avatar. **Meters** stays in world-space units. **Plug Lengths** normalizes the measurement to the plug's length. Legacy size and entry-radius values depend on the data supplied by the older setup and may be approximate or unavailable.
 
-See [depth animations](../animations/) and [compatibility](../compatibility/) for related settings.
+See [compatibility](../compatibility/) for limitations when one avatar uses an older system.

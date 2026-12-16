@@ -3,7 +3,7 @@ title: "Reset Physbone"
 description: "Restart a group of PhysBones after a settings change."
 ---
 
-Briefly switches the PhysBones on the selected object **and its children** off and back on. This resets their pose and reloads their settings. If you animate a PhysBone setting, put the reset in the same action list.
+Reset Physbone briefly switches the PhysBones on the selected object **and its children** off and back on. This resets their pose and reloads their settings. If you animate a PhysBone setting, put the reset in the same action list.
 
 ## Example
 

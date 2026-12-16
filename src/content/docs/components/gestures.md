@@ -9,6 +9,8 @@ Gestures plays expressions or animations in response to hand signs. One sign can
 
 Each row pairs a hand sign with a list of [actions](../../actions/). **Combo** requires both hands to match their assigned signs at the same time.
 
+For two expressions you can use separately or together, see [Set up hand gestures](../../guides/gestures/). To pause gesture controls for a photo, use [Disable Hand Controls](../../actions/disable-hand-controls/).
+
 The **+** inside a row adds another action to that sign. The **+** below the list creates a separate gesture.
 
 ## Options

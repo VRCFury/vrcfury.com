@@ -3,7 +3,7 @@ title: "Material Swap"
 description: "Replace one material on a renderer."
 ---
 
-Replaces one material on a renderer. The slot number matches the **Element** number in Unity’s **Materials** list. The first slot is `0`.
+Material Swap replaces one material on a renderer. The slot number matches the **Element** number in Unity’s **Materials** list. The first slot is `0`.
 
 ## Example
 

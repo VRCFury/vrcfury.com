@@ -3,7 +3,7 @@ title: "Material Property"
 description: "Animate a shader setting by name."
 ---
 
-Changes a shader property such as an emission color. Many shaders let you right-click a field to copy its property name. If you lock the shader, mark the property as animated before locking it.
+Material Property changes a shader property such as an emission color. Many shaders let you right-click a field to copy its property name. If you lock the shader, mark the property as animated before locking it.
 
 All materials on the renderer that use that property name receive the change. To target one material, give its property a unique name if your shader supports it. See [Poiyomi’s Rename Animated](https://www.poiyomi.com/general/locking#rename-animated).
 

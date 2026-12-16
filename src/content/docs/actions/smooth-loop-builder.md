@@ -3,7 +3,7 @@ title: "Smooth Loop Builder"
 description: "Blend between two states and back again."
 ---
 
-Blends from **State A** to **State B** and back. **Loop time (seconds)** sets the duration of a full cycle. For breathing, set the chest blendshape to a different weight in each state.
+Smooth Loop Builder blends from **State A** to **State B** and back. **Loop time (seconds)** sets the duration of a full cycle.
 
 ## Example
 

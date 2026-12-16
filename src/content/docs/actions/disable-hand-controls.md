@@ -3,7 +3,7 @@ title: "Disable Hand Controls"
 description: "Pause controls driven by hand poses."
 ---
 
-Disables hand gesture controls across the avatar. This can affect facial expressions, props triggered by gestures, and the visible hand poses themselves.
+Disable Hand Controls pauses gesture controls across the avatar. This can affect facial expressions, props triggered by gestures, and the visible hand poses themselves.
 
 ## Example
 

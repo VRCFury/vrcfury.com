@@ -3,7 +3,7 @@ title: "Disable Blinking"
 description: "Keep eye tracking from interrupting an expression."
 ---
 
-Gives animations control of **Eyes & Eyelids**. This pauses automatic blinking and eye movement, including blinks from [Blink Controller](../../components/blink-controller/). Pair it with a closed-eye expression to keep the eyelids still.
+Disable Blinking gives animations control of **Eyes & Eyelids**. This pauses automatic blinking and eye movement, including blinks from [Blink Controller](../../components/blink-controller/).
 
 ## Example
 

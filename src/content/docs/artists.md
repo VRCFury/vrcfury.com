@@ -6,7 +6,9 @@ title: Distributing prefabs
 
 Keep the prop and its VRCFury components together on one prefab. VRCFury applies the setup to a temporary copy of the avatar during upload. Removing the prefab removes its changes on the next build.
 
-## Include a controller and menu {#merge-in-a-custom-controller--menu--parameters}
+<span id="merge-in-a-custom-controller--menu--parameters"></span>
+
+## Include a controller and menu
 
 [Full Controller](../components/full-controller/) merges an existing controller, menu, and parameter file. Record clips relative to the prefab so users can rename it. VRCFury gives parameters private names by default, which lets two instances work independently. Mark only intentionally shared parameters as global.
 

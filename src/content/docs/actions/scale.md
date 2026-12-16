@@ -3,7 +3,7 @@ title: "Scale"
 description: "Resize an object relative to its original size."
 ---
 
-Multiplies the object’s current scale. A multiplier of `2` changes a scale of `0.75` to `1.5`.
+Scale multiplies the object’s current size. A multiplier of `2` changes a scale of `0.75` to `1.5`.
 
 ## Example
 

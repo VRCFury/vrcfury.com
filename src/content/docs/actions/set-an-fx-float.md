@@ -3,7 +3,7 @@ title: "Set an FX Float"
 description: "Drive a parameter in the FX controller."
 ---
 
-Animates a parameter in the FX controller. VRCFury can convert an existing Bool or Int to a Float and adjust its conditions.
+Set an FX Float animates a parameter in the FX controller. VRCFury can convert an existing Bool or Int to a Float and adjust its conditions.
 
 :::caution
 Choose a parameter that only animations control. A menu or VRChat can’t drive that same parameter. Built-in VRChat parameters are unavailable.

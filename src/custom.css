@@ -23,7 +23,7 @@
   opacity: 0.6;
 }
 
-main:has(.component-heading) .sl-markdown-content {
+html[data-has-sidebar] main .sl-markdown-content {
   > p:first-child {
     color: var(--sl-color-white);
     font-size: var(--sl-text-lg);

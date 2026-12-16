@@ -3,7 +3,7 @@ title: "Poiyomi UV Tile"
 description: "Control a section of a mesh by UV tile."
 ---
 
-Shows or hides part of a mesh using [Poiyomi UV Tile Discard](https://www.poiyomi.com/special-fx/uv-tile-discard).
+Poiyomi UV Tile shows or hides part of a mesh using [Poiyomi UV Tile Discard](https://www.poiyomi.com/special-fx/uv-tile-discard).
 
 ## Example
 

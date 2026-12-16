@@ -1,61 +1,34 @@
 ---
-title: "VRCFury for Worlds"
-description: Udon utilities, SPS support, Udon Cleaner, and world editor fixes included with VRCFury.
+title: VRCFury for worlds
+description: Connect Udon behaviours, configure SPS, and manage generated files in Unity.
 ---
 
-VRCFury for Worlds is included in the standard VRCFury package. There is no separate "worlds edition" to install.
-
-If your project is a VRChat World project with Udon available, VRCFury adds a set of world-specific tools:
+The same [VRCFury package](../download/) works in avatar and world projects. In a VRChat world project with Udon, you can connect scene objects to prefabs, subscribe to Unity events, and read SPS measurements.
 
 ## UdonDI
 
-UdonDI is a simple dependency injection system for world Udon behaviours.
-
-It uses two VRCFury components:
-
-* [UdonDI - Register Component](../components/udon-di-register/)
-* [UdonDI - Inject Field](../components/udon-di-inject/)
+UdonDI fills references when you enter Play Mode or build the world. A prefab can refer to a scene object without storing that reference in the prefab.
 
 ### How registration works
 
-Add `UdonDI - Register Component` to the object that owns the component you want to expose.
-
-When VRCFury processes the scene, it registers every non-editor-only component on that same GameObject under the optional `Registered ID`.
-
-Notes:
-
-* The ID is optional if you only expect one matching service.
-* Matching is by both ID and assignable type.
-* `GameObject` injection is supported as a convenience.
-* Array fields are supported and receive every matching service.
+[Register Component](../components/udon-di-register/) makes every component on its GameObject available except editor-only components. Leave **Registered ID** blank for a single service. If two video players have separate access lists, give each list an ID.
 
 ### How injection works
 
-Add `UdonDI - Inject Field` to the object that contains the target field.
+[Inject Field](../components/udon-di-inject/) looks for the exact field name on Udon or UdonSharp behaviours on its GameObject. The registered ID and field type must match. A GameObject field can receive the object itself. An array receives all matches.
 
-VRCFury then:
-
-* Looks for Udon and U# components on that same object
-* Finds a field with the exact name you entered
-* Injects the matching registered component during play mode setup or build processing
-
-If no matching field exists, no matching service exists, or a non-array field has multiple matches, VRCFury fails the processing step with a clear error.
+Processing stops if the field is missing, there are no matches, or a single field has several matches.
 
 ### Example
 
-If you want every video player prefab to receive a reference to one shared access-control behaviour:
-
-1. Put `UdonDI - Register Component` on the access-control object.
-1. Put `UdonDI - Inject Field` on the video player object or prefab.
-1. Set `Field on this object to inject into` to the field name on the Udon behaviour (probably accessControl)
-
-That field will be filled automatically when VRCFury runs.
+1. Add **Register Component** to the object with the shared access list.
+2. Add **Inject Field** to a video player prefab.
+3. Enter the field name from the player script, such as `accessControl`. Use the same ID on both sides.
+4. Enter Play Mode and check that two instances of the player reference the same access list.
 
 ## InjectUnityAction
 
-This feature lets UdonSharp methods automatically subscribe to UnityEvents on the same GameObject.
-
-Example:
+An UdonSharp method can subscribe to a UnityEvent on another component on the same GameObject. Put this behaviour beside a Button.
 
 ```csharp
 using com.vrcfury.udon.Attributes;
@@ -70,91 +43,35 @@ public class MyButtonHandler : UdonSharpBehaviour {
 }
 ```
 
-If that behaviour is on the same GameObject as a `Button`, VRCFury finds the `onClick` UnityEvent and adds a persistent call that forwards to the Udon backing behaviour through `SendCustomEvent`.
+VRCFury finds the exact event name `onClick` and adds a persistent call through `SendCustomEvent`. The method must return `void` and take no arguments.
 
-Rules:
+## SPS for worlds
 
-* The method must be `void` and take no arguments.
-* The UnityEvent name must match exactly.
-* The event must exist on another component on the same GameObject.
+Create a [plug](../sps/plug/) or [socket](../sps/socket/) under **Tools → VRCFury → SPS**. Keep every parent of a world socket at a positive, uniform scale. VRCFury bakes the components and generated materials into the build copy.
 
-This is useful for buttons, toggles, sliders, and similar Unity UI or component events where manual wiring would otherwise be repetitive.
-
-## SPS for Worlds
-
-World projects can use the normal VRCFury SPS authoring workflow:
-
-* `Tools > VRCFury > SPS > Create Plug`
-* `Tools > VRCFury > SPS > Create Socket`
-
-During processing, VRCFury bakes world SPS components into the build copy of the scene and writes any generated material assets into VRCFury-managed temporary storage automatically.
-
-What is supported:
-
-* SPS plugs in worlds
-* SPS sockets in worlds
-* SPS3 deformation, including channels, guided paths, radius offset, and legacy compatibility
-* [SPS Plug Udon Support](../components/sps-plug-udon-support/) and [SPS Socket Udon Support](../components/sps-socket-udon-support/) for reading interaction measurements from Udon
-
-What is not currently part of the worlds pipeline:
-
-* Avatar-style depth/radius action lists and expression menus
-* Change SPS Channels actions
-
-Keep world socket hierarchies uniformly and positively scaled; support for sockets under non-uniform scale is avatar-only. See [SPS](../sps/) for setup and cross-version compatibility.
+Worlds support channels, guided paths, radius offset, and legacy compatibility. Use [Plug Udon Support](../components/sps-plug-udon-support/) or [Socket Udon Support](../components/sps-socket-udon-support/) to read measurements. Avatar menus, depth and radius action lists, and Change SPS Channels are unavailable in worlds.
 
 ## Udon Cleaner
 
-The Udon Cleaner is OPTIONAL.
-
-Enable it here:
-
-* `Tools > VRCFury > Settings > Enable Udon Cleaner (Alpha)`
-
-Before enabling it:
-
-* Back up the project first
-* Do not enable it in a project you use to distribute Unity packages unless you understand the compatibility tradeoff
-* If you ever want to remove it, disable the menu item first instead of uninstalling VRCFury
-
-### What it changes
-
-When enabled, the Udon Cleaner removes most of the generated Udon asset noise that normally leaks into `Assets`, scenes, prefabs, and prefab overrides.
-
-Specifically, it:
-
-* Moves UdonSharp `.asset` program assets out of your normal `Assets` tree into VRCFury-managed temporary storage
-* Does the same for `SerializedUdonPrograms`
-* Clears generated `programSource` and `serializedProgramAsset` references before scenes and prefabs are saved
-* Removes junk prefab overrides created only by Udon/UdonSharp bookkeeping
-* Clears generated `DynamicMaterials` and `DynamicPrefabs` entries from `VRC_SceneDescriptor` before save
-* Stops several Udon/UdonSharp editor hooks from constantly rewriting the scene just because you opened, saved, or inspected something
-
-The practical result is:
-
-* Far less random scene churn
-* Far fewer meaningless prefab overrides
-* Cleaner git history
-* A much more usable prefab overrides dropdown
+This optional tool reduces changes to scenes and prefabs caused by generated Udon files. Back up the project before enabling **Tools → VRCFury → Settings → Enable Udon Cleaner (Alpha)**.
 
 ### Compatibility warning
 
-Projects exported as Unity packages while the Udon Cleaner is enabled are only safe to import into projects that also use the Udon Cleaner.
+:::caution
+Packages exported with Udon Cleaner enabled require it in the receiving project too. Leave it off when distributing assets to people who might use the standard SDK setup.
+:::
 
-If you distribute packages to other people (who may not use Udon Cleaner), the safest workflow is to keep the cleaner disabled.
+### What it changes
+
+* Moves generated UdonSharp program assets and `SerializedUdonPrograms` into temporary storage.
+* Clears generated `programSource` and `serializedProgramAsset` references and redundant prefab overrides before saving.
+* Removes generated `DynamicMaterials` and `DynamicPrefabs` entries from the scene descriptor.
+* Prevents some Udon editor hooks from rewriting unchanged scenes.
 
 ### Removing the cleaner
 
-To remove it:
+Turn off **Enable Udon Cleaner (Alpha)** before uninstalling VRCFury. Let Unity reload scripts and wait for the repair to finish. It restores the original program asset layout and repairs prefabs and scenes, including scenes that are closed.
 
-1. Turn off `Tools > VRCFury > Settings > Enable Udon Cleaner (Alpha)`.
-1. Let VRCFury reload scripts and run its uninstall/repair step.
-1. Wait for it to restore the normal Udon asset layout and repair prefabs and scenes.
+## Automatic fixes
 
-VRCFury's uninstall path explicitly reorganizes program assets back to the vanilla layout and repairs prefabs, open scenes, and unloaded scenes.
-
-Disable Udon Cleaner before removing VRCFury so it can restore the original files.
-
-## Automatic Fixes
-
-Just like for Avatar projects, VRCFury patches many World-related editor issues, documented on the [Automatic Fixes](../fixes/) page.
+See [Automatic Fixes](../fixes/) for world editor patches.

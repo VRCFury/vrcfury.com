@@ -3,7 +3,7 @@ title: "Animation Clip"
 description: "Play a recorded or imported Unity animation."
 ---
 
-Plays a Unity animation clip. Use a clip when timing matters, for example when a prop unfolds before it lights up. Enable **Loop Time** on the clip to repeat it.
+A Unity animation clip can change several properties over time. Use a clip when timing matters, for example when a prop unfolds before it lights up. Enable **Loop Time** on the clip to repeat it.
 
 VRCFury first looks for the animated objects relative to the object with the component. If the clip targets a child of a prefab, you can move the whole prefab without rewriting the clip’s paths. [Full Controller](../../components/full-controller/) uses a similar lookup.
 

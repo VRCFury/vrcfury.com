@@ -3,7 +3,7 @@ title: "Enable SPS"
 description: "Switch deformation on for a plug."
 ---
 
-Starts the [SPS Plug](../../components/sps-plug/) with SPS disabled and enables it while the action runs.
+Enable SPS lets a toggle or gesture control when an [SPS Plug](../../components/sps-plug/) deforms. Deformation starts off and runs only while the action is active.
 
 ## Example
 

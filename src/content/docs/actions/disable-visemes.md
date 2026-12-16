@@ -3,7 +3,7 @@ title: "Disable Visemes"
 description: "Pause lip sync during a mouth animation."
 ---
 
-Gives animations control of **Mouth & Jaw**. Lip sync and [Advanced Visemes](../../components/advanced-visemes/) pause while the action is active.
+Disable Visemes gives animations control of **Mouth & Jaw**. Lip sync and [Advanced Visemes](../../components/advanced-visemes/) pause while the action is active.
 
 ## Example
 

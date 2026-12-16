@@ -1,17 +1,22 @@
 ---
-title: "Write Default Bugs in Unity"
+title: Write Defaults in Unity
+description: Examples of properties getting stuck, drifting, or resetting during transitions.
 ---
 
-Unity's animator has tons of undocumented bugs involving Write Defaults (WD), blendtrees, layers and masks, many of which
-are still being discovered to this day. Some depend on the WD setting; others happen with either setting.
-These are the bugs we are currently aware of.
+Write Defaults (WD) controls how an Animator state treats properties its motion leaves out. A state with WD Off can keep writing a previous value even if the clip has no curve for it. Other layers can then lose control of that property.
 
-The examples below were tested in Unity **2022.3.22f1** on Windows, in both Edit Mode and Play Mode.
-The PhysBone examples use SDK **3.10.6-beta.4**. Other Unity and SDK versions may behave differently.
+For a toggle that won’t turn off, start with [Fix Write Defaults](../../broken-wd/). For a custom controller, compare the behavior you see with these examples.
 
-An **earlier** layer appears higher in the layer list. A **later** layer appears further down the list and normally
-has higher priority. WD Off does not always mean "leave this property alone": a state can keep writing a property's
-previous value even if its animation does not contain that property.
+| Symptom | Check first |
+| --- | --- |
+| A prop stays on | [Mixed settings](#wd-off-layers-prevent-wd-on-resets) or [None motions](#wd-off-none-motions-can-freeze-animated-properties) |
+| A value grows each frame | [Direct blend trees](#wd-off-direct-blendtrees-can-accumulate-values-every-frame) or [normalized trees](#wd-off-blendtrees-can-drift-with-constant-inputs) |
+| A material swap never happens | [Avatar masks](#broken-properties-in-masked-layers) |
+| A value jumps during a fade | [State transitions](#wd-on-transitions-can-ignore-earlier-layers) or [partial weights](#partial-blendtree-weights-can-ignore-earlier-layers) |
+
+The examples were tested on Windows in Unity **2022.3.22f1**, in Edit Mode and Play Mode. The PhysBone examples use SDK **3.10.6-beta.4**. Results may vary across versions.
+
+An **earlier** layer appears higher in the list. A **later** layer appears farther down and normally has higher priority.
 
 ## WD Off Layers Prevent WD On Resets
 
@@ -48,7 +53,7 @@ Keeping all states within a layer on the same WD setting avoids this particular 
 ## WD Off Direct Blendtrees Can Accumulate Values Every Frame
 
 In an unnormalized direct blendtree with WD Off, a child which omits a property can still add its previous value to
-the blend. Values may grow or shrink every frame, causing them to fly off into oblivion. For example, after a
+the blend. Values may grow or shrink every frame. For example, after a
 property is set to 10, one child animating it to 10 and another omitting it, both at weight 1, can produce
 20, 30, 40, 50 on successive frames.
 
@@ -106,7 +111,7 @@ controllers use WD On. Only the later controller needs to use WD Off for this in
 
 The interference is not limited to transforms. A WD Off controller animating one float on a component can prevent
 another controller from animating a different float on the same component. A controller playing a real empty clip
-can also interfere; see [WD Off Empty Clips Can Block Resets and Other Controllers](#wd-off-empty-clips-can-block-resets-and-other-controllers).
+can also interfere. See [WD Off Empty Clips Can Block Resets and Other Controllers](#wd-off-empty-clips-can-block-resets-and-other-controllers).
 
 Possible workarounds include:
 
@@ -160,7 +165,7 @@ the SDK copies a custom controller's base-layer mask to its playable-layer mask,
 
 A WD Off state with a "none" (null) motion, or a null blendtree child, can freeze properties which its layer previously
 animated. Earlier layers can then be prevented from changing those properties even with explicit animation curves.
-This also happens when both layers use WD Off; mixed WD settings are not required.
+This also happens when both layers use WD Off. Mixed WD settings are not required.
 
 Replace "none" motions and null blendtree children with real animation clips. A clip containing at least one
 property, which does not have to be a valid binding, avoids this lock in the tested cases. Weighting the offending
@@ -189,7 +194,7 @@ fix either problem.
 
 On an override layer, a WD On state transition can blend from the object's default (resting) value instead of the
 value supplied by an earlier layer. This happens when one state animates the property and the other state omits it.
-It can happen with ordinary animation clips; blendtrees and animated parameters are not required.
+It can happen with ordinary animation clips. Blendtrees and animated parameters are not required.
 
 For example, suppose the default is 3 and an earlier layer continuously sets 5. A later WD On layer is in a state
 which omits the property, so the visible value is 5. It then transitions to a state setting 10. Halfway through,
