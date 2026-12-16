@@ -1,0 +1,90 @@
+// The sidebar and component directory share the same order.
+export const componentGroups = [
+  {
+    label: 'Menus and controls',
+    ja: 'メニューと操作',
+    items: [
+      'toggle',
+      'full-controller',
+      'move-menu-item',
+      'reorder-menu-item',
+      'override-menu-icon',
+      'override-menu-settings',
+      'security-pin-number',
+      'security-restricted',
+      'toes-puppet',
+    ],
+  },
+  {
+    label: 'Clothing and props',
+    ja: '衣装と小物',
+    items: [
+      'armature-link',
+      'blendshape-link',
+      'show-in-first-person',
+      'gizmo',
+      'anchor-override-fix',
+      'cs-retarget',
+      'hc-retarget',
+    ],
+  },
+  {
+    label: 'Expressions and speech',
+    ja: '表情とリップシンク',
+    items: [
+      'gestures',
+      'blink-controller',
+      'advanced-visemes',
+      'when-talking-state',
+      'cross-eye-fix',
+      'remove-built-in-blinking',
+      'remove-hand-gestures',
+      'senky-gesture-driver',
+    ],
+  },
+  {
+    label: 'Colliders and SPS',
+    ja: 'コライダーと SPS',
+    items: [
+      'global-collider',
+      'advanced-collider',
+      'touch-sender',
+      'sps-touch-zone',
+      'sps-plug',
+      'sps-socket',
+      'sps-options',
+    ],
+  },
+  {
+    label: 'Build and optimization',
+    ja: 'ビルドと最適化',
+    items: [
+      'apply-during-upload',
+      'delete-during-upload',
+      'blendshape-optimizer',
+      'direct-tree-optimizer',
+      'mmd-compatibility',
+      'fix-write-defaults',
+      'descriptor-debugger',
+    ],
+  },
+  {
+    label: 'Worlds',
+    ja: 'ワールド',
+    items: [
+      'udon-di-register',
+      'udon-di-inject',
+      'sps-plug-udon-support',
+      'sps-socket-udon-support',
+    ],
+  },
+  {
+    label: 'Older components',
+    ja: '旧コンポーネント',
+    items: [
+      'bounding-box-fix',
+      'parameter-compressor',
+      'droppable',
+    ],
+  },
+];

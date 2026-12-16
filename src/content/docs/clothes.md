@@ -22,7 +22,7 @@ Linking the clothing armature "attaches" the clothes to your avatar's bones. Bew
 
 ![image](/img/linking-clothes/230132215-9b69760b-b4fa-404c-b091-dff886929c76.png)
 
-3. Click "Add Component", and add a `VRCFury | Armature Link` component.
+3. Click **Add Component** and choose [Armature Link](../components/armature-link/).
 
 ![image](/img/linking-clothes/230132323-fa7422c1-f883-4d3c-b498-ad100bf0a617.png)
 
@@ -45,7 +45,7 @@ This should be avoided when designing new clothes, since it prevents clothes fro
 
 If the clothing has Blendshapes with the same names as the ones on the avatar's body, you can link them automatically.
 
-1. Add a `VRCFury | Blendshape Link` component below the Armature Link component you made earlier.
+1. Add [BlendShape Link](../components/blendshape-link/) to the same object as Armature Link.
 
 ![image](/img/linking-clothes/230133123-1c50e6c3-80e4-4240-b0c2-ddc1702c711f.png)
 
@@ -74,6 +74,6 @@ If your clothes have blendshape names that differ from the base, eg. spelled dif
 
 Blendshapes driven by VRChat directly, like Visemes or Blinking, are special and cannot be linked by Blendshape Link as they are not driven through animations.
 
-If you need to link these Blendshapes, either merge the meshes using an app like blender, or use an [Advanced Visemes](../components/other/#advanced-visemes) or [Blink Controller](../components/other/#blink-controller) component.
+If you need to link these Blendshapes, either merge the meshes using an app like blender, or use an [Advanced Visemes](../components/advanced-visemes/) or [Blink Controller](../components/blink-controller/) component.
 Note: Advanced Visemes are created using a simplified estimation of VRChat's visemes. They may appear more "jerky" or "robotic." If you are attaching an item directly to the face,
 where perfect sync with the face mesh is important, your only real option is to either merge in blender, or live with jerky visemes and use Advanced Visemes for both the base mesh and the addon (disabling visemes in the VRC avatar descriptor entirely).

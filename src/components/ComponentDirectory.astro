@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import { LinkCard } from '@astrojs/starlight/components';
+import { componentGroups } from '../componentGroups.mjs';
+
+const { lang, siteTitleHref } = Astro.locals.starlightRoute;
+const ja = lang === 'ja';
+const pages = new Map((await getCollection('docs')).map(page => [page.id, page.data]));
+const groups = componentGroups.map(group => ({
+  label: ja ? group.ja : group.label,
+  id: group.items[0],
+  entries: group.items.map(slug => {
+    const path = siteTitleHref + 'components/' + slug;
+    const page = pages.get(path.slice(1));
+    if (!page) throw new Error(`Missing component page ${path}`);
+    return {
+      title: page.title,
+      description: page.description,
+      href: path + '/',
+    };
+  }),
+}));
+---
+
+<nav aria-label={ja ? 'カテゴリー' : 'Categories'}>
+  {groups.map(group => <a href={'#' + group.id}>{group.label}</a>)}
+</nav>
+{groups.map(group => (
+  <section>
+    <h2 id={group.id}>{group.label}</h2>
+    <div class="entries">
+      {group.entries.map(entry => <LinkCard {...entry} />)}
+    </div>
+  </section>
+))}
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: var(--sl-text-sm);
+  }
+
+  nav a:hover {
+    background: var(--sl-color-accent-low);
+  }
+
+  section {
+    margin-top: 2rem;
+  }
+
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .entries :global(.sl-link-card) {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    align-items: start;
+  }
+</style>

@@ -4,6 +4,8 @@ title: "SPS (Super Plug Shader)"
 
 SPS, or Super Plug Shader, is VRCFury's deformation system for VRChat haptics.
 
+For the Inspector settings, see [SPS Plug](../components/sps-plug/), [SPS Socket](../components/sps-socket/), and [SPS Options](../components/sps-options/). For touch feedback without deformation, see [SPS Touch Zone](../components/sps-touch-zone/) and [Touch Sender](../components/touch-sender/).
+
 **SPS3 is included in the latest stable VRCFury.** It replaces SPS2, SPS1, DPS, and TPS, while retaining optional compatibility with those systems.
 
 Deformation, contacts, and OGB haptics are for desktop avatars; non-desktop uploads retain the menu items and parameters.

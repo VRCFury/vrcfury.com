@@ -1,98 +1,90 @@
 ---
 title: "Toggle"
-description: Create menu toggles, buttons and sliders
+description: "Create an on/off switch, hold button, or radial slider."
 ---
 
-> Create menu toggles, buttons and sliders
+A Toggle gives you one control in the expressions menu. It can switch several things at once, such as showing a prop and changing the pose of the hand holding it.
 
-Use this for a normal on/off toggle, button or slider. For simple object props, click `Add Action +`, choose `Object toggle`, and then drag the object into the field. You can also use any of the other [actions](../../actions/) available within VRCFury. For more advanced "on" states, you can provide an animation clip instead.
+The control can be a switch that stays on, a button that works while held, or a radial slider. All three use the same list of [actions](../../actions/).
 
 ## Options
 
 ### Menu Path
 
-The name of the toggle in your VRChat radial menu.
+**Menu Path** determines the control’s name and location. Each slash adds a submenu. A path of `Props/Camera` puts **Camera** inside **Props**. [Move or Rename Menu Item](../move-menu-item/) can move a control that came with a prefab.
 
-Use slashes to place the toggle in a submenu. For example, `Props/My Cool Piano` would place the toggle _My Cool Piano_ in a submenu named _Props_.
+### Actions
+
+**When toggle is enabled** lists everything the switch does while it’s on. A **Turn On** action keeps its target hidden while the switch is off, even if the object is visible in the Unity scene. The other settings are available under **Options**.
 
 ### Saved Between Worlds
 
-Saves toggle state between worlds and avatar changes. Use this for options such as outfits, body adjustments, or texture swaps that should stay the same.
+Remember the selection across world and avatar changes. This is useful for outfits and body adjustments.
 
-### Use Slider Wheel
+### Use a Slider (Radial) {#use-slider-wheel}
 
-Convert the toggle into a radial slider. 0% will be the avatar default state, and 100% will be your "enabled" state.
+The slider blends from the default pose at 0% to the enabled state at 100%. **Passthrough at 0%** releases control of those properties at zero so another layer can drive them. Enable it for exclusive tags or transitions on a slider.
 
-If you want to use [Exclusive Tags](./#exclusive-tags) or [Transition States](./#enable-transition-state) with this toggle, you must enable `Zero is 'Off' (Advanced) which will turn the toggle entirely 'off' when the slider is at 0%, meaning that NOTHING will be animated at 0%. It is unusual to check this, but required to use the Options mentioned above.
+On SDKs with adjustable parameter widths, **Override Slider Parameter Bits** trades synchronized precision for space. Leave it automatic for a [flipbook](#solution-2-create-a-slider) unless you need a specific width.
 
 ### Protect with Security
 
-When a toggle is flagged with the `Security` flag, it can only be enabled when the pin number defined in the [Security Pin Number](../other/#security-pin-number) is entered in your avatar's menu.
-:::note
-You MUST have a [VRCFury | Security Pin Number](../other/#security-pin-number) component on your avatar's root with a pin number set, or this will not do anything!
-:::
+Set a [Security Pin Number](../security-pin-number/) on the avatar root first. The toggle stays off until you enter the PIN. Without a configured PIN the restriction has no effect.
 
 ### Default On
 
-Automatically enables the prop or animation when the avatar loads. This is useful for idle animations or props that should be on by default.
-A toggle set to Default On will also be shown in the avatar's "Rest Pose".\
-The "Rest Pose" describes the in-game avatar selector, during full body calibration, and for users who have disabled your avatar's custom animations.
+Start with the switch on. You can still turn it off in the menu.
 
-_You can still disable the toggle in-game from your VRChat radial menu._
+### Show or hide when the animator is disabled {#showhide-when-animator-disabled}
 
-### Show/Hide when animator disabled
-
-If enabled, this toggle will either appear as enabled or disabled respectively in the avatar's "Rest Pose". Show will automatically swap to Hide if you enable `Default On`.
+Choose whether the object appears in the resting pose, such as during calibration or when another player disables animations. The option depends on **Default On**.
 
 ### Exclusive Tags
 
-If multiple toggles contain the same Exclusive Tag, only one can be active at a time. For example,
-if you have multiple sets of clothing which interfere with each other, you can define an exclusive tag `clothing`. When one is enabled, all other toggles with the same tag will be disabled.
-
-Multiple tags can be given, separated by commas.
+Give competing options the same tag. Enabling one turns the others off. Separate multiple tags with commas.
 
 ### Exclusive Off State
 
-Automatically be activated when all other toggles with the same `Exclusive Tags` are disabled. This should be used on the 'default' option for a set of exclusive toggles.
+Use this for the fallback outfit. It turns on when all other toggles sharing the tag are off.
 
 ### Set Custom Menu Icon
 
-Sets a Texture2D as the icon of the toggle in the radial menu.
+Drag a texture into the icon field. For an existing menu item, use [Override Menu Icon](../override-menu-icon/).
 
 ### Separate Local State
 
-Use a separate animation for local and remote machines. The local state will be seen by the user in the avatar, and the remote state will be seen by everyone else.
+Give the wearer a different animation from the one other players see.
 
 ### Enable Transition State
 
-Creates two additional states for animating a transition between the off and on state. The transition animation will be played forwards when transitioning from off to on and backwards when transitioning from on to off when `Transition Out is reverse of Transition In` is on, otherwise an separate out transition can be set. If `Separate Local State` is enabled, separate local transitions can also be set.
+Play a clip as the toggle turns on. Reverse that clip on the way out or supply a separate exit animation. Local transitions can also differ.
 
 ### Use a Global Parameter
 
-Use a given parameter name instead of an autogenerated parameter for the toggle. This is useful if you want to have a toggle that is controlled by via OSC, or if you want to use the same toggle in other places in an Animator.
+Choose a stable name for OSC or a [Full Controller](../full-controller/#global-parameters) to read. Use the same name on both sides.
 
 ### Hold Button
 
-The toggle will be enabled while the button is held down, and disabled when is released.
+Keep the action active only while the button is pressed.
 
-## Toggle Sets ("One At a Time")
+## Examples {#examples}
 
-There are several ways in VRCFury to create "toggle sets" -- multiple toggles that work together to control outfits, skins, materials, etc on your avatar.
+### Show a camera from the menu
 
-### Solution 1: Create multiple toggles with Exclusive Tags
+1. Enter `Props/Camera` in **Menu Path**.
+2. Under **When toggle is enabled**, choose **Add Action → Object Toggle**. Leave it on **Turn On** and drag Camera from the Hierarchy into the field.
+3. Select **Props → Camera** in the expressions menu to show the camera. Select it again to hide it.
 
-You could create a separate VRCFury Toggle for each outfit, giving them each a separate path in your menu. Then, in the `Options` section for each toggle, enable `Exclusive Tags` and type the same string into each one. This will cause the outfits to turn each other off -- ensuring that only one will be active in your menu at a time.
+[![Turn On targets the Camera object under Props/Camera](/img/components/toggle.png)](/img/components/toggle.png)
 
-The benefit to this solution is that each outfit can have its own descriptive name in your menu, making it more user-friendly.
+To change the camera’s display at the same time, use **+** below the action to add a [Material Swap](../../actions/#material-swap).
 
-For advanced outfits (such as a mixture of tops, bottoms, and full-body outfits), you can give multiple Exclusive Tags to a single toggle. For example, your tops could have the exclusive tag `tops`, bottoms have the exclusive tag `bottoms`, and then the full-body outfits would have the tag `tops,bottoms`, causing the full body outfits to automatically turn off all of the tops and bottoms when activated.
+### Choosing one outfit at a time {#toggle-sets-one-at-a-time}
 
-### Solution 2: Create a Slider
+#### Separate menu buttons {#solution-1-create-multiple-toggles-with-exclusive-tags}
 
-You can use VRCFury to create a single slider wheel, used to select between all of your outfits / materials.
+Give each shirt the tag `tops` and each pair of pants `bottoms`. A jumpsuit tagged `tops,bottoms` switches off both groups. Each outfit keeps its own name and icon.
 
-1. Create a new VRCFury Toggle
-2. Click `Options` -> `Use Slider Wheel`
-3. Click `Add Action` and choose `Flipbook Builder`
-4. Add a page to the flipbook for each outfit / preset / material
-5. In each page, add actions like `Material Swap` to customize what happens in that portion of the slider
+#### One slider with several presets {#solution-2-create-a-slider}
+
+Enable **Use a Slider (Radial)** and add a [Flipbook Builder](../../actions/#flipbook-builder) action. Make one page per outfit and assign actions such as [Material Swap](../../actions/#material-swap) to each page. With passthrough enabled, zero is reserved for the off state.

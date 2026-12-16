@@ -1,44 +1,62 @@
 ---
 title: "Armature Link"
-description: Attach clothing, props, etc to bones on the avatar
+description: "Attach clothing to a skeleton or a prop to a bone."
 ---
 
-> Attach clothing, props, etc to bones on the avatar
+Armature Link makes clothing and props follow the avatar’s bones. It merges matching bones in a rigged outfit, or attaches a single object to a bone such as the hand. The prefab stays together in the Hierarchy while you edit.
 
-Is your prop a skinned mesh that "attaches" to the bones of the root avatar? Armature Link is what you need! Give it the root bone (hips) within your prop and the path to that same root bone in the avatar, and VRCFury will automatically attach the mesh to the avatar's bones. Just make sure the bones you want to link are all in the same order and have the same names.
+## What gets linked
 
-You can also use this component to attach an object to an avatar's bone. For instance, if your prop contains a
-empty that must be on the avatar's hand, you can use Armature Link to place it there.
+**Link From** is the part of the prefab that moves. **Link To** is its destination on the avatar. The component can live on the prefab root even when **Link From** is several levels below it.
 
-Animating an Armature Linked object? No problem! Armature Link will automatically rewrite any animation clips pointing to the original path of the object to the new path after it is moved.
+For clothing, the two fields usually refer to the same bone on different skeletons. With **Recursive** enabled, matching children move with their counterparts on the avatar. A rigid prop only needs a single attachment point.
 
 ## Advanced Options
 
 ### Search and Matching
 
 #### Recursive
-If checked, armature link will recursively link all matching child objects which have a matching-named object on the avatar.
+
+Link matching children down the hierarchy. A sleeve needs matching arm bones under the same parents. Leave it off to move a prop as one object.
 
 #### Remove bone suffix/prefix
 
-If set, this substring will be removed from all bone names in the prop. This is useful for props where the artist added something like _PropName to the end of every bone, breaking Armature Link in the process. If empty, the suffix will be predicted based on the difference between the name of the given root bones.
-In nearly all cases, this should be left empty.
+VRCFury can infer a suffix from the two root names. If the artist named bones `UpperArm_Jacket` and `LowerArm_Jacket`, enter `_Jacket` to ignore that text when matching.
 
 ### Transform Alignment
 
-These settings allow you to choose if the object should be snapped to the target object's position/rotation/scale, or if it should remain where it was originally placed.
+Choose whether to match the target’s position, rotation, and scale. If you already positioned a prop in the hand, keep its offsets so it stays in the grip.
 
 ### Super Advanced Options
 
 #### Remove parent constraints from merged objects
-This feature is enabled by default and will remove parent constraints from objects that will be merged together.
+
+Enabled by default. Old parent constraints can pull a merged object away from its new parent.
 
 #### Force Merged Name
-Typing a string into this box will force the name of the first object to be merged. Children of the first object will still be renamed automatically. This allows for modular compatibility with systems where an object must be named in a specific way and located in a specific spot. A common use case would be for MMD compatibility, but this feature can also bridge the gap with other prefabs such as Face Tracking.
+
+Set the first merged object’s name if another system looks for a specific path. Children can still be renamed.
 
 #### Force world scale to 1,1,1
-If set, armature link will set the scale of the first object merged to world scale 1,1,1.
+
+Sets the merged root’s world scale to one on each axis after linking.
 
 ## Debug info
-This will display where the prop will be merged, what Link Mode will be used and if Bone Offsets will be kept.\
-If there are any prop bones that Armature Link did not find an match for in the avatar's armature, they will also be displayed in Debug Info. These bones will be added as new children. In most cases these are bones like Skirt bones, Strings, Straps
+
+Check the destination and unmatched bones. Extra skirt or strap bones usually belong only to the clothing and become new children. An unmatched upper arm is a reason to check names and hierarchy.
+
+## Examples {#examples}
+
+### Fit a jacket to the avatar
+
+1. Add Armature Link to the jacket prefab. Expand both armatures in the Hierarchy.
+2. Drag `Jacket/Armature/Hips` into **Link From**. Pick **Avatar Bone → Hips** under **Link To**. If the jacket’s skeleton starts at Spine, use Spine on both sides.
+3. Check **Debug Info** for the arm bones. In Play Mode, raise an arm and watch whether the sleeve follows the elbow.
+
+[![Link From uses the jacket’s Hips and Link To uses the avatar’s Hips](/img/components/armature-link.png)](/img/components/armature-link.png)
+
+For body sliders, add [BlendShape Link](../blendshape-link/) too. The [clothing walkthrough](../../clothes/) shows how the two components work together.
+
+### Attach a handheld prop
+
+Position the prop in the hand. Use the prop itself as **Link From** and choose the hand as the target. Keep the position and rotation offsets so the prop stays in the grip. VRCFury updates animation paths when it moves objects.

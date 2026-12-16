@@ -6,7 +6,7 @@ title: "VRCFury for Artists"
 
 You can think of VRCFury as a list of automatic installation instructions that are executed while a user is uploading their avatar. This can involve adding layers to their controllers, adding to their menu, creating parameters, linking clothing to the user's avatar bones, and more.
 
-Additionally, since these changes are only made on the temporary upload copy -- VRCFury is 100% non-destrutive -- it's totally reversible. If the user removes your prefab (and thus your VRCFury "instructions"), their next upload will be as if it was never there.
+VRCFury makes these changes on a temporary copy of the avatar during upload. If someone removes your prefab, the changes disappear on their next upload.
 
 The most common way to distribute a VRCFury-enabled prop is to make a standard unity prefab, containing both your prop, and a VRCFury component describing how it should be installed.
 
@@ -41,12 +41,12 @@ If you put a [VRCFury | Toggle](../components/toggle/) component in your prefab,
 
 ## Apply a property or delete an object when the avatar is uploaded
 
-Sometimes, users may do something which unexpectedly breaks your prop. For instance, they may "deactivate" the main object to temporarily hide it in the editor, while your animations only expect an inner child object to normally be deactivated. Using a [VRCFury | Apply During Upload](../components/other/#apply-during-upload) component, you can correct these issues for the user, forcefully applying certain properties during upload.\
-In some rare cases, you might want to delete a given object during upload. This can be done using a [VRCFury | Delete During Upload](../components/other/#delete-during-upload) component
+Sometimes, users may do something which unexpectedly breaks your prop. For instance, they may "deactivate" the main object to temporarily hide it in the editor, while your animations only expect an inner child object to normally be deactivated. Using a [VRCFury | Apply During Upload](../components/apply-during-upload/) component, you can correct these issues for the user, forcefully applying certain properties during upload.\
+In some rare cases, you might want to delete a given object during upload. This can be done using a [VRCFury | Delete During Upload](../components/delete-during-upload/) component
 
 ## Editor gizmos
 
-Sometimes, you may want a user to drag a hidden object, such as a constraint target or particle emitter, into a specific spot on their avatar. Without an indicator, it may be difficult for users to align these objects properly. If you add a [VRCFury | Gizmo](../components/other/#gizmo) component to the object, you can create a custom editor gizmo on the object, to assist the user with custom text, an arrow, or wireframe sphere.
+Sometimes, you may want a user to drag a hidden object, such as a constraint target or particle emitter, into a specific spot on their avatar. Without an indicator, it may be difficult for users to align these objects properly. If you add a [VRCFury | Gizmo](../components/gizmo/) component to the object, you can create a custom editor gizmo on the object, to assist the user with custom text, an arrow, or wireframe sphere.
 
 ## Test what VRCFury is going to do
 

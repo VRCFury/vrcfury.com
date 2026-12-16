@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
+import { componentGroups } from './src/componentGroups.mjs';
 
 // Preserve published anchors when a heading is renamed or translated.
 function headingIds() {
@@ -32,6 +33,7 @@ export default defineConfig({
       favicon: '/img/vrcf.png',
       logo: { src: './static/img/vrcf.png' },
       customCss: ['./src/custom.css'],
+      components: { PageTitle: './src/components/PageTitle.astro' },
       editLink: { baseUrl: 'https://github.com/VRCFury/vrcfury.com/edit/main/' },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/VRCFury/VRCFury' },
@@ -56,12 +58,12 @@ export default defineConfig({
           translations: { ja: 'コンポーネント' },
           items: [
             'components',
-            'components/armature-link',
-            'components/full-controller',
-            'components/gestures',
-            'components/global-collider',
-            'components/toggle',
-            'components/other',
+            ...componentGroups.map(({ label, ja, items }) => ({
+              label,
+              translations: { ja },
+              collapsed: true,
+              items: items.map(slug => 'components/' + slug),
+            })),
           ],
         },
         'actions',

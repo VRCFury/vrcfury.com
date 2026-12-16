@@ -1,0 +1,24 @@
+---
+title: "BlendShape Link"
+description: "Make clothing follow the body’s shape sliders."
+---
+
+BlendShape Link keeps clothing in sync with the avatar’s body sliders. Both meshes need a shape for the same adjustment. The body supplies the weight and the clothing supplies its own matching shape.
+
+The source is the **name of the GameObject** that holds the avatar’s body mesh. The clothing side takes one or more **Skinned Mesh Renderers**. VRCFury copies the starting weights and links animations that change them.
+
+## Check the matches
+
+Look under **Debug Info** for the pairs VRCFury found. If the body uses `Waist` and the shirt uses `Waist_Shirt`, add those names as a pair under **Advanced Options**. The shirt needs its own shape for the pose.
+
+[Armature Link](../armature-link/) handles the bones. See [Linking clothes](../../clothes/) for a walkthrough of both components. For blinking or speech driven by the Avatar Descriptor, see [Blink Controller](../blink-controller/) and [Advanced Visemes](../advanced-visemes/).
+
+## Example {#examples}
+
+### Make a sweatshirt follow a waist slider
+
+1. Check that both the body and the sweatshirt have a waist blendshape. In this example both are named `Waist`.
+2. Add BlendShape Link to the sweatshirt prefab. Enter the body mesh object’s name, `Body`.
+3. Drag the sweatshirt’s **Skinned Mesh Renderer** into **Skinned meshes to link**. Add a row for each additional piece that needs to follow the slider.
+
+[![Debug Info lists Waist as a match between Body and Sweatshirt](/img/components/blendshape-link.png)](/img/components/blendshape-link.png)

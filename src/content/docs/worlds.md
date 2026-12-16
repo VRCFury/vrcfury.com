@@ -13,8 +13,8 @@ UdonDI is a simple dependency injection system for world Udon behaviours.
 
 It uses two VRCFury components:
 
-* `UdonDI - Register Component (VRCFury)`
-* `UdonDI - Inject Field (VRCFury)`
+* [UdonDI - Register Component](../components/udon-di-register/)
+* [UdonDI - Inject Field](../components/udon-di-inject/)
 
 ### How registration works
 
@@ -94,7 +94,7 @@ What is supported:
 * SPS plugs in worlds
 * SPS sockets in worlds
 * SPS3 deformation, including channels, guided paths, radius offset, and legacy compatibility
-* Optional SPS Plug Udon Support and SPS Socket Udon Support components for reading interaction measurements from Udon
+* [SPS Plug Udon Support](../components/sps-plug-udon-support/) and [SPS Socket Udon Support](../components/sps-socket-udon-support/) for reading interaction measurements from Udon
 
 What is not currently part of the worlds pipeline:
 
@@ -153,7 +153,7 @@ To remove it:
 
 VRCFury's uninstall path explicitly reorganizes program assets back to the vanilla layout and repairs prefabs, open scenes, and unloaded scenes.
 
-Do not remove VRCFury without disabling Udon Cleaner first -- the restore process will not happen and things will be broken.
+Disable Udon Cleaner before removing VRCFury so it can restore the original files.
 
 ## Automatic Fixes
 

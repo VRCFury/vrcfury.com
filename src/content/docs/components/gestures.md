@@ -1,38 +1,42 @@
 ---
 title: "Gestures"
-description: Create animations based on hand gestures
+description: "Play expressions or animations with hand signs."
 ---
 
-> Create animations based on hand gestures
+Gestures plays expressions or animations in response to hand signs. One sign can move several parts of the face together, and different signs can control the eyes and mouth independently.
 
-This is the one-stop shop for adding hand gestures to your avatar! For each gesture, choose
-which hand is used for the gesture, and which hand sign needs to be acted. If
-you select COMBO, the gesture will only activate if you do the given gesture on both hands
-simultaneously. Add any [action](../../actions/)(s) that your gesture should activate, like a Blendshape, Animation clip or Disable Blinking, which is useful when making a 'Closed Eyes' or 'Blink' gesture.
+## Hand signs and actions
 
+Each row pairs a hand sign with a list of [actions](../../actions/). **Combo** requires both hands to match their assigned signs at the same time.
+
+The **+** inside a row adds another action to that sign. The **+** below the list creates a separate gesture.
 
 ## Options
 
 ### Customize Transition Time
 
-By default, gestures will blend for 0.1 seconds. You can adjust this with this option.
+The usual blend takes 0.1 seconds. Increase it for a slower expression change.
 
-### Add 'Gesture Lock' toggle to menu
+### Gesture Lock {#add-gesture-lock-toggle-to-menu}
 
-Set a menu path here, and an item will be created in your expression menu at the given path. The
-menu item will allow you to easily lock the gesture "on" without having to hold the hand sign.
+Enter a menu path such as `Expressions/Keep Smile` to hold the expression after you relax your hand.
 
 ### Enable Exclusive Tags
 
-If multiple gestures contain the same Exclusive Tag, only one can be active at a time. For instance,
-if you have a Sad and an Angry gesture, you could give them both the same tag, and the system will
-prevent them from being active simultaneously. If there is a conflict, the highest gesture in the list takes priority. A gesture
-can have multiple Exclusive Tags separated by commas.
-:::note
-Exclusive Tags do not sync between VRCFury Gestures and Toggles
-:::
+Give Smile and Frown the same tag, such as `mouth`. If both gestures match, the one higher in the list wins. Separate multiple tags with commas. Gesture tags are independent of [Toggle tags](../toggle/#exclusive-tags).
 
 ### Use gesture weight (fist only)
 
-Uses the GestureWeight parameter to animate the action(s) gradually, similar to how a [Slider Toggle](../toggle/#use-slider-wheel) drives an action. GestureWeight is based on how far you depressed either the trigger or grip button on your controller, depending on model.
-Note that you can only use this with the Fist gesture.
+Gradually apply the action as you squeeze the trigger or grip. For example, close a claw halfway with a light squeeze.
+
+## Example {#examples}
+
+### Smile with a peace sign
+
+1. Add an entry to Gestures and choose **Right** and **Victory**.
+2. Add a [BlendShape action](../../actions/#blendshape). Drag the face renderer into **Renderer**, then use **Search** to find the smile shape.
+3. Set the value to `100` for a full smile. Lower it for a subtler expression.
+
+[![Right-hand Victory sets Smile on Body to 100](/img/components/gestures.png)](/img/components/gestures.png)
+
+If the base avatar also reacts to the same sign, see [Remove Built-in Hand Gestures](../remove-hand-gestures/). For a closed-eye expression, add [Disable Blinking](../../actions/#disable-blinking).

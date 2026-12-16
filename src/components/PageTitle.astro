@@ -1,0 +1,30 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { componentGroups } from '../componentGroups.mjs';
+
+const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
+const slug = entry.id.split('/').at(-1);
+const group = entry.id.includes('components/') && componentGroups.find(g => g.items.includes(slug));
+---
+
+{group ? (
+  <div class="component-heading">
+    <a href={siteTitleHref + 'components/#' + group.items[0]}>
+      <span aria-hidden="true">←</span> {lang === 'ja' ? group.ja : group.label}
+    </a>
+    <PageTitle />
+  </div>
+) : <PageTitle />}
+
+<style>
+  a {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

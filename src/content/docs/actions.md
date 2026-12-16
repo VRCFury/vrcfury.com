@@ -3,12 +3,12 @@ title: "Actions"
 description: Actions used in various VRCFury components
 ---
 
-Many VRCFury components, such as Toggles, Gestures, SPS, Apply During Upload and more, can perform various types of "actions" when they are activated.
-This page described the different types of actions that are available to use.
+An action describes what changes on your avatar. For example, a [Toggle](../components/toggle/) can turn on a camera, and a [gesture](../components/gestures/) can play a smile animation. You can also use actions in [SPS depth animations](../sps/#depth-animations) or [apply them during upload](../components/apply-during-upload/).
 
 ## Object Toggle
-`Turn On` turns the specified Object on, and sets the default state of the object to off, `Turn Off` does the opposite.\
-`Flip State (Deprecated)` simply flips the current state the object of in the editor. You may see this on toggles created in older versions of VRCFury.
+`Turn On` starts the object hidden and shows it when the action runs. `Turn Off` does the reverse.
+
+Older toggles may use `Flip State (Deprecated)`, which inverts the object's state in the editor.
 
 ## BlendShape
 Animates a Blendshape to the defined value. By default, the Blendshape will be animated on all renderers/meshes of the avatar, you can also uncheck this and define certain meshes it should apply to.
@@ -71,10 +71,10 @@ This will cause the FX parameter to be 'animated', which means it cannot be used
 :::
 
 ## Disable Blinking
-Sets the `Eyes & Eyelids` VRC Tracking Control to animation, disabling blinking and eye look. If you are using a VRCFury [Blink Controller](../components/other/#blink-controller), it will also respect that Tracking Control value.
+Sets the `Eyes & Eyelids` VRC Tracking Control to animation, disabling blinking and eye look. If you are using a VRCFury [Blink Controller](../components/blink-controller/), it will also respect that Tracking Control value.
 
 ## Disable Visemes
-Sets the `Mouth & Jaw` VRC Tracking Control to animation, disabling Visemes/Lipsync. If you are using VRCFury [Advanced Visemes](../components/other/#advanced-visemes), it will also respect that Tracking Control value.
+Sets the `Mouth & Jaw` VRC Tracking Control to animation, disabling Visemes/Lipsync. If you are using VRCFury [Advanced Visemes](../components/advanced-visemes/), it will also respect that Tracking Control value.
 
 ## Reset Physbone
 Turns the specified Physbone component off and on briefly, resetting it to its rest position and reloading any changed Physbone settings.\

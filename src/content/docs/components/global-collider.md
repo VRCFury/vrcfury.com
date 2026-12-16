@@ -1,12 +1,24 @@
 ---
 title: "Global Collider"
-description: Add a global Physbone collider and Contact sender anywhere on the avatar
+description: "Let a prop touch other players’ PhysBones and trigger haptics."
 ---
 
-> Add a global Physbone collider and Contact sender anywhere on the avatar
+Global Collider lets a part of your avatar or a prop interact with other players’ PhysBones and trigger haptics. It borrows one of the avatar’s finger collider slots, so it works on objects far from the hands.
 
-VRCFury can be used to add globally-synced colliders to any bone on your avatar. This means you can put one on your foot, your nose, or anywhere else you can imagine, then bap people with them! Simply create an empty object on the bone you'd like to add a collider to, then add a `VRCFury | Global Collider` component to that empty.
+The collider follows the object it’s attached to. **Root Transform Override** lets it follow another Transform instead. **Radius** and **Height** define the contact area.
 
-:::note
-Beware that this component steals colliders from your fingers, so the more you add, the fewer contacts there will be on your fingers. It will try to steal from the least important fingers first, in sets of 2 for a **maximum of 6** across an entire avatar. The order in which VRCFury will steal finger colliders is Ring fingers > Little fingers > Middle Fingers. You've been warned!
-:::
+## Finger colliders
+
+Each Global Collider takes a finger collider slot. VRCFury looks for disabled fingers first, then reuses active slots if necessary. Check that you can still interact with the fingers you use most.
+
+Use [Touch Sender](../touch-sender/) if you only need haptics. Use [Advanced Collider](../advanced-collider/) to replace a specific collider on the Avatar Descriptor.
+
+## Example {#examples}
+
+### Add a collider to a tail tip
+
+1. Create an empty object under the last tail bone. Place it at the center of the fluffy tip.
+2. Add Global Collider there. Leave **Root Transform Override** empty to use the object you just positioned.
+3. Fit the capsule to the tip. At unit scale, `0.05` for **Radius** gives a width of 10 cm. The example uses `0.16` for **Height**.
+
+[![Tail collider with a radius of 0.05 and height of 0.16](/img/components/global-collider.png)](/img/components/global-collider.png)
