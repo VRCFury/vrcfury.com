@@ -1,0 +1,30 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined } },
+    { params: { lang: 'ja' } },
+  ];
+}
+
+const title = Astro.params.lang === 'ja' ? '検索' : 'Search';
+---
+
+<!-- Preserve bookmarked /search/?q= links from Docusaurus. -->
+<StarlightPage frontmatter={{ title, pagefind: false }}>
+  {import.meta.env.DEV ? (
+    <p>Run pnpm build and pnpm preview to test search.</p>
+  ) : (
+    <>
+      <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+      <div id="search"></div>
+      <script is:inline src="/pagefind/pagefind-ui.js"></script>
+      <script is:inline>
+        const search = new PagefindUI({ element: '#search', showImages: false });
+        const query = new URLSearchParams(location.search).get('q');
+        if (query) search.triggerSearch(query);
+      </script>
+    </>
+  )}
+</StarlightPage>

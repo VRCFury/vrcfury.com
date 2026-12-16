@@ -1,6 +1,6 @@
-# Website
+# VRCFury documentation
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The site uses [Astro Starlight](https://starlight.astro.build/).
 
 ### Installation
 
@@ -14,4 +14,15 @@ $ pnpm install --frozen-lockfile
 $ pnpm start
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Open `/` and `/ja/` on the same development server. Both update as you edit.
+The site uses the browser's language preferences until you choose a language in the header.
+
+English pages live in `src/content/docs/`. For Japanese, use the same relative path
+under `src/content/docs/ja/`. Untranslated pages automatically show the English
+content with a notice. Preserve published heading links with `## Heading {#existing-id}`.
+The sidebar order lives in `astro.config.mjs`.
+
+### Production preview
+
+Run `pnpm build` and then `pnpm preview` to test the generated site and search.
+Pagefind builds its index during the production build. GitHub Pages publishes `dist/`.

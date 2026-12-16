@@ -1,10 +1,11 @@
 {
-  "name": "my-website",
-  "version": "0.0.0",
+  "name": "vrcfury-docs",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "cross-env SIMULATE_PRODUCTION_VISIBILITY=true docusaurus start",
-    "build": "docusaurus build"
+    "start": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "devEngines": {
     "packageManager": {
@@ -18,28 +19,9 @@
       "onFail": "download"
     }
   },
-  "devDependencies": {
-    "@docusaurus/core": "^3.10.2",
-    "@docusaurus/module-type-aliases": "^3.10.2",
-    "@docusaurus/preset-classic": "^3.10.2",
-    "@easyops-cn/docusaurus-search-local": "^0.55.2",
-    "@mdx-js/react": "^3.1.1",
-    "clsx": "^2.1.1",
-    "cross-env": "^10.1.0",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
   }
 }

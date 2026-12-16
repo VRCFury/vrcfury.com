@@ -1,5 +1,7 @@
+# Support inline environment variables in package scripts on Windows.
+shellEmulator: true
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 allowBuilds:
-  core-js: false
-  core-js-pure: false
+  esbuild: true
+  sharp: false
