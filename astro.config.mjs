@@ -87,7 +87,6 @@ export default defineConfig({
             ...tutorials.map(guide => guide.id),
             'artists',
             'quest',
-            'gogoloco',
             'worlds',
           ],
         },

@@ -1,5 +1,6 @@
 ---
 title: GoGo Loco
+pagefind: false
 head:
   - tag: meta
     attrs:
