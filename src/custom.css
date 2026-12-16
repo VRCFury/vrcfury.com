@@ -148,7 +148,9 @@ html[data-has-sidebar] main .sl-markdown-content {
   }
 }
 
-html:has(.start-paths) {
+/* Size the hero before the rest of the HTML arrives. Looking for the cards
+   farther down the page briefly shows Starlight's left-aligned layout. */
+html[data-has-hero] {
   --brand: #ff971d;
   --sl-color-text-accent: var(--brand);
 
@@ -183,7 +185,7 @@ html:has(.start-paths) {
     color: var(--brand);
   }
 
-  &:has(.home) .hero h1 span {
+  .hero .home-title {
     display: block;
   }
 
@@ -270,14 +272,14 @@ html:has(.start-paths) {
       justify-content: center;
     }
 
-    &:has(.install) .hero .sl-link-button {
+    &:not(:has(.home-title)) .hero .sl-link-button {
       width: min(100%, 23rem);
       text-align: center;
     }
   }
 }
 
-html:has(.install, .getting-started) {
+html[data-has-hero]:not(:has(.home-title)) {
   .hero {
     padding-bottom: 0;
   }
@@ -348,7 +350,7 @@ html:has(.install, .getting-started) {
     margin: 0;
   }
 
-  .install > details:first-child:not([open]) {
+  .install > details:first-child > summary {
     text-align: center;
   }
 
@@ -465,5 +467,105 @@ html:has(.install, .getting-started) {
 
   .sl-steps a[href$="vcc-manage.png"]::after {
     inset: 63% 6.5% 13% 90%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation-duration: 150ms;
+  }
+
+  html:has(.getting-started) {
+    scroll-behavior: smooth;
+  }
+
+  :is(.sl-link-card, .sl-link-button, details, summary, nav a, .sl-menu-button) {
+    transition: border-color 150ms, background-color 150ms, color 150ms;
+  }
+
+  #starlight__mobile-toc .caret {
+    transition: transform 180ms ease;
+  }
+
+  /* Fade the answer even in browsers that can't animate its height. */
+  details::details-content {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  details[open]::details-content {
+    opacity: 1;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    /* The first paragraph already adds space. Starlight's extra margin jumps on open. */
+    .sl-markdown-content details > summary {
+      margin-bottom: 0;
+    }
+
+    details::details-content {
+      display: flow-root;
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition:
+        block-size 190ms ease,
+        opacity 150ms ease,
+        content-visibility 190ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* Filtering opens and closes whole groups on each keystroke. */
+  main:has(.fix-filter input:focus) details::details-content {
+    transition: none;
+  }
+
+  .getting-started > section {
+    transition: opacity 150ms, translate 180ms ease-out;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+
+  site-search dialog,
+  site-search dialog::backdrop,
+  .sidebar-pane[popover] {
+    transition:
+      opacity 150ms,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  site-search dialog:not([open]),
+  site-search dialog:not([open])::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (width < 50rem) {
+    .sidebar-pane:not(:popover-open) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @starting-style {
+    site-search dialog[open],
+    site-search dialog[open]::backdrop,
+    .sidebar-pane:popover-open {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-content .caret {
+    transition: none;
   }
 }

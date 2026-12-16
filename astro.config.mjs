@@ -69,6 +69,12 @@ export default defineConfig({
         ja: { label: '日本語' },
       },
       head: [
+        // Chrome can cancel a navigation transition before external stylesheets load.
+        {
+          tag: 'style',
+          attrs: { media: '(prefers-reduced-motion: no-preference)' },
+          content: '@view-transition { navigation: auto; }',
+        },
         {
           tag: 'script',
           content: readFileSync(new URL('./src/locale.js', import.meta.url), 'utf8'),
