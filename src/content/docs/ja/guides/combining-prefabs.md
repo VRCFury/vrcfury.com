@@ -28,3 +28,5 @@ description: 別々の制作者が用意したメニューを、元のプレハ�
 [![Gesture Manager の Props に並んだ Camera と Lantern](/img/guides/combined.png)](/img/guides/combined.png)
 
 ボタンが見分けにくければ、片方の[メニューアイコン](../../components/override-menu-icon/)を変えます。カメラを先頭にするには[メニュー項目の並べ替え](../../components/reorder-menu-item/)で `Props/Camera` の位置を `0` にします。
+
+新しいサブメニューを追加する場合は、両方のスイッチを移動します。たとえば移動先をそれぞれ `Gear/Camera`、`Gear/Lantern` にすると、VRCFury が **Gear** サブメニューを作成します。

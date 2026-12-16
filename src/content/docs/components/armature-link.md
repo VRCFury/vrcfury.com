@@ -31,6 +31,8 @@ Choose whether to match the target’s position, rotation, and scale. If you alr
 
 When aligning scale, the multiplier applies to the avatar bone’s world scale. **Automatic Scale Multiplier** compares the two root scales. **Restrict multiplier to powers of 10** is useful for unit differences such as 1 versus 100. Turn off automatic scaling to enter your own multiplier.
 
+[![Armature Link matches Hips_Jacket to Hips, ignores the _Jacket suffix on child bones and aligns scale only](/img/components/armature-link-alignment.png)](/img/components/armature-link-alignment.png)
+
 ### Super Advanced Options
 
 #### Remove parent constraints from merged objects

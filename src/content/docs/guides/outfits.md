@@ -1,6 +1,6 @@
 ---
-title: Build an outfit selector
-description: Choose between a jacket and a hoodie with separate buttons or a single slider.
+title: Change clothes with an outfit selector
+description: Switch between a jacket and a hoodie with separate menu buttons or a single slider.
 ---
 For a few named outfits, separate menu buttons let you see which one is active. A radial slider fits more outfits under a single icon. Both approaches work with [linked clothing](../../clothes/).
 

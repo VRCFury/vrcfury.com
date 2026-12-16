@@ -35,6 +35,10 @@ Click `Add Guided Path Node` to guide the plug through **up to 4 nodes after the
 * Enable `Collapse until next node` where the plug should disappear. Consecutive collapsed sections act as one span. The plug tapers at the start of that span and gradually reappears at the reopening node. If it joins partway along the path, the span starts at the join.
 * Enable `Collapse plug at exit` on the last node to end the plug there. Its tip tapers in place at the node. Leave this unchecked to let the plug continue out of the path.
 
+In this two-node path, the plug disappears between the entrance and `Exit`. It reappears at `Exit` because **Collapse plug at exit** is off.
+
+[![A guided path with a 0.03 local radius offset limit at the entrance, collapse until Node 2 and an open exit](/img/components/sps-socket-nodes.png)](/img/components/sps-socket-nodes.png)
+
 Avatar sockets can be placed under non-uniformly scaled bones. World sockets still require a hierarchy with uniform, positive scale.
 
 ## Older plugs {#legacy-target}

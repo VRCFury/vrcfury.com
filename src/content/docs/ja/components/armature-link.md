@@ -31,6 +31,8 @@ description: "衣装の骨格をアバターに合わせたり、小物をボー
 
 スケールを合わせるときは、アバター側のボーンのワールドスケールに倍率を掛けます。**スケール倍率を自動で設定** は双方のルートのスケールを比較します。1 と 100 のような単位の違いには **倍率を 10 の累乗に制限** が便利です。倍率を直接指定するには自動設定をオフにします。
 
+[![Hips_Jacket を Hips にリンクし、子ボーンの接尾辞 _Jacket を無視してスケールだけを合わせる設定](/img/components/ja-armature-link-alignment.png)](/img/components/ja-armature-link-alignment.png)
+
 ### 上級者向けの設定 {#super-advanced-options}
 
 #### 親コンストレイントの削除 {#remove-parent-constraints-from-merged-objects}

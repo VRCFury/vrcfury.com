@@ -23,11 +23,33 @@ Prefer Write Defaults On when authoring reusable controllers. VRCFury can [align
 
 ## Face Tracking
 
-With VRChat SDK Avatars 3.10.6 or later, Full Controller can supply the face tracking configuration that would otherwise go on the Avatar Descriptor. This is useful for distributing a head with its own expressions. For a mask that should follow the existing face, use [BlendShape Link](../blendshape-link/#face-accessories) instead.
+With VRChat SDK Avatars 3.10.6 or later, a prefab can add face tracking to an existing avatar base or drive a separate mesh with its own expressions. In both cases, the mesh needs blendshapes for the movements you want to track.
 
-1. In **Face Tracking Meshes**, select the Skinned Mesh Renderers that have the facial blendshapes. For a prefab intended for a specific avatar base, you can also enter a path from the avatar root, such as `Body`.
-2. In **Face Tracking Blendshape Sets**, click **+** to create a set. Map the tracking inputs to the blendshapes on those meshes. Give each set a different name within this Full Controller.
-3. Use **Face Tracking Parameter Behaviours** for rules such as forwarding a tracking value to an Animator parameter. If an external controller needs to read that parameter by its original name, add it to [Global Parameters](#global-parameters).
+### Add face tracking to an avatar base {#avatar-base}
+
+If the avatar already has facial blendshapes but no face tracking setup, you can distribute the mappings in a prefab. The prefab doesn’t need its own copy of the face mesh.
+
+In **Face Tracking Meshes**, choose **Object Path** and enter the path from the avatar root. For example, if the face mesh is on `Avatar/Body`, enter `Body`. VRCFury looks for it on the avatar when you build, even if Full Controller is on a separate prefab.
+
+You can now [map the avatar’s blendshapes](#blink-example). If the mesh is directly under the avatar root, you’ll also see [speech and eye movement settings](#speech-and-eye-movement) for the whole avatar. Here, lip sync has less influence while face tracking is active.
+
+[![Object Path set to Body, with Dampen Visemes selected and Dampen Amount set to 0.75](/img/components/full-controller-face-base.png)](/img/components/full-controller-face-base.png)
+
+### Track a separate mesh {#separate-mesh}
+
+A hand puppet can open its mouth when you open yours, even if the avatar has no matching blendshape. In the puppet prefab’s Full Controller, choose **Object Reference** under **Face Tracking Meshes** and drag in the puppet’s Skinned Mesh Renderer.
+
+If a mask or other accessory just needs to copy the face’s movements, use [BlendShape Link](../blendshape-link/#face-accessories). You can pair shapes even when their names differ.
+
+### Map tracking inputs {#tracking-inputs}
+
+In **Face Tracking Blendshape Sets**, click **+** to create a set. Map the tracking inputs to the blendshapes on the meshes you selected. Give each set a different name within this Full Controller.
+
+For the hand puppet, name the set `Puppet`. Open the **Jaw** tab and assign the puppet’s `OpenMouth` blendshape to `JawOpen`. The avatar’s own mouth can use a different shape.
+
+[![Hand Puppet selected by object reference with JawOpen mapped to OpenMouth](/img/components/full-controller-face-tracking.png)](/img/components/full-controller-face-tracking.png)
+
+Use **Face Tracking Parameter Behaviours** for rules such as forwarding a tracking value to an Animator parameter. If an external controller needs to read that parameter by its original name, add it to [Global Parameters](#global-parameters).
 
 You can copy sets and behaviours from the SDK's editor and paste them into the corresponding lists. **Paste** appends entries. Assign the meshes separately. When moving a setup off the Avatar Descriptor, remove the original face tracking mesh assignments. Each renderer can belong to only one Full Controller or the descriptor.
 
@@ -37,7 +59,7 @@ The finished avatar can have up to **16 face tracking meshes**, **128 sets**, an
 
 ### Speech and eye movement
 
-If a listed mesh is a direct child of the avatar root, **Viseme Dampening** controls how speech and mouth tracking interact across the avatar.
+These options appear when at least one listed mesh is directly under the avatar root, whether you selected it by path or by reference. For example, `Body` qualifies, but `Head/Face` is one level too deep. **Viseme Dampening** controls how speech and mouth tracking interact across the avatar.
 
 * **None** leaves both at full strength.
 * **Dampen Tracking** reduces mouth tracking while visemes are active.
@@ -71,7 +93,9 @@ Rules run in order. A prefix matches the object and its children, so `Arm` also 
 
 ### Inject Parameters
 
-Choose the GameObject with an SPS plug or socket as the **Source Object**. Select a measurement under **Source Param** and enter the **Target Param** your controller reads. For example, a socket can drive an FX float called `Depth`. Leave it private unless another system needs that name. See [SPS measurements and units](../../sps/animations/#inject-parameters).
+Choose the GameObject with an SPS plug or socket as the **Source Object**. Under **Parameter**, select the measurement you need. **Target Param** is the name your controller reads. For example, to pass a socket’s depth to an FX float called `Depth`, choose **Depth** and set **Units** to **Local**. See [SPS measurements and units](../../sps/animations/#inject-parameters).
+
+[![Advanced Options keeps Camera/Zoom private, rewrites Props/Camera/Lens to Lens and sends the socket’s local depth to Depth](/img/components/full-controller-advanced.png)](/img/components/full-controller-advanced.png)
 
 ### Avatar settings
 
@@ -85,11 +109,11 @@ Review paths VRCFury couldn’t find under the prefab. A path such as `Body` may
 
 ## Example {#examples}
 
-### Add a blink to a head prefab {#blink-example}
+### Set up blinking on an avatar base {#blink-example}
 
-Suppose the head has a `Face` renderer with separate `Blink_L` and `Blink_R` shapes. Add that renderer to **Face Tracking Meshes**, then create a set named `Eyes`. Map `EyeClosedLeft` to `Blink_L` and `EyeClosedRight` to `Blink_R`. Keep the set weight at 1 so a full blink closes the eyes completely.
+Suppose the avatar’s `Body` mesh has separate `Blink_L` and `Blink_R` shapes. Under **Face Tracking Meshes**, choose **Object Path** and enter `Body`. Create a blendshape set named `Eyes`.
 
-If the head already has a working set on the descriptor, copy it into Full Controller instead. Check the mesh assignments on the [test copy](../../faq/#build-log) before exporting the prefab.
+In the **Eyes** tab, search for `EyeClosed`. Map `EyeClosedLeft` to `Blink_L` and `EyeClosedRight` to `Blink_R`. Leave the set weight at 1 so a full blink closes the eyes completely. Check the mesh assignments on the [test copy](../../faq/#build-log) before exporting the prefab.
 
 ### Give a camera its own submenu
 

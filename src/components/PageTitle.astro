@@ -33,10 +33,11 @@ const parent = tutorials.some(guide => guide.id === id) ? {
   </div>
 ) : <PageTitle />}
 
-<span hidden data-pagefind-weight="6">
-  {english && english.data.title !== entry.data.title && english.data.title}
-  {terms} {entry.data.description}
-</span>
+{english && english.data.title !== entry.data.title && (
+  <span hidden data-pagefind-weight="6">{english.data.title}</span>
+)}
+<span hidden data-pagefind-weight="3">{entry.data.description}</span>
+{terms && <span hidden data-pagefind-weight="10">{terms}</span>}
 {slug === 'fixes' && <FixFilter />}
 
 <script>

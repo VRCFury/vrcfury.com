@@ -9,11 +9,13 @@ The source is the **name of the GameObject** that holds the avatar’s body mesh
 
 ## Check the matches
 
-Look under **Debug Info** for the pairs VRCFury found. If the body uses `Waist` and the shirt uses `Waist_Shirt`, add those names as a pair under **Advanced Options**. The shirt needs its own shape for the pose.
+**Debug Info** lists the pairs VRCFury found. If the body calls a shape `Waist` and the sweatshirt calls it `Slim`, open **Advanced Options**. Enter `Waist` under **Name on base** and `Slim` under **Name on linked**. Both meshes need their own blendshape.
 
 By default, VRCFury checks for an exact match first. If that fails, it ignores spaces and capitalization when there’s only one match. Under **Advanced Options**, you can require exact names, exclude individual shapes, or turn off **Include all blendshapes from base** to link only the pairs you list.
 
 For bones, see [Armature Link](../armature-link/). [Linking clothes](../../clothes/) shows how to use both components together.
+
+[![Debug Info confirms that Waist on Body drives Slim on Sweatshirt](/img/components/blendshape-link-pairs.png)](/img/components/blendshape-link-pairs.png)
 
 ## Face accessories {#face-accessories}
 

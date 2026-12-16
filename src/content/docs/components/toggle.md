@@ -11,7 +11,7 @@ The control can be a switch that stays on, a button that works while held, or a 
 
 ### Menu Path
 
-**Menu Path** determines the control’s name and location. Each slash adds a submenu. A path of `Props/Camera` puts **Camera** inside **Props**. [Move or Rename Menu Item](../move-menu-item/) can move a control that came with a prefab.
+**Menu Path** sets the control’s name and location. To add a submenu, separate its name from the button name with a slash. For example, `Props/Camera` puts **Camera** inside **Props**. To move an existing button, use [Move or Rename Menu Item](../move-menu-item/).
 
 ### Actions
 
@@ -28,6 +28,10 @@ The slider blends from the default pose at 0% to the enabled state at 100%. **Pa
 On SDKs with adjustable parameter widths, **Override Slider Parameter Bits** trades synchronized precision for space. Leave it automatic for a [flipbook](#solution-2-create-a-slider) unless you need a specific width.
 
 An ordinary slider defaults to 7 bits on those SDKs. For a Flipbook Builder, VRCFury chooses the smallest width that fits all the pages and reserves a value for off if needed. **Default %** sets the starting position.
+
+To make a slider for a smile, set the [BlendShape action](../../actions/blendshape/) to `100` under **When slider is at 100%**. A **Default %** of `25` starts the slider a quarter of the way up.
+
+[![Expressions/Smile slider with Default % set to 25 and the Smile blendshape set to 100 at full strength](/img/components/toggle-slider.png)](/img/components/toggle-slider.png)
 
 ### Protect with Security
 
@@ -62,6 +66,8 @@ Give the wearer a different animation from the one other players see.
 Play a clip as the toggle turns on. Reverse that clip on the way out or supply a separate exit animation. Local transitions can also differ.
 
 If a prop disappears before its exit clip finishes, enable **Extend object enabling and material settings into transitions**. This carries the main action’s visibility and material settings into the transitions. The [animated prop tutorial](../../guides/animated-props/) shows how to separate the opening motion from the pose the prop holds.
+
+[![Props/Camera plays Open Camera, keeps Camera active and reverses the clip when switched off](/img/components/toggle-transition.png)](/img/components/toggle-transition.png)
 
 ### Run Animation to Completion
 

@@ -10,7 +10,7 @@ VRCFury がプロジェクト内で行う修正をツール別にまとめまし
 * Pi-hole や AdGuard が AmplitudeAPI を遮断したとき、コンソールに繰り返し出る分析サービスのエラーを非表示にします。
 * 推奨バージョンが Unity 2022.3 の場合に、古いバージョン警告を非表示にします。
 * 複数プラットフォームへのアップロード中に SDK が切り替え後のビルドを認識しなくても、アップロード専用の処理を各ビルドで実行します。 [SDK の不具合報告](https://feedback.vrchat.com/sdk-bug-reports/p/multi-platform-build-does-not-set-vrc-sdkbuilderactivebuildtype-after-the-first)
-* SDK 3.7.5 以降では、並列インポート時に **Override Kaiser mipmapping** が機能しないことがあります。VRCFury はインポートワーカーが SDK の設定を読み込み、コンピュートシェーダー対応の GPU で SDK の DPID フィルターを使えるようにします。すでに Kaiser を指定しているテクスチャには、再インポートすると修正が反映されます。 [SDK の不具合報告](https://feedback.vrchat.com/sdk-bug-reports/p/375-parallel-import-encounters-null-exception-following-migration-from-vrcsettin)
+* SDK 3.7.5 以降では、**並列インポート** を有効にした状態で **Override Kaiser mipmapping** を変更すると、テクスチャのインポート時にエラーが出たり、変更前の設定が使われたりすることがあります。VRCFury は SDK がテクスチャを再インポートする前に設定を保存します。インポートワーカーは設定に従って SDK の DPID フィルターを使いますが、コンピュートシェーダーを実行できない場合は Unity 標準の方法でミップマップを生成します。VRCFury の更新後、影響を受けた Kaiser テクスチャを一度再インポートしてください。 [SDK の不具合報告](https://feedback.vrchat.com/sdk-bug-reports/p/375-parallel-import-encounters-null-exception-following-migration-from-vrcsettin)
 * SDK 3.10.5 以降で XRGeneralSettings.asset の保存に繰り返し失敗するため、SDK 内の `Editor/XR/` だけを保存可能にします。 [SDK の不具合報告](https://feedback.vrchat.com/sdk-bug-reports/p/vrcsdk-causes-repeated-xrgeneralsettingsasset-save-failure)
 * Apple Silicon では Intel 専用の `AudioPluginOculusSpatializer` を読み込めないため、エディター用 CPU を x86_64 に設定します。ビルド設定は変わりません。初回は警告が出る場合があります。
 

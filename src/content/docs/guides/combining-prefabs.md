@@ -28,3 +28,5 @@ Start Play Mode again. Open **Expressions → Props**, turn both items on, then 
 [![Camera and Lantern together in Gesture Manager’s Props submenu](/img/guides/combined.png)](/img/guides/combined.png)
 
 If the two buttons look alike, give one a different [menu icon](../../components/override-menu-icon/). To put the camera first, use [Reorder Menu Item](../../components/reorder-menu-item/) with `Props/Camera` at position `0`.
+
+To add a submenu of your own, move both switches. For example, use `Gear/Camera` and `Gear/Lantern` as the two destination paths. VRCFury creates **Gear** for you.
