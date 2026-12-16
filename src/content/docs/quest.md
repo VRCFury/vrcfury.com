@@ -1,18 +1,17 @@
 ---
-title: "Quest Compatibility"
+title: Quest compatibility
 ---
 
-Creating a Quest version of your avatar is something beyond the scope of VRCFury. It often involves creating a more
-optimized version of your mesh, creating alternative versions of your materials using only mobile shaders,
-and choosing what props and materials you are going to leave off.
+The Quest version can use simpler meshes, mobile shaders, and fewer props. VRCFury helps the two uploads agree on expression parameters. You still choose the mobile assets and materials.
 
-If VRCFury is used on your desktop avatar in any way, it will automatically assist in fixing all parameter alignment issues
-in your mobile uploads. Just follow these rules:
+## Upload order
 
-* Parameters that you want to sync between platforms should have the exact same name (order no longer matters!)
-* You CAN use different parameter files between your desktop and mobile versions
-* You CAN remove entire assets and parameters from the mobile version without it messing up sync
-* You MUST always upload your desktop version FIRST, followed by your mobile versions
-* If you use separate projects for desktop/mobile, you MUST use the same version of VRCFury in each
-* If you change something in your desktop version which would result in different parameters, you MUST re-upload the mobile versions after uploading your desktop change
-* Desktop and mobile versions MUST be uploaded from the same PC (a local temporary file is used to pass data about the desktop upload to the mobile project)
+1. Build the desktop version first.
+2. Upload the mobile version to the same avatar ID on the same computer. VRCFury stores the desktop parameter list locally. Separate Unity projects are fine if both use the same VRCFury version.
+3. If the desktop parameters change, upload desktop again, then mobile.
+
+## What needs to match?
+
+Give shared parameters identical names. Their order and the parameter files themselves can differ. Keep the same hierarchy paths for matching prefabs where possible.
+
+For example, a Quest avatar can keep a jacket switch and omit the desktop-only particle controls. Test the jacket on both versions. If it doesn’t sync, compare its parameter name and the prefab’s location before rearranging the list.

@@ -1,0 +1,36 @@
+---
+title: SPS (Super Plug Shader)
+sidebar:
+  label: Overview
+---
+
+import SpsLinks from "../../components/SpsLinks.astro";
+import { LinkCard } from "@astrojs/starlight/components";
+
+SPS bends a plug mesh toward a socket. A plug defines the part of the mesh that moves. A socket sets the target and direction. For touch alone, see [SPS Touch Zone](../components/sps-touch-zone/) and [Touch Sender](../components/touch-sender/).
+
+Deformation, contacts, and OGB haptics run on desktop avatars. Mobile uploads keep the menus and parameters.
+
+## SPS3 Benefits
+
+SPS3 works with rigged and unrigged meshes. Two SPS3 components interact without lights or GrabPass. You can guide a plug along a path, adjust its position for its radius, animate blendshapes, and scale the avatar. Supported shaders include Poiyomi, lilToon, UTS, Mochie, XSToon, Silent, Standard, and some Shader Graph shaders.
+
+Already using SPS1, SPS2, DPS, or TPS? Start with [Upgrade to SPS3](upgrade/).
+
+## Guides
+
+<LinkCard href="plug/" title="Set up a plug" />
+
+<LinkCard href="socket/" title="Set up a socket" />
+
+<LinkCard href="animations/" title="Depth, radius, and parameters" />
+
+<LinkCard href="channels/" title="Channels" />
+
+<LinkCard href="compatibility/" title="Menus, compatibility, and performance" />
+
+<LinkCard href="haptics/" title="OGB haptics" />
+
+<LinkCard href="testing/" title="Testing and troubleshooting" />
+
+<SpsLinks />

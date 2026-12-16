@@ -13,7 +13,7 @@ The socket follows its parent bone. Its position marks the entrance and its arro
 * **One-Way Ring** only accepts a plug traveling in the arrow’s direction.
 * **Hole** collapses the plug toward the centerline.
 
-**Add Guided Path Node** extends the path by up to four transforms after the entrance. [Guided paths](../../sps/#radius-offset-and-guided-paths) have separate controls for collapse along the path and at the exit.
+**Add Guided Path Node** extends the path by up to four transforms after the entrance. [Guided paths](../../sps/socket/#radius-offset-and-guided-paths) have separate controls for collapse along the path and at the exit.
 
 A menu toggle lets the wearer activate the socket. [SPS Options](../sps-options/) controls automatic selection.
 

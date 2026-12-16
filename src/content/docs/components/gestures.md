@@ -34,9 +34,9 @@ Gradually apply the action as you squeeze the trigger or grip. For example, clos
 ### Smile with a peace sign
 
 1. Add an entry to Gestures and choose **Right** and **Victory**.
-2. Add a [BlendShape action](../../actions/#blendshape). Drag the face renderer into **Renderer**, then use **Search** to find the smile shape.
+2. Add a [BlendShape action](../../actions/blendshape/). Drag the face renderer into **Renderer**, then use **Search** to find the smile shape.
 3. Set the value to `100` for a full smile. Lower it for a subtler expression.
 
 [![Right-hand Victory sets Smile on Body to 100](/img/components/gestures.png)](/img/components/gestures.png)
 
-If the base avatar also reacts to the same sign, see [Remove Built-in Hand Gestures](../remove-hand-gestures/). For a closed-eye expression, add [Disable Blinking](../../actions/#disable-blinking).
+If the base avatar also reacts to the same sign, see [Remove Built-in Hand Gestures](../remove-hand-gestures/). For a closed-eye expression, add [Disable Blinking](../../actions/disable-blinking/).

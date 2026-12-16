@@ -15,7 +15,7 @@ For feet with toe bones, each direction can play a clip of the corresponding pos
 
 ### Map three poses to the puppet
 
-1. Add Toes Puppet to the avatar root. On each row add a [BlendShape action](../../actions/#blendshape) targeting the foot mesh.
+1. Add Toes Puppet to the avatar root. On each row add a [BlendShape action](../../actions/blendshape/) targeting the foot mesh.
 2. For **Down** choose the curled pose, `ToesDown`. For **Up** use `ToesUp`.
 3. Assign `Spread` to **Splay**. Move the **Toes** puppet left and right. Both directions spread the toes.
 

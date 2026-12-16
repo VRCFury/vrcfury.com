@@ -15,4 +15,4 @@ SPS Plug defines the part of a mesh that bends toward an [SPS Socket](../sps-soc
 
 If the outline includes part of the body, mask the unwanted area in white. For a different resting pose, set it in **Post-Bake Actions** so it doesn’t affect the measurements.
 
-Test with an [SPS Socket](../sps-socket/). The [plug setup guide](../../sps/#how-to-set-up-a-plug) covers Auto-Rig and animated blendshapes. [Depth animations](../../sps/#depth-animations) can drive additional effects.
+Test with an [SPS Socket](../sps-socket/). The [plug setup guide](../../sps/plug/) covers Auto-Rig and animated blendshapes. [Depth animations](../../sps/animations/) can drive additional effects.

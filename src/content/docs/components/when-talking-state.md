@@ -17,4 +17,4 @@ The [actions](../../actions/) run while VRChat reports a vowel (Viseme values **
 
 [![Turn On targets the headset’s Mic Light](/img/components/when-talking-state.png)](/img/components/when-talking-state.png)
 
-If the lamp shares a mesh with the headset, use a [Material Property action](../../actions/#material-property) to increase emission instead.
+If the lamp shares a mesh with the headset, use a [Material Property action](../../actions/material-property/) to increase emission instead.

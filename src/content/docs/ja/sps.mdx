@@ -1,0 +1,34 @@
+---
+title: SPS（Super Plug Shader）
+sidebar:
+  label: 概要
+---
+
+import SpsLinks from "../../../components/SpsLinks.astro";
+import { LinkCard } from "@astrojs/starlight/components";
+
+SPS はプラグのメッシュをソケットの向きに沿って変形させる仕組みです。変形、コンタクト、OGB の触覚フィードバックはデスクトップ用です。モバイル版にもメニューとパラメーターは残ります。
+
+## SPS3 の特徴
+
+リグの有無を問わず使えます。SPS3 同士ならライトも GrabPass も不要です。ガイドパス、半径に応じた位置補正、ブレンドシェイプ、アバターの拡縮に対応しています。Poiyomi、lilToon、Standard などのシェーダーを使えます。
+
+SPS1、SPS2、DPS、TPS を使っている場合は[移行ガイド](upgrade/)をご覧ください。
+
+## ガイド
+
+<LinkCard href="plug/" title="プラグの設定" />
+
+<LinkCard href="socket/" title="ソケットの設定" />
+
+<LinkCard href="animations/" title="深さ・半径とパラメーター" />
+
+<LinkCard href="channels/" title="チャンネル" />
+
+<LinkCard href="compatibility/" title="メニューと互換性・負荷" />
+
+<LinkCard href="haptics/" title="OGB の触覚フィードバック" />
+
+<LinkCard href="testing/" title="動作確認とトラブルシューティング" />
+
+<SpsLinks />

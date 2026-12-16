@@ -3,7 +3,7 @@ title: "SPS タッチゾーン"
 description: "指定した範囲への接触の強さを OscGoesBrrr に送ります。"
 ---
 
-SPS タッチゾーンは、触れられた強さを [OscGoesBrrr](../../sps/#ogb-haptics) に送る範囲です。端に触れると弱く、中心に近づくほど強く反応します。
+SPS タッチゾーンは、触れられた強さを [OscGoesBrrr](../../sps/haptics/) に送る範囲です。端に触れると弱く、中心に近づくほど強く反応します。
 
 手、指、足、SPS プラグ、[タッチセンダー](../touch-sender/)、ほかのプレイヤーの頭に反応します。
 

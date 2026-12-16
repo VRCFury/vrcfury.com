@@ -1,61 +1,45 @@
 ---
-title: "VRCFury for Artists"
+title: Distributing prefabs
 ---
 
-## How can VRCFury be useful to artists distributing their own prefabs?
+## What goes in the prefab? {#how-can-vrcfury-be-useful-to-artists-distributing-their-own-prefabs}
 
-You can think of VRCFury as a list of automatic installation instructions that are executed while a user is uploading their avatar. This can involve adding layers to their controllers, adding to their menu, creating parameters, linking clothing to the user's avatar bones, and more.
+Keep the prop and its VRCFury components together on one prefab. VRCFury applies the setup to a temporary copy of the avatar during upload. Removing the prefab removes its changes on the next build.
 
-VRCFury makes these changes on a temporary copy of the avatar during upload. If someone removes your prefab, the changes disappear on their next upload.
+## Include a controller and menu {#merge-in-a-custom-controller--menu--parameters}
 
-The most common way to distribute a VRCFury-enabled prop is to make a standard unity prefab, containing both your prop, and a VRCFury component describing how it should be installed.
+[Full Controller](../components/full-controller/) merges an existing controller, menu, and parameter file. Record clips relative to the prefab so users can rename it. VRCFury gives parameters private names by default, which lets two instances work independently. Mark only intentionally shared parameters as global.
 
-Here are a few common things that artists can do using VRCFury in their prefab:
+The [camera prefab walkthrough](../guides/controllers/) covers a zoom control from the clip path to the exported package. If the zoom jumps, try **Smooth Parameters**. Check [Write Defaults](../components/fix-write-defaults/) when testing on another avatar.
 
-## Merge in a custom controller / menu / parameters
+## Fit clothing {#link-your-asset-to-the-users-armature}
 
-If your prefab comes with its own controller, menu, and list of parameters, you can tell VRCFury to put these on the user's avatar automatically. Simply add a [VRCFury | Full Controller](../components/full-controller/) component to your prefab, and give it a reference to your controller, menu, and parameter files.
+[Armature Link](../components/armature-link/) matches the garment’s bones to the avatar when it builds. [Make a clothing prefab](../clothes/) also covers body sliders and mismatched rotations.
 
-This comes with a couple additional benefits:
-1. Your animation clip keys will be automatically rewritten if the user opts to name your prefab object something different.
-2. Your parameters are automatically namespaced so they have no chance of colliding with parameters on the user's avatar (or even other instances of your same prefab).
-3. Your controller can be written with WD on or off. VRCF will automatically adjust the states to match the WD selection of the avatar.
-4. You can define smoothed parameters in the Advanced Options section, which will smooth the parameters as the `?` describes
+## Attach a prop to a bone {#reparent-an-object-to-a-specific-bone-on-the-avatar}
 
-## Link your asset to the user's armature
+For a handheld prop, link its grip to the hand with Armature Link. If you attach it to a finger, choose a fallback bone for avatars without that finger.
 
-If you are making a clothing prefab that contains an armature matching the one in a user's avatar (the bones are named the same), you can add a [VRCFury | Armature Link](../components/armature-link/) component to your prefab. After setting it up according to the [Linking Clothes](../clothes/) tutorial, this will automatically rewrite the skinned meshes (clothes) in your prefab so that they are instead weighted to the avatar's matching bones. This saves on bone count, is simpler to install, and is even more performant than having the user "drag and drop" all the bones onto the avatar by hand.
+## Add a switch {#create-a-menu-toggle-for-something-in-your-prefab-without-even-making-a-controller}
 
-Even more importantly, since VRCFury is 100% non-destructive, the user can just delete your clothes prefab, and there will be no clothing "bones" left all over the place.
+A [Toggle](../components/toggle/) on the prefab can switch a child object, change a material, or run an animation. Use a path such as `Props/Lantern` to keep related controls together.
 
+## Set the starting state {#apply-a-property-or-delete-an-object-when-the-avatar-is-uploaded}
 
-## Reparent an object to a specific bone on the avatar
-
-Armature Link can be used to attach nearly anything to an avatar, including props, accessories, constraint targets and more.
-
-If your prop depends on some attachment to a specific avatar bone, you can do so using the VRCFury `Armature Link` feature. This feature will cause the object you specify to be automatically parented to the bone you request. In some cases (fingers), you can specify fallback bones in the Advanced Settings in case the avatar doesn't contain the bone that was your first choice.
-
-## Create a menu toggle for something in your prefab without even making a controller
-
-If you put a [VRCFury | Toggle](../components/toggle/) component in your prefab, it'll be added to the user's menu automatically at the menu path that you specify. You can toggle various things, including Objects, Blendshapes, or even arbitrary animation clips and other [actions](../actions/)
-
-## Apply a property or delete an object when the avatar is uploaded
-
-Sometimes, users may do something which unexpectedly breaks your prop. For instance, they may "deactivate" the main object to temporarily hide it in the editor, while your animations only expect an inner child object to normally be deactivated. Using a [VRCFury | Apply During Upload](../components/apply-during-upload/) component, you can correct these issues for the user, forcefully applying certain properties during upload.\
-In some rare cases, you might want to delete a given object during upload. This can be done using a [VRCFury | Delete During Upload](../components/delete-during-upload/) component
+If the prop needs an active parent to play its animations, use [Apply During Upload](../components/apply-during-upload/) to enable the parent. Use [Delete During Upload](../components/delete-during-upload/) for a placement guide that belongs only in the editor.
 
 ## Editor gizmos
 
-Sometimes, you may want a user to drag a hidden object, such as a constraint target or particle emitter, into a specific spot on their avatar. Without an indicator, it may be difficult for users to align these objects properly. If you add a [VRCFury | Gizmo](../components/gizmo/) component to the object, you can create a custom editor gizmo on the object, to assist the user with custom text, an arrow, or wireframe sphere.
+A [Gizmo](../components/gizmo/) can mark an invisible constraint target or show the direction of a particle emitter. Label the point the user should move.
 
-## Test what VRCFury is going to do
+## Test a fresh instance {#test-what-vrcfury-is-going-to-do}
 
-To check how VRCFury is going apply your changes to the avatar, simply go into unity's play mode and test using Gesture Manager. The changes will be applied to the play mode avatar object automatically and your changes should be visible.
+Place the saved prefab on a clean avatar. Enter Play Mode with Gesture Manager, try each control, then remove the prefab outside Play Mode and check that the original avatar still works.
 
-## Allow users to install using VRCFury OR manually
+## Offer manual installation {#allow-users-to-install-using-vrcfury-or-manually}
 
-VRCFury doesn't have to be a full investment. If you'd like to make VRCFury *optional*, you can simply build a separate prefab for it. Put your own prop prefab within the new VRCFury prefab as a child, then put your VRCFury component on the new prefab's root object.
+Keep the manual version as a separate prefab. Nest it inside a second prefab with VRCFury components on the outer root. Label the two versions so buyers know to install only one.
 
-## Learn more about VRCFury components
+## More components {#learn-more-about-vrcfury-components}
 
-For info about all the different available components, check out [Components](../components/)
+Browse [components](../components/) by purpose or [actions](../actions/) by what they change.

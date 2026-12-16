@@ -2,18 +2,21 @@
 import { getCollection } from 'astro:content';
 import { LinkCard } from '@astrojs/starlight/components';
 import { componentGroups } from '../componentGroups.mjs';
+import { actionGroups } from '../actionGroups.mjs';
 
 const { lang, siteTitleHref } = Astro.locals.starlightRoute;
 const ja = lang === 'ja';
 const pages = new Map((await getCollection('docs')).map(page => [page.id, page.data]));
-const groups = componentGroups.map(group => ({
+const { section } = Astro.props;
+const groups = (section === 'actions' ? actionGroups : componentGroups).map(group => ({
   label: ja ? group.ja : group.label,
-  id: group.items[0],
+  id: section === 'actions' ? 'group-' + group.items[0] : group.items[0],
   entries: group.items.map(slug => {
-    const path = siteTitleHref + 'components/' + slug;
+    const path = siteTitleHref + section + '/' + slug;
     const page = pages.get(path.slice(1));
-    if (!page) throw new Error(`Missing component page ${path}`);
+    if (!page) throw new Error(`Missing reference page ${path}`);
     return {
+      slug,
       title: page.title,
       description: page.description,
       href: path + '/',
@@ -29,7 +32,11 @@ const groups = componentGroups.map(group => ({
   <section>
     <h2 id={group.id}>{group.label}</h2>
     <div class="entries">
-      {group.entries.map(entry => <LinkCard {...entry} />)}
+      {group.entries.map(({ slug, ...entry }) => (
+        <div id={section === 'actions' ? slug : undefined}>
+          <LinkCard {...entry} />
+        </div>
+      ))}
     </div>
   </section>
 ))}
@@ -65,9 +72,20 @@ const groups = componentGroups.map(group => ({
   }
 
   .entries :global(.sl-link-card) {
+    height: 100%;
     margin: 0;
     padding: 1rem;
     border-radius: 0.75rem;
     align-items: start;
+  }
+
+  .entries > div {
+    margin: 0;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+
+  .entries > div:target {
+    outline: 2px solid var(--sl-color-text-accent);
+    border-radius: 0.75rem;
   }
 </style>

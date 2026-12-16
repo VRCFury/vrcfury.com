@@ -1,0 +1,43 @@
+---
+// Published bookmarks from the old single-page guide.
+const sections = {
+  'how-to-set-up-a-plug': 'plug/',
+  'plug-options-worth-knowing': 'plug/#plug-options-worth-knowing',
+  'disabling-sps-plug-deformation-with-a-toggle-or-animation': 'plug/#disabling-sps-plug-deformation-with-a-toggle-or-animation',
+  'scaling-sps-plugs': 'plug/#scaling-sps-plugs',
+  'how-to-set-up-a-socket': 'socket/',
+  'socket-modes': 'socket/#socket-modes',
+  'radius-offset-and-guided-paths': 'socket/#radius-offset-and-guided-paths',
+  'depth-animations': 'animations/',
+  'plug-entry-radius-animations': 'animations/#plug-entry-radius-animations',
+  'inject-parameters': 'animations/#inject-parameters',
+  'channels': 'channels/',
+  'automatic-socket-channels': 'channels/#automatic-socket-channels',
+  'changing-channels-with-actions': 'channels/#changing-channels-with-actions',
+  'sps-options-and-legacy-compatibility': 'compatibility/',
+  'legacy-compatibility-options': 'compatibility/#legacy-compatibility-options',
+  'cross-version-limitations': 'compatibility/#cross-version-limitations',
+  'auto-mode': 'compatibility/#auto-mode',
+  'menu-settings': 'compatibility/#menu-settings',
+  'performance': 'compatibility/#performance',
+  'ogb-haptics': 'haptics/',
+  'testing-in-the-editor': 'testing/',
+  'troubleshooting': 'testing/#troubleshooting',
+  'plug-works-in-the-editor-but-not-in-game': 'testing/#plug-works-in-the-editor-but-not-in-game',
+  'plug-does-not-target-a-socket': 'testing/#plug-does-not-target-a-socket',
+  'deformation-works-but-an-animation-or-haptic-effect-does-not': 'testing/#deformation-works-but-an-animation-or-haptic-effect-does-not',
+  'legacy-compatibility-stops-working-near-many-other-sockets': 'testing/#legacy-compatibility-stops-working-near-many-other-sockets',
+  'other-question': 'testing/#other-question',
+};
+---
+
+{Object.entries(sections).map(([id, href]) => <a hidden id={id} href={href}></a>)}
+
+<script>
+  function followSection() {
+    const link = document.getElementById(location.hash.slice(1));
+    if (link instanceof HTMLAnchorElement && link.hidden) location.replace(link.href);
+  }
+  followSection();
+  window.addEventListener('hashchange', followSection);
+</script>

@@ -11,7 +11,7 @@ The **SPS Menu** settings control where the generated menu appears. A blank **Pa
 
 **Auto Mode** selects nearby [sockets](../sps-socket/) that have a menu toggle and allow automatic selection. A socket you turned on yourself stays under manual control.
 
-**Legacy Mode** limits you to one active socket. Switching it off in game leaves the extra contacts and lights on the avatar. Use the [compatibility settings](../../sps/#legacy-compatibility-options) to leave unused features out of the build.
+**Legacy Mode** limits you to one active socket. Switching it off in game leaves the extra contacts and lights on the avatar. Use the [compatibility settings](../../sps/compatibility/#legacy-compatibility-options) to leave unused features out of the build.
 
 ## Example {#examples}
 

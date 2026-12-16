@@ -1,0 +1,56 @@
+---
+title: Menus, compatibility, and performance
+---
+
+Add **one `SPS Options` component to the avatar root** to configure the SPS menu, Auto Mode, and compatibility with older systems. Compatibility is configured here rather than individually on plugs and sockets.
+
+## Legacy Compatibility Options
+
+| Option | Purpose | Additional cost |
+| --- | --- | --- |
+| DPS/TPS/SPS1/SPS2 Plugs | Lets older plugs deform toward your sockets | 2 lights per socket. Requires Legacy Mode On |
+| DPS/TPS/SPS1/SPS2 Sockets | Lets your plugs target older sockets | 2 contact senders per plug |
+| TPS Plug Animations (Not Recommended, Rare) | Supports legacy TPS plug animations triggered by your sockets | 1 contact sender per socket. Requires legacy plug compatibility and Legacy Mode On |
+| DPS Socket Animations (Not Recommended, Rare) | Supports legacy DPS socket animations triggered by your plugs | 1 light per plug. Requires legacy socket compatibility and Legacy Mode On |
+
+The first two options are enabled by default. The last two are off by default. To remove all legacy lights and the extra legacy senders, disable all four options.
+
+The `Legacy Compatibility` menu toggle controls the legacy features that require it. While it is on, **only one socket can be active at a time**. With it off, multiple sockets can stay active. In `Legacy Mode Menu`, choose whether it starts on and whether its state is saved between worlds. Legacy Mode defaults to on.
+
+Disabling Legacy Mode in the menu does not remove the cost of including compatibility in the avatar. Use the checkboxes in SPS Options to remove features entirely. Individual sockets can still override their legacy Hole/Ring type or light offset when compatibility is included.
+
+## Cross-Version Limitations
+
+* SPS2 plugs must have their Legacy Mode on to target SPS3 legacy-compatible sockets.
+* Guided paths do not work across SPS2 and SPS3.
+* Custom/private channels do not match across SPS2 and SPS3. Only the common public channel is shared.
+* SPS3 plugs targeting SPS2 sockets use the non-offset position rather than respecting SPS2 radius offset.
+* Legacy deformation compatibility does not guarantee legacy depth animations or haptics. Older DPS content may need upgrading to supply those features.
+
+## Auto Mode
+
+Auto Mode enables a socket when it touches a nearby plug and turns it off after the plug moves away. It accepts your own plugs as well as other players' plugs.
+
+* It will not switch sockets while an automatically selected socket remains active. Move that socket away from the plug before selecting another.
+* It only turns off sockets that it turned on. A socket you enabled manually is not taken over by Auto Mode.
+* Legacy Mode's one-socket-at-a-time restriction still applies when Legacy Mode is on.
+* Only sockets with menu toggles are eligible. Uncheck `Include in Auto selection?` on an individual socket to exclude it.
+
+Use `Include Auto Mode in Avatar` in SPS Options to include or remove Auto Mode, and choose its default and saved state.
+
+## Menu Settings
+
+Under `SPS Menu`, set `Path Override` to move or rename the generated menu, such as `Props/SPS`. The default is `SPS`. You can also override its icon and save active sockets between worlds.
+
+When included, `Auto` appears before the socket toggles and `Legacy Compatibility` after them. There is no separate Options submenu or Stealth Mode.
+
+## Performance
+
+SPS3 uses contacts instead of grabpasses. Without depth/radius animations, legacy compatibility, haptics, or guided paths, a basic setup uses:
+
+| Component | Senders | Receivers | Lights |
+| --- | --- | --- | --- |
+| Plug | 2 | 5 | 0 |
+| Socket | 1 | 0 | 0 |
+
+Animations, haptics, guided paths, compatibility options, and channel-changing actions can add contacts or lights. Disable compatibility options you do not need in SPS Options. Test your avatar in real worlds when evaluating performance.

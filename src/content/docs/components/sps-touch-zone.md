@@ -3,7 +3,7 @@ title: "SPS Touch Zone"
 description: "Send touch intensity to OscGoesBrrr from a custom region."
 ---
 
-An SPS Touch Zone is a region on the avatar that sends touch intensity to [OscGoesBrrr](../../sps/#ogb-haptics). A touch near the edge produces a weaker signal than one near the center.
+An SPS Touch Zone is a region on the avatar that sends touch intensity to [OscGoesBrrr](../../sps/haptics/). A touch near the edge produces a weaker signal than one near the center.
 
 Hands, fingers, feet, SPS plugs, [Touch Senders](../touch-sender/) and other players’ heads can trigger the zone.
 

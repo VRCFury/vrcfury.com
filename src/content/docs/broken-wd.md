@@ -1,10 +1,15 @@
 ---
-title: "Broken Write Defaults"
+title: Toggles that won’t turn off
 ---
 
-Do you have toggles which turn on but won't turn off?
+If a switch turns off in the menu but the prop stays visible, check whether another animation controls the same object. If several unrelated switches stick, the avatar may mix Write Defaults On and Off.
 
-* This is most likely because of a `broken Write Defaults mix`.
-* Look for a [VRCFury | Fix Write Defaults](../components/fix-write-defaults/) component in the inspector of your avatar's root (the same object containing the VRC Avatar Descriptor).
-* If it was set to `Disabled`, this indicates that you clicked `Skip and stop asking` when VRCFury asked to fix the issue for you.
-* Change the component's Mode from `Disabled` to `Auto`.
+## Check the avatar root
+
+1. Select the object with the VRC Avatar Descriptor and find [Fix Write Defaults](../components/fix-write-defaults/).
+2. If the mode is **Disabled**, change it to **Auto**. Choosing **Skip and stop asking** can leave it disabled.
+3. Start a new Play Mode session. Switch the prop on and off twice, then try another expression while it’s on.
+
+[![Fix Write Defaults in the Inspector](/img/components/fix-write-defaults.png)](/img/components/fix-write-defaults.png)
+
+If only one prop still sticks, check whether its off state animates the intended object. For controller authors, [Write Defaults in Unity](../technical/wd/) shows how another layer can block a reset.

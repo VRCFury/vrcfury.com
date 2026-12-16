@@ -19,7 +19,7 @@ For a simple voice indicator, use [When-Talking State](../when-talking-state/). 
 
 ### Open the jaw for “ah”
 
-1. On the **aa** row, add a [BlendShape action](../../actions/#blendshape) and choose the face renderer.
+1. On the **aa** row, add a [BlendShape action](../../actions/blendshape/) and choose the face renderer.
 2. Select the shape that opens the jaw, such as `JawOpen`. Set its value to the widest pose you want for this sound.
 3. Add [actions](../../actions/) for the other sounds. Try alternating “ah” and “oo” to check the difference between **aa** and **U**.
 

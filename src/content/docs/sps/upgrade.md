@@ -12,7 +12,7 @@ Review these settings after updating:
 
 * **Legacy compatibility is avatar-wide.** Add `SPS Options` to the avatar root to configure compatibility with older plugs and sockets. The old per-plug/per-socket compatibility checkboxes no longer control it.
 * **Channels replace SPS2 tags.** Check each component's `Final channel list`. Old plug exclude tags are no longer supported; hip avoidance remains available.
-* **Replace old Change SPS Tags actions** with [Change SPS Channels](../../actions/#change-sps-channels). The old action is now called `Legacy Change SPS Tags` and has no effect. Channel changes add contacts, so use them sparingly.
+* **Replace old Change SPS Tags actions** with [Change SPS Channels](../../actions/change-sps-channels/). The old action is now called `Legacy Change SPS Tags` and has no effect. Channel changes add contacts, so use them sparingly.
 * **Custom guided-path tangents are no longer available.** Check your paths after upgrading; up to 4 stops are now supported.
 * **Auto Mode has changed.** It waits for the active automatic socket to move away before choosing another, and leaves manually enabled sockets alone. Individual sockets can opt out.
 * The old Stealth Mode, Disable Depth Pass, and separate SPS Options submenu are gone.

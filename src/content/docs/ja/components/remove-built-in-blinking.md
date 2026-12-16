@@ -7,7 +7,7 @@ description: "Avatar Descriptor のまぶたの制御を無効にします。"
 
 アバターのルートにある場合、ビルド後の Avatar Descriptor の **Eyelid Type** が **None** になります。これで[まばたきコントローラー](../blink-controller/)から同じまぶたを動かせます。
 
-ウインクなど特定の表情の間だけ止めたい場合は、[まばたきの無効化](../../actions/#disable-blinking)が使えます。
+ウインクなど特定の表情の間だけ止めたい場合は、[まばたきの無効化](../../actions/disable-blinking/)が使えます。
 
 ## 設定例 {#examples}
 

@@ -17,4 +17,4 @@ VRChat が母音（Viseme の値 **10〜14**）を検出している間だけ[�
 
 [![発話中に Mic Light をオンにする設定](/img/components/ja-when-talking-state.png)](/img/components/ja-when-talking-state.png)
 
-ヘッドセット本体とランプが同じメッシュなら、[マテリアルプロパティ](../../actions/#material-property)で発光を強める方法もあります。
+ヘッドセット本体とランプが同じメッシュなら、[マテリアルプロパティ](../../actions/material-property/)で発光を強める方法もあります。

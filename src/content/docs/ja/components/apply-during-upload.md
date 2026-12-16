@@ -14,7 +14,7 @@ description: "編集中の見た目を保ったまま、ビルド時に設定を
 ### ゲーム内では袖を下ろす
 
 1. Unity では袖をまくった状態で腕時計の位置を調整します。
-2. シャツのプレハブに「アップロード時に適用」を追加し、[ブレンドシェイプ](../../actions/#blendshape)でシャツのレンダラーを指定します。
+2. シャツのプレハブに「アップロード時に適用」を追加し、[ブレンドシェイプ](../../actions/blendshape/)でシャツのレンダラーを指定します。
 3. `RollSleeves` を選び、値を `0` にします。ゲーム内では袖を下ろした状態で始まり、シーンでは引き続き腕時計を調整できます。
 
 [![シャツの RollSleeves をゼロにする設定](/img/components/ja-apply-during-upload.png)](/img/components/ja-apply-during-upload.png)

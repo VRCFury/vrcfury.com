@@ -77,7 +77,7 @@ Keep the action active only while the button is pressed.
 
 [![Turn On targets the Camera object under Props/Camera](/img/components/toggle.png)](/img/components/toggle.png)
 
-To change the camera’s display at the same time, use **+** below the action to add a [Material Swap](../../actions/#material-swap).
+To change the camera’s display at the same time, use **+** below the action to add a [Material Swap](../../actions/material-swap/).
 
 ### Choosing one outfit at a time {#toggle-sets-one-at-a-time}
 
@@ -87,4 +87,4 @@ Give each shirt the tag `tops` and each pair of pants `bottoms`. A jumpsuit tagg
 
 #### One slider with several presets {#solution-2-create-a-slider}
 
-Enable **Use a Slider (Radial)** and add a [Flipbook Builder](../../actions/#flipbook-builder) action. Make one page per outfit and assign actions such as [Material Swap](../../actions/#material-swap) to each page. With passthrough enabled, zero is reserved for the off state.
+Enable **Use a Slider (Radial)** and add a [Flipbook Builder](../../actions/flipbook-builder/) action. Make one page per outfit and assign actions such as [Material Swap](../../actions/material-swap/) to each page. With passthrough enabled, zero is reserved for the off state.

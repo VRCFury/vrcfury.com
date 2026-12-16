@@ -14,7 +14,7 @@ A [Toggle](../toggle/) with a **Turn On** action already starts with its target 
 ### Roll sleeves down for the upload
 
 1. Leave the shirt’s sleeves rolled up in Unity while you fit a wristwatch.
-2. Add Apply During Upload to the shirt prefab. Choose a [BlendShape action](../../actions/#blendshape) and drag in the shirt renderer.
+2. Add Apply During Upload to the shirt prefab. Choose a [BlendShape action](../../actions/blendshape/) and drag in the shirt renderer.
 3. Select `RollSleeves` and set the value to `0`. The built avatar starts with its sleeves down. You can keep working on the watch in the scene.
 
 [![RollSleeves set to zero on the shirt renderer](/img/components/apply-during-upload.png)](/img/components/apply-during-upload.png)

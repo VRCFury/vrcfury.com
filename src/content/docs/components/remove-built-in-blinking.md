@@ -7,7 +7,7 @@ Remove Built-in Blinking turns off the eyelid animation configured in the Avatar
 
 On the avatar root, it sets **Eyelid Type** to **None** on the built Avatar Descriptor. A [Blink Controller](../blink-controller/) can then animate the same eyelids independently.
 
-For a single expression such as a wink, the [Disable Blinking action](../../actions/#disable-blinking) pauses blinking only while that expression is active.
+For a single expression such as a wink, the [Disable Blinking action](../../actions/disable-blinking/) pauses blinking only while that expression is active.
 
 ## Example {#examples}
 

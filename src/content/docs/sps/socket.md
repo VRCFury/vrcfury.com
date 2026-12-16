@@ -1,0 +1,32 @@
+---
+title: Set up a socket
+---
+
+An [SPS Socket](../../components/sps-socket/) sets the entrance position and the direction a plug should follow.
+
+1. Choose **Tools → VRCFury → SPS → Create Socket**.
+2. Parent the socket to the bone it should follow and move it to the entrance.
+3. Rotate the socket until the orange arrow points inward.
+4. Select **Enable Menu Toggle** if you want to switch the socket on and off in game.
+
+[![Socket gizmo with the orange arrow pointing inward](/img/sps/socket-gizmo.png)](/img/sps/socket-gizmo.png)
+
+## Socket Modes
+
+* `Auto`: chooses a type based on placement, usually Hole on hips/head and Ring elsewhere.
+* `Hole`: a one-sided target that collapses the plug.
+* `Ring`: can be entered from either side by SPS plugs. DPS/TPS support is more limited.
+* `One-Way Ring`: can only be entered from one side.
+
+Unchecking `Enable Deformation` prevents this socket from attracting plugs, while allowing it to be used for animations or haptics.
+
+## Radius Offset and Guided Paths
+
+`Radius Offset` moves the target in the socket's up direction by the plug's radius. This is useful for hand-style sockets. You can enable it separately at the entrance and at each guided node. The offset follows the SPS3 plug's radius profile. Use `Limit Radius Offset` to cap how far a target can move.
+
+Click `Add Guided Path Node` to guide the plug through **up to 4 nodes after the entrance**. Select the socket and use Unity's move, rotate, or scale tool to adjust the nodes. Each node needs a transform that contains no other SPS socket. Custom tangent overrides are no longer supported.
+
+* Enable `Collapse until next node` where the plug should disappear. Consecutive collapsed sections act as one span. The plug tapers at the start of that span and gradually reappears at the reopening node. If it joins partway along the path, the span starts at the join.
+* Enable `Collapse plug at exit` on the last node to end the plug there. Its tip tapers in place at the node. Leave this unchecked to let the plug continue out of the path.
+
+Avatar sockets can be placed under non-uniformly scaled bones. World sockets still require a hierarchy with uniform, positive scale.

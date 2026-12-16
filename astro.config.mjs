@@ -3,6 +3,23 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { componentGroups } from './src/componentGroups.mjs';
+import { actionGroups } from './src/actionGroups.mjs';
+
+function reference(section, label, ja, groups) {
+  return {
+    label,
+    translations: { ja },
+    items: [
+      section,
+      ...groups.map(group => ({
+        label: group.label,
+        translations: { ja: group.ja },
+        collapsed: true,
+        items: group.items.map(slug => section + '/' + slug),
+      })),
+    ],
+  };
+}
 
 // Preserve published anchors when a heading is renamed or translated.
 function headingIds() {
@@ -31,7 +48,10 @@ export default defineConfig({
     starlight({
       title: 'VRCFury',
       favicon: '/img/vrcf.png',
-      logo: { src: './static/img/vrcf.png' },
+      logo: {
+        src: './static/img/banner.png',
+        replacesTitle: true,
+      },
       customCss: ['./src/custom.css'],
       components: { PageTitle: './src/components/PageTitle.astro' },
       editLink: { baseUrl: 'https://github.com/VRCFury/vrcfury.com/edit/main/' },
@@ -54,42 +74,50 @@ export default defineConfig({
         'download',
         'getting-started',
         {
-          label: 'Components',
-          translations: { ja: 'コンポーネント' },
+          label: 'Guides',
+          translations: { ja: 'ガイド' },
           items: [
-            'components',
-            ...componentGroups.map(({ label, ja, items }) => ({
-              label,
-              translations: { ja },
-              collapsed: true,
-              items: items.map(slug => 'components/' + slug),
-            })),
-          ],
-        },
-        'actions',
-        {
-          label: 'FAQ',
-          translations: { ja: 'よくある質問' },
-          items: [
-            'faq',
-            'artists',
-            'broken-wd',
             'clothes',
+            'guides/outfits',
+            'guides/gestures',
+            'guides/controllers',
+            'artists',
             'quest',
-            'script-errors',
-            'common-questions',
-            'api',
+            'gogoloco',
+            'worlds',
           ],
         },
+        reference('components', 'Components', 'コンポーネント', componentGroups),
+        reference('actions', 'Actions', 'アクション', actionGroups),
         {
           label: 'SPS',
-          items: ['sps', 'sps/upgrade', 'sps/constraints'],
+          items: [
+            'sps',
+            'sps/plug',
+            'sps/socket',
+            'sps/animations',
+            'sps/channels',
+            'sps/compatibility',
+            'sps/haptics',
+            'sps/testing',
+            'sps/upgrade',
+            'sps/constraints',
+          ],
         },
-        'worlds',
         {
-          label: 'Technical Notes',
+          label: 'Troubleshooting',
+          translations: { ja: 'トラブルシューティング' },
+          items: [
+            'faq',
+            'broken-wd',
+            'script-errors',
+            'common-questions',
+          ],
+        },
+        {
+          label: 'Technical Reference',
           translations: { ja: '技術資料' },
-          items: ['technical/wd', 'fixes'],
+          items: ['technical/wd', 'api', 'fixes'],
         },
         {
           label: 'Support Discord',

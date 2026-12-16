@@ -10,8 +10,13 @@
   --sl-color-accent-high: #155735;
 }
 
+.header .title-wrapper {
+  padding-inline-start: 0;
+  margin-inline-start: calc(-1 * var(--sl-nav-pad-x));
+}
+
 .site-title img {
-  border-radius: 5px;
+  height: calc(var(--sl-nav-height) - 1px);
 }
 
 .sl-markdown-content del {
@@ -24,7 +29,7 @@ main:has(.component-heading) .sl-markdown-content {
     font-size: var(--sl-text-lg);
   }
 
-  h2#examples {
+  h2:is(#example, #examples) {
     color: var(--sl-color-text-accent);
     font-size: var(--sl-text-base);
   }
@@ -75,12 +80,6 @@ html:has(.start-paths) {
 
   &[data-theme='light'] {
     --brand: #b94d00;
-  }
-
-  .site-title {
-    color: var(--sl-color-white);
-    font-weight: 700;
-    letter-spacing: -0.025em;
   }
 
   .hero {
@@ -175,6 +174,13 @@ html:has(.start-paths) {
   }
 
   /* Splash pages have no mobile sidebar to hold the language switcher. */
+  @media (width < 24rem) {
+    .right-group starlight-lang-select select {
+      width: 3.5rem;
+      padding-inline: 1.75rem;
+    }
+  }
+
   @media (width < 50rem) {
     &:not([data-has-sidebar]) .header .right-group {
       display: flex;
