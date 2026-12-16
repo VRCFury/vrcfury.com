@@ -30,7 +30,7 @@ If the sweatshirt has its own waist shape, link it to the body slider so both me
 
 ### Blinks and speech {#warning-about-visemes-and-blink-blendshapes}
 
-BlendShape Link copies animation, so shapes driven directly by the Avatar Descriptor need a different setup. [Blink Controller](../components/blink-controller/) and [Advanced Visemes](../components/advanced-visemes/) can drive both meshes. Advanced Visemes approximates speech. For an exact match, merge the meshes in Blender.
+With SDK Avatars 3.10.6 or later, [BlendShape Link](../components/blendshape-link/#face-accessories) can follow the face’s built-in blendshape blinks and visemes. On older SDKs, use [Blink Controller](../components/blink-controller/) or [Advanced Visemes](../components/advanced-visemes/) to animate both meshes together.
 
 ## Save the prefab
 

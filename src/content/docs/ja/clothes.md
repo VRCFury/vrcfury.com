@@ -30,7 +30,7 @@ description: 衣装のボーンをアバターにつなぎ、体型スライダ�
 
 ### まばたきと口の動き {#warning-about-visemes-and-blink-blendshapes}
 
-アバターディスクリプターが直接動かすシェイプはリンクできません。[まばたきコントローラー](../components/blink-controller/)や[高度なビジーム](../components/advanced-visemes/)で両方のメッシュを動かせます。口の動きは近似なので、正確に合わせるには Blender でメッシュを結合します。
+SDK Avatars 3.10.6 以降なら、顔のまばたきやビジームに使う標準のブレンドシェイプにも[ブレンドシェイプリンク](../components/blendshape-link/#face-accessories)で連動できます。以前の SDK では、[まばたきコントローラー](../components/blink-controller/)や[高度なビジーム](../components/advanced-visemes/)で両方のメッシュを一緒に動かします。
 
 ## プレハブを保存する {#save-the-prefab}
 

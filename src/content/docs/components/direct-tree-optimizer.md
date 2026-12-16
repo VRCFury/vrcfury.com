@@ -9,6 +9,8 @@ VRCFury already optimizes eligible layers it creates. Direct Tree Optimizer on t
 
 Independent switches are good candidates. When two layers animate the same property, the result can depend on their order, so VRCFury may keep them separate.
 
+Additive layers, layers with a weight other than 1, and layers targeted by an Animator Layer Control stay separate. Check **LayerToTree Optimizer** in the [build work log](../../faq/#build-log) for the decision on each layer.
+
 ## Example {#examples}
 
 ### Check two clothing switches

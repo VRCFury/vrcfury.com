@@ -11,7 +11,7 @@ In a [world project](../../worlds/#sps-for-worlds), the support behaviour shares
 
 `_GetPlugLength()` and `_GetPlugRadius()` return the nearest plug’s overall dimensions in meters. `_GetPlugEntryRadius()` gives the radius at the entrance. On a tapered mesh this can change as the plug moves through the opening.
 
-With no plug detected, the size methods return zero and `_GetProximity()` returns positive infinity.
+`_GetProximity()` returns a distance in meters. For an SPS3 plug, zero is the tip, negative values mean insertion, and positive values mean a gap. Legacy measurements are estimates. With no plug detected, the size methods return zero and `_GetProximity()` returns positive infinity.
 
 ## Example {#examples}
 

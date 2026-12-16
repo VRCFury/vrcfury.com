@@ -11,9 +11,9 @@ description: "発音に合わせて顎のボーンや口の形、画像を切り
 
 ## 顔とアクセサリーの動きを揃える
 
-VRChat の Viseme パラメーターから推定するため、別々に動かすとマスクが顔より遅れたり、動きがぎこちなくなったりします。動きを揃えるには Avatar Descriptor のリップシンクを無効にして両方のメッシュを同じアクションで動かすか、モデリングソフトでメッシュを結合します。
+顔と同じ口のシェイプがあるマスクなら、[ブレンドシェイプリンク](../blendshape-link/#face-accessories)を使えます。SDK Avatars 3.10.6 以降では、VRCFury がブレンドシェイプのアクションを VRChat のビジームに直接割り当てられます。値を 60 にすると、ビジームのウェイトの 60% がそのシェイプに反映されます。瞬時に切り替える設定では Animator で口の形を1つずつ選びます。
 
-発話中のランプには[発話中の状態](../when-talking-state/)を使えます。[ビジームごとの重みを取得するための機能要望](https://feedback.vrchat.com/feature-requests/p/provide-individual-viseme-levels-as-avatar-float-parameters)
+クリップやボーン、マテリアルの変更には引き続き Animator を使います。選択されたビジームと声の大きさに合わせて動くため、マスクを別にアニメーションさせると顔より遅れることがあります。発話中のランプには[発話中の状態](../when-talking-state/)を使えます。
 
 ## 設定例 {#examples}
 

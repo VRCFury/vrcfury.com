@@ -11,9 +11,15 @@ An [SPS Socket](../../components/sps-socket/) sets the entrance position and the
 
 [![Socket gizmo with the orange arrow pointing inward](/img/sps/socket-gizmo.png)](/img/sps/socket-gizmo.png)
 
+## Controlling the socket from a menu {#menu-toggle}
+
+With **Enable Menu Toggle** on, the socket can also take part in [Auto Mode](../compatibility/#auto-mode). To control the same switch from an Animator or OSC, select **Use a global parameter** and enter the exact parameter name. Each socket needs a different name, even if you put the switches in different submenus.
+
+**Additional Actions While Menu Item is Active** follows the switch, even when the socket GameObject is inactive. Use it for a prop or pose that should appear as soon as the switch turns on. For an effect that depends on a nearby plug, use [Depth Animations](../animations/).
+
 ## Socket Modes
 
-* `Auto`: chooses a type based on placement, usually Hole on hips/head and Ring elsewhere.
+* `Auto` chooses Hole on the Head, Jaw, or Hips and Ring elsewhere. For compatibility, a hip socket with `rubbing` or `job` in its menu name uses Ring. Adding a guided path makes the entrance one-way and leaves the exit open by default.
 * `Hole`: a one-sided target that collapses the plug.
 * `Ring`: can be entered from either side by SPS plugs. DPS/TPS support is more limited.
 * `One-Way Ring`: can only be entered from one side.
@@ -30,3 +36,7 @@ Click `Add Guided Path Node` to guide the plug through **up to 4 nodes after the
 * Enable `Collapse plug at exit` on the last node to end the plug there. Its tip tapers in place at the node. Leave this unchecked to let the plug continue out of the path.
 
 Avatar sockets can be placed under non-uniformly scaled bones. World sockets still require a hierarchy with uniform, positive scale.
+
+## Older plugs {#legacy-target}
+
+With [legacy plug compatibility](../compatibility/#legacy-compatibility-options) enabled, a guided path presents a single hole to older plugs. **Override Legacy Type** changes what they see at the entrance. **Override Legacy Offset** moves that target in local space. Neither setting changes the path an SPS3 plug follows.

@@ -9,6 +9,8 @@ One component on the avatar root covers the body and clothing. Each mesh still u
 
 A mesh that disappears entirely as the camera turns may have a [bounds issue](../bounding-box-fix/).
 
+If the rig has no Chest bone, VRCFury uses Hips. It skips renderers on or below a Rigidbody or a world constraint, including a constraint animated to freeze in place. A dropped prop can then sample light near the prop as you walk away.
+
 ## Example {#examples}
 
 ### A jacket goes dark in a doorway

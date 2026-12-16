@@ -11,6 +11,10 @@ The optimizer runs across the avatar from the root. It keeps shapes used by anim
 
 [MMD Compatibility](../mmd-compatibility/) preserves the shapes that dance worlds expect to find by name.
 
+VRCFury checks every frame before discarding a shape as negligible. No vertex may move more than 0.01% of the mesh’s longest dimension, and no normal may change by more than 0.0001. A single larger change keeps the whole shape. Tangents are ignored. Legacy viseme entries keep their names even when their tiny changes are cleared.
+
+If a slider disappears, look up the mesh in the [build work log](../../faq/#build-log). It distinguishes fixed weights from tiny changes and lists the largest changes it found.
+
 ## Example {#examples}
 
 ### Which sliders survive the build?

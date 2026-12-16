@@ -26,6 +26,25 @@ feature.AddParams(parameters);
 
 VRCFury processes the new component later in the build. The same API offers `CreateArmatureLink`, `CreateToggle`, and `CreateSocket`.
 
+## Full Controller options {#full-controller-options}
+
+* `AddGlobalParam("Camera/Zoom")` keeps that name available to other controllers. The same [wildcards and exceptions](../components/full-controller/#global-parameters) work here.
+* `AddPathRewrite("OldLens", "Lens")` redirects animation paths. `AddInjectedParam(sourceObject, sourceParam, targetParam)` connects a measurement from a component to a parameter in your controller.
+* `AppendLocomotion()` keeps the avatar’s existing locomotion layers when you add your own.
+
+With VRChat SDK Avatars 3.10.6 or later, the API also exposes [Face Tracking](../components/full-controller/#face-tracking). Pass a `SkinnedMeshRenderer` to `AddFaceTrackingRenderer`, then supply the SDK’s blendshape sets and parameter behaviours with `AddFaceTrackingBlendshapeSet` and `AddFaceTrackingBehavior`. If your add-on supports older SDKs, guard those calls with a version define for `com.vrchat.avatars` in your own assembly definition.
+
+## Generate a toggle {#generate-toggle}
+
+For a prop that just needs an on/off switch, you can skip creating the three assets above. This example uses the prop on the build copy.
+
+```csharp
+var toggle = com.vrcfury.api.FuryComponents.CreateToggle(cameraObject);
+toggle.SetMenuPath("Props/Camera");
+toggle.SetSaved();
+toggle.GetActions().AddTurnOn(cameraObject);
+```
+
 ## Why callback order matters {#warning-do-not-run-after-vrcfury}
 
 A later callback can miss the merge. It also can’t assume the SDK is holding cloned assets. If VRCFury is disabled, editing the descriptor’s files could change the originals. The merge can also change parameter names and types.

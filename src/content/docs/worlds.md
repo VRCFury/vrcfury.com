@@ -15,7 +15,7 @@ UdonDI fills references when you enter Play Mode or build the world. A prefab ca
 
 ### How injection works
 
-[Inject Field](../components/udon-di-inject/) looks for the exact field name on Udon or UdonSharp behaviours on its GameObject. The registered ID and field type must match. A GameObject field can receive the object itself. An array receives all matches.
+[Inject Field](../components/udon-di-inject/) looks for the exact field name on Udon or UdonSharp behaviours on its GameObject. By default, the registered ID and field type must match. Choose **All Components of Type in Scene** to search the scene by type without registering each object. A GameObject field can receive the object itself. An array receives all matches.
 
 Processing stops if the field is missing, there are no matches, or a single field has several matches.
 

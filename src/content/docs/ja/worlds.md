@@ -15,7 +15,7 @@ description: Udon の参照設定、SPS の利用、生成ファイルの管理�
 
 ### フィールドへの設定 {#how-injection-works}
 
-[フィールドへの注入](../components/udon-di-inject/)は同じ GameObject の Udon や UdonSharp から名前が一致するフィールドを探し、ID と型で登録先を選びます。GameObject 自体を指定することもできます。配列なら該当するものがすべて入ります。
+[フィールドへの注入](../components/udon-di-inject/)は同じ GameObject の Udon や UdonSharp から名前が一致するフィールドを探し、通常は ID と型で登録先を選びます。**シーン内の指定した型の全コンポーネント** を選ぶと、個別に登録せずに型だけで検索できます。GameObject 自体を指定することもできます。配列なら該当するものがすべて入ります。
 
 フィールドがない、一致するものがない、単一のフィールドに候補が複数ある場合は処理が止まります。
 

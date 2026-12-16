@@ -26,6 +26,25 @@ feature.AddParams(parameters);
 
 その後のビルド処理で VRCFury がこのコンポーネントを読み取ります。同じ API で `CreateArmatureLink`、`CreateToggle`、`CreateSocket` も使えます。
 
+## フルコントローラーの設定 {#full-controller-options}
+
+* `AddGlobalParam("Camera/Zoom")` で、ほかのコントローラーからも同じ名前を使えます。[ワイルドカードや例外](../components/full-controller/#global-parameters)も指定できます。
+* `AddPathRewrite("OldLens", "Lens")` でアニメーションのパスを書き換えます。`AddInjectedParam(sourceObject, sourceParam, targetParam)` はコンポーネントの測定値をコントローラーのパラメータに渡します。
+* `AppendLocomotion()` を呼ぶと、独自の移動レイヤーを追加してもアバター側の既存のレイヤーが残ります。
+
+VRChat SDK Avatars 3.10.6 以降では、[フェイストラッキング](../components/full-controller/#face-tracking)も設定できます。`AddFaceTrackingRenderer` に `SkinnedMeshRenderer` を渡し、SDK のブレンドシェイプセットを `AddFaceTrackingBlendshapeSet`、パラメータビヘイビアを `AddFaceTrackingBehavior` で追加します。古い SDK にも対応する場合は、自分のアセンブリ定義で `com.vrchat.avatars` のバージョンに応じたシンボルを定義し、対応バージョンでのみ呼び出します。
+
+## トグルを生成する {#generate-toggle}
+
+小物の表示を切り替えるだけなら、上記の 3 つのアセットを用意せずに済みます。ここではビルド用のコピーにある小物を使います。
+
+```csharp
+var toggle = com.vrcfury.api.FuryComponents.CreateToggle(cameraObject);
+toggle.SetMenuPath("Props/Camera");
+toggle.SetSaved();
+toggle.GetActions().AddTurnOn(cameraObject);
+```
+
 ## 実行順が重要な理由 {#warning-do-not-run-after-vrcfury}
 
 後から追加しても統合処理に間に合いません。また、VRCFury が無効であれば、コピーだと思って編集したファイルがオリジナルかもしれません。統合時にパラメーターの名前や型が変わる場合もあります。

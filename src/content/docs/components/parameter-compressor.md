@@ -7,6 +7,12 @@ VRCFury automatically tries to compress eligible parameters when an avatar excee
 
 Several controls can share the same network capacity by sending their values in turn. Other players may see changes arrive one after another. If the avatar still exceeds the limit, the [menu controls](../toggle/) and [controllers](../full-controller/) are good places to check for unnecessary synced parameters.
 
+## Which parameters can be compressed? {#eligible-controls}
+
+VRCFury looks for synced parameters on menu toggles, sliders, and two-axis and four-axis puppets. A button, a submenu’s own parameter, or a parameter used only by an animator or OSC won’t qualify on its own.
+
+Under **Tools → VRCFury → Settings**, you can choose to compress automatically, ask before compressing, or fail the build when the avatar exceeds the limit. If you upload a [Quest version](../../quest/#mobile-sync), upload the desktop version first so both use the same compression settings.
+
 ## Example {#examples}
 
 ### Several outfit sliders change together

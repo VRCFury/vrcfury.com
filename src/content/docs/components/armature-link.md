@@ -15,6 +15,8 @@ For clothing, the two fields usually refer to the same bone on different skeleto
 
 ### Search and Matching
 
+**Add Fallback Link To** adds another destination to try if the first one cannot be found. Humanoid bone targets already have built-in fallbacks. Use **Add Offset Path** to target a child of a bone or object. For example, select Right Hand and enter `Grip` to attach to the hand’s Grip child.
+
 #### Recursive
 
 Link matching children down the hierarchy. A sleeve needs matching arm bones under the same parents. Leave it off to move a prop as one object.
@@ -27,6 +29,8 @@ VRCFury can infer a suffix from the two root names. If the artist named bones `U
 
 Choose whether to match the target’s position, rotation, and scale. If you already positioned a prop in the hand, keep its offsets so it stays in the grip.
 
+When aligning scale, the multiplier applies to the avatar bone’s world scale. **Automatic Scale Multiplier** compares the two root scales. **Restrict multiplier to powers of 10** is useful for unit differences such as 1 versus 100. Turn off automatic scaling to enter your own multiplier.
+
 ### Super Advanced Options
 
 #### Remove parent constraints from merged objects
@@ -36,6 +40,8 @@ Enabled by default. Old parent constraints can pull a merged object away from it
 #### Force Merged Name
 
 Set the first merged object’s name if another system looks for a specific path. Children can still be renamed.
+
+Forcing a name can break offset animations and toggles on the merged object. Leave it blank unless a specific name is required.
 
 #### Force world scale to 1,1,1
 

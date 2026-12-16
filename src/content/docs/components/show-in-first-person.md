@@ -5,7 +5,7 @@ description: "Keep a head accessory visible to the wearer."
 
 VRChat normally hides the avatar’s head and its accessories from the wearer. Show In First Person keeps selected parts visible in your own view, which is useful for glasses, visors and displays.
 
-VRCFury moves the marked object and its children directly under **Head**, preserving their world positions. That makes the choice of parent important. Marking a whole helmet also brings its interior into view.
+On SDKs with VRC Head Chop, an accessory already under **Head** keeps its parent. VRCFury adds it to Head Chop’s list of visible parts. An object elsewhere on the avatar moves under **Head** with its world position preserved. Marking a whole helmet can put its lining in front of your eyes.
 
 The same object can’t also use [Armature Link](../armature-link/) to follow a different bone.
 

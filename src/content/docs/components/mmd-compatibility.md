@@ -11,6 +11,8 @@ On the avatar root, MMD Compatibility protects the relevant blendshapes during [
 
 **Advanced Settings** lets you pause additional layers or set a global Bool that your own controller can read while the dance is playing.
 
+The detector watches for a world turning off the first FX layer after the base layer. A world that leaves it on won’t trigger the extra settings. Enter the exact FX layer names to pause. When detection ends, their weights return to 1.
+
 ## Example {#examples}
 
 ### Pause an idle animation during a dance

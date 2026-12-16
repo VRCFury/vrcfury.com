@@ -15,7 +15,7 @@ The socket follows its parent bone. Its position marks the entrance and its arro
 
 **Add Guided Path Node** extends the path by up to four transforms after the entrance. [Guided paths](../../sps/socket/#radius-offset-and-guided-paths) have separate controls for collapse along the path and at the exit.
 
-A menu toggle lets the wearer activate the socket. [SPS Options](../sps-options/) controls automatic selection.
+The [menu toggle](../../sps/socket/#menu-toggle) lets the wearer activate the socket. [SPS Options](../sps-options/) controls automatic selection. For a blendshape or clip tied to distance or thickness, see [Depth and Plug Entry Radius Animations](../../sps/animations/).
 
 ## Example {#examples}
 

@@ -28,7 +28,7 @@ These values are **radius**, not diameter. Entry radius animations do not suppor
 
 ## Inject Parameters
 
-Custom controllers can read SPS measurements through [Full Controller](../../components/full-controller/)'s `Inject Parameters`. Choose the source plug or socket, the measurement, and units where applicable to drive a parameter in your controller.
+Custom controllers can read SPS measurements through [Full Controller’s Inject Parameters](../../components/full-controller/#inject-parameters). Choose the source plug or socket, the measurement, and units where applicable to drive a parameter in your controller.
 
 | Measurement | Meaning |
 | --- | --- |
@@ -39,7 +39,7 @@ Custom controllers can read SPS measurements through [Full Controller](../../com
 | Plug Entry Radius | Radius at the socket entrance. Available when the source is a socket |
 | Plug Is Legacy / Socket Is Legacy | 1 when the interacting plug/socket is present and uses a pre-SPS3 system. Otherwise 0 |
 | Plug is Other Player / Socket is Other Player | 1 when the selected interaction is with another player. Otherwise 0 |
-| Socket Is Hole | Whether the socket is a Hole. Reads this socket's type for a socket source, or the interacting socket's type for a plug source |
+| Socket Is Hole | 1 for a hole or a guided path that collapses the plug anywhere, even if the exit is open. Uses the source socket or the socket interacting with the source plug |
 
 Names change to describe the counterpart of the selected plug/socket. The true/false measurements have no units.
 

@@ -14,4 +14,10 @@ The Quest version can use simpler meshes, mobile shaders, and fewer props. VRCFu
 
 Give shared parameters identical names. Their order and the parameter files themselves can differ. Keep the same hierarchy paths for matching prefabs where possible.
 
-For example, a Quest avatar can keep a jacket switch and omit the desktop-only particle controls. Test the jacket on both versions. If it doesn’t sync, compare its parameter name and the prefab’s location before rearranging the list.
+## When a switch works on only one platform {#mobile-sync}
+
+First check **Tools → VRCFury → Settings → Align Mobile Parameters to match Desktop**. It’s on by default. If the menu switches agree but the object doesn’t change, check the [platform options on its actions](../actions/).
+
+VRCFury uses the path of the object that owns a Toggle or Full Controller to name its private parameters. If one part of that path differs, such as `Props/Jacket` and `Props/Jacket Quest`, VRCFury can rename the object during the mobile build. It looks for matching Toggle menu paths and private Full Controller parameters. Two copies of the same prefab can make that match ambiguous.
+
+Check **Desktop/Mobile Object Alignment** in the [build work log](../faq/#build-log) for automatic renames. If a warning lists parameters that won’t sync, look under the named component or Avatar Descriptor. Check for duplicate menu paths, extra parent objects, and differences in spelling. Reupload desktop first if you changed [parameter compression](../components/parameter-compressor/).

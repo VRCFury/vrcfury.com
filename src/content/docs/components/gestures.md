@@ -23,6 +23,8 @@ The usual blend takes 0.1 seconds. Increase it for a slower expression change.
 
 Enter a menu path such as `Expressions/Keep Smile` to hold the expression after you relax your hand.
 
+A lock turns on that row’s expression regardless of your current hand sign. Give two rows in the same component the same lock path to hold both with one menu item. Exclusive tags still apply.
+
 ### Enable Exclusive Tags
 
 Give Smile and Frown the same tag, such as `mouth`. If both gestures match, the one higher in the list wins. Separate multiple tags with commas. Gesture tags are independent of [Toggle tags](../toggle/#exclusive-tags).
@@ -30,6 +32,8 @@ Give Smile and Frown the same tag, such as `mouth`. If both gestures match, the 
 ### Use gesture weight (fist only)
 
 Gradually apply the action as you squeeze the trigger or grip. For example, close a claw halfway with a light squeeze.
+
+For a clip, the grip controls playback position. When both hands provide a weight, the stronger grip wins. Weighted rows use a 0.05 second transition even if you set a custom duration.
 
 ## Example {#examples}
 

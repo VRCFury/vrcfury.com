@@ -11,9 +11,9 @@ For a mouth drawn on a texture, **Instant Mode** switches directly between image
 
 ## Matching a face accessory
 
-VRChat’s Viseme parameter only gives VRCFury an estimate of the mouth pose. A separately animated mask can lag behind the face or move in visible steps. For closer alignment, drive both meshes with the same actions and disable the descriptor’s own lip sync, or merge the meshes in your modeling tool.
+For a mask with the same mouth shapes as the face, use [BlendShape Link](../blendshape-link/#face-accessories). With SDK Avatars 3.10.6 or later, VRCFury can put BlendShape actions directly into VRChat’s viseme mappings. A value of 60 scales that shape to 60% of the viseme weight. **Instant Mode** keeps the discrete Animator selection instead.
 
-For a simple voice indicator, use [When-Talking State](../when-talking-state/). See also the [request for individual viseme weights](https://feedback.vrchat.com/feature-requests/p/provide-individual-viseme-levels-as-avatar-float-parameters).
+Clips, bones and material changes still use the Animator. These follow the selected viseme and voice volume, so a separately animated mask can lag behind the face. For a simple voice indicator, use [When-Talking State](../when-talking-state/).
 
 ## Example {#examples}
 

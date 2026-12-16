@@ -11,6 +11,10 @@ All materials on the renderer that use that property name receive the change. To
 
 To replace the entire material in one slot, use [Material Swap](../material-swap/).
 
+Use **Search** to pick a property from the assigned materials. Enter the whole property name, such as `_Color`. A name like `_Color.r` is ignored. VRCFury writes all four channels of a color or vector together.
+
+For a texture, choose its scale and offset entry (`_MainTex_ST` for `_MainTex`). This changes the tiling and position of the image. If the value field has the wrong controls, right-click the value area to force Float, Color, Vector, or Texture Scale+Offset.
+
 ## Example
 
 Set `_Glossiness` to 1 on a lantern using Unity’s Standard shader for a polished finish.

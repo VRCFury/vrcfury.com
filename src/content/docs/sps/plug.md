@@ -20,14 +20,22 @@ Existing DPS/TPS materials are supported: SPS imports their settings and disable
   * Makes the mesh deform toward sockets.
 * `Auto-Rig`
   * Adds bones and a physbone to a static mesh so it can sway.
-* `Animated Toggle`
+* `Deformation Active (Animatable)`
   * Can be animated to temporarily disable deformation. See [toggling deformation](../plug/#disabling-sps-plug-deformation-with-a-toggle-or-animation).
 * `Animated blendshapes to keep while deforming`
   * Lists blendshapes that should continue animating during deformation.
 
+## Size and Masking {#size-and-masking}
+
+Compare the orange outline with the mesh. If it covers part of the body or another object, check the attached renderers first. Turn off **Automatically find mesh** to select them yourself. **Patching Material Slots** lists the slots SPS found on those renderers.
+
+For a plug that shares a mesh with the body, **Automatically mask using bone weights** limits deformation to the rigged area. An additional texture mask can exclude more vertices. Paint white over anything SPS should leave alone. Those vertices also stop contributing to the detected length.
+
+If the outline still misses the tip or is too wide, turn off **Detect length from mesh** or **Detect radius from mesh** and enter that measurement manually. Check the radius against half the width of the mesh.
+
 ## Disabling SPS Plug Deformation with a Toggle or Animation
 
-Add [Enable SPS](../../actions/enable-sps/) to a [Toggle](../../components/toggle/) and drag in the plug. Deformation starts off and runs while the toggle is on. You can also animate **Animated Toggle** directly.
+Add [Enable SPS](../../actions/enable-sps/) to a [Toggle](../../components/toggle/) and drag in the plug. Deformation starts off and runs while the toggle is on. You can also animate **Deformation Active (Animatable)** directly.
 
 ## Scaling SPS Plugs
 
@@ -37,4 +45,4 @@ These are allowed while deformation is enabled:
 2. Animating blendshapes listed in `Animated blendshapes to keep while deforming`, as long as they do not change plug length
 3. Positioning, rotating, scaling, or shaping the plug in the editor's default pose
 
-Avoid animating plug bones that are not parents of the SPS Plug object, or blendshapes that change plug length, while deforming. Animate the plug's `Animated Toggle` off for those changes.
+For animations that move bones outside the plug’s parent chain or change its length, turn off **Deformation Active (Animatable)** for the duration of the animation.

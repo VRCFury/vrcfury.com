@@ -23,9 +23,11 @@ Remember the selection across world and avatar changes. This is useful for outfi
 
 ### Use a Slider (Radial) {#use-slider-wheel}
 
-The slider blends from the default pose at 0% to the enabled state at 100%. **Passthrough at 0%** releases control of those properties at zero so another layer can drive them. Enable it for exclusive tags or transitions on a slider.
+The slider blends from the default pose at 0% to the enabled state at 100%. **Passthrough at 0%** releases control of those properties at zero so another layer can drive them. Enable it to use exclusive tags with a slider. The slider position controls playback directly, so the usual transition clips don’t play.
 
 On SDKs with adjustable parameter widths, **Override Slider Parameter Bits** trades synchronized precision for space. Leave it automatic for a [flipbook](#solution-2-create-a-slider) unless you need a specific width.
+
+An ordinary slider defaults to 7 bits on those SDKs. For a Flipbook Builder, VRCFury chooses the smallest width that fits all the pages and reserves a value for off if needed. **Default %** sets the starting position.
 
 ### Protect with Security
 
@@ -59,9 +61,19 @@ Give the wearer a different animation from the one other players see.
 
 Play a clip as the toggle turns on. Reverse that clip on the way out or supply a separate exit animation. Local transitions can also differ.
 
+If a prop disappears before its exit clip finishes, enable **Extend object enabling and material settings into transitions**. This carries the main action’s visibility and material settings into the transitions. The [animated prop tutorial](../../guides/animated-props/) shows how to separate the opening motion from the pose the prop holds.
+
+### Run Animation to Completion
+
+When you turn the switch off, VRCFury waits for the main animation to reach its end before leaving the state. For a looping clip, this means finishing the current cycle.
+
 ### Use a Global Parameter
 
 Choose a stable name for OSC or a [Full Controller](../full-controller/#global-parameters) to read. Use the same name on both sides.
+
+### Drive a Global Parameter
+
+Use this when an existing Animator needs a separate on/off signal. VRCFury writes true on entry and false on exit. Keep this parameter out of the menu and give it only one writer. If you just need a predictable name for the toggle itself, use **Use a Global Parameter** above.
 
 ### Hold Button
 

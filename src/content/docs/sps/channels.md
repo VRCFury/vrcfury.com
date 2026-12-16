@@ -26,9 +26,9 @@ Sockets with the public channel enabled also receive channels based on placement
 | Left Foot / Toes | `foot`, `footleft` |
 | Right Foot / Toes | `foot`, `footright` |
 
-When suitable front/back hip sockets are present, VRCFury also assigns `hipsfront` and `hipsback`. 
+A hip socket that collapses the plug anywhere along its path also gets `hipsfront` or `hipsback`. VRCFury compares the entrance with the Hips bone, using both upper legs to determine which way the avatar faces. An entrance directly below the hips counts as front.
 
-On plugs, `Exclude sockets on own Hips` prevents a hip-mounted plug's public channel from matching your own hip sockets. It does not exclude other players' sockets, and custom channels can still explicitly match your own hip sockets.
+**Exclude own hip sockets if plug is on hips** uses a wider area. It covers Hips, either Upper Leg, Spine, Chest, and Upper Chest. When both the plug and socket are in this group, the plug skips that socket on your own public channel. Other players’ sockets and explicit custom channel matches still work.
 
 ## Changing Channels with Actions
 

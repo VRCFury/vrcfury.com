@@ -26,4 +26,12 @@ sidebar:
 * [My Quest and PC avatars don’t match](../quest/)
 * [An SPS socket doesn’t respond](../sps/testing/)
 
+## Where to find the build work log {#build-log}
+
+To inspect a build without uploading, right-click the avatar in the Hierarchy and choose **VRCFury → Build an Editor Test Copy**. Select the copy to inspect the controllers and menu on its Avatar Descriptor.
+
+In the project folder, open `Packages/com.vrcfury.temp/Builds/`. Look in your avatar’s folder for `_ work-log.txt`. Search for a mesh name, parameter, or controller layer to see what VRCFury changed. Copy the log elsewhere if you need to keep it. A later build can replace it.
+
+If you need to compare controllers, menus, or parameters at different stages, enable **Tools → VRCFury → Utilities → Make debug copy during build**. The `Backups` folder contains copies from the start of preprocessing, immediately before and after VRCFury, and after parameter compression. Turn this off again when you finish. It can slow down builds considerably.
+
 [More questions](../common-questions/) · [Automatic fixes](../fixes/) · [Get help on Discord](https://vrcfury.com/discord)

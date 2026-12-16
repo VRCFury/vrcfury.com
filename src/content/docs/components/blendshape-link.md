@@ -11,7 +11,13 @@ The source is the **name of the GameObject** that holds the avatar’s body mesh
 
 Look under **Debug Info** for the pairs VRCFury found. If the body uses `Waist` and the shirt uses `Waist_Shirt`, add those names as a pair under **Advanced Options**. The shirt needs its own shape for the pose.
 
-[Armature Link](../armature-link/) handles the bones. See [Linking clothes](../../clothes/) for a walkthrough of both components. For blinking or speech driven by the Avatar Descriptor, see [Blink Controller](../blink-controller/) and [Advanced Visemes](../advanced-visemes/).
+By default, VRCFury checks for an exact match first. If that fails, it ignores spaces and capitalization when there’s only one match. Under **Advanced Options**, you can require exact names, exclude individual shapes, or turn off **Include all blendshapes from base** to link only the pairs you list.
+
+For bones, see [Armature Link](../armature-link/). [Linking clothes](../../clothes/) shows how to use both components together.
+
+## Face accessories {#face-accessories}
+
+For a mask, use the avatar’s face mesh as the base. Link each blink and mouth shape to its counterpart on the mask. With SDK Avatars 3.10.6 or later, VRCFury can also link [face tracking](../full-controller/#face-tracking) and convert matching built-in blendshape visemes and eyelids at build time. Leave the mask out of the face tracking mesh list. Bone-driven jaws and eyelids have no shape weights to copy.
 
 ## Example {#examples}
 
