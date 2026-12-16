@@ -1,0 +1,46 @@
+---
+import Footer from '@astrojs/starlight/components/Footer.astro';
+import { getEntry } from 'astro:content';
+import { tutorials } from '../tutorials.mjs';
+
+const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
+const id = entry.id.replace(/^ja\//, '');
+const matches = tutorials.filter(guide => guide.topics.includes(id));
+const links = await Promise.all(matches.map(async guide => {
+  const page = await getEntry('docs', siteTitleHref.slice(1) + guide.id);
+  return {
+    title: page!.data.title,
+    href: siteTitleHref + guide.id + '/',
+  };
+}));
+---
+
+{links.length > 0 && (
+  <nav data-pagefind-ignore aria-labelledby="related-guides">
+    <h2 id="related-guides">{lang === 'ja' ? '関連ガイド' : 'Related guides'}</h2>
+    {links.map(link => <a href={link.href}>{link.title}<span aria-hidden="true">→</span></a>)}
+  </nav>
+)}
+<Footer />
+
+<style>
+  nav {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  h2 {
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+    margin-bottom: .5rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .6rem;
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+</style>

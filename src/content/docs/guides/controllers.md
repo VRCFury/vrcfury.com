@@ -1,5 +1,6 @@
 ---
 title: Ship a prefab with a controller
+description: Package an FX controller, a zoom slider and the menu that drives it.
 ---
 A camera prefab can bring its own FX layer, menu, and zoom parameter. The person installing it only needs to put the prefab on their avatar.
 

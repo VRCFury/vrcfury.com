@@ -1,0 +1,19 @@
+---
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+import { getEntry } from 'astro:content';
+import { tutorials } from '../tutorials.mjs';
+
+const { siteTitleHref } = Astro.locals.starlightRoute;
+const guides = await Promise.all(tutorials.map(async ({ id }) => {
+  const page = await getEntry('docs', siteTitleHref.slice(1) + id);
+  return {
+    title: page!.data.title,
+    description: page!.data.description,
+    href: siteTitleHref + id + '/',
+  };
+}));
+---
+
+<CardGrid>
+  {guides.map(guide => <LinkCard {...guide} />)}
+</CardGrid>

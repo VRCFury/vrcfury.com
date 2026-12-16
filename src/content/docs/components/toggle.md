@@ -15,7 +15,7 @@ The control can be a switch that stays on, a button that works while held, or a 
 
 ### Actions
 
-**When toggle is enabled** lists everything the switch does while it’s on. A **Turn On** action keeps its target hidden while the switch is off, even if the object is visible in the Unity scene. The other settings are available under **Options**.
+**When toggle is enabled** lists the actions that run together. For example, [Object Toggle](../../actions/object-toggle/) can show a lantern while [Material Swap](../../actions/material-swap/) makes its glass glow. With **Turn On**, the lantern stays hidden while the switch is off, even if you left it visible in Unity.
 
 ### Saved Between Worlds
 

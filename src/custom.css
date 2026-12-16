@@ -5,9 +5,9 @@
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #d6f4e4;
-  --sl-color-accent: #2e8555;
-  --sl-color-accent-high: #155735;
+  --sl-color-accent-low: #fff0dd;
+  --sl-color-accent: #a94900;
+  --sl-color-accent-high: #8a3900;
 }
 
 .header .title-wrapper {
@@ -20,7 +20,81 @@
 }
 
 .sl-markdown-content del {
-  opacity: 0.6;
+  color: var(--sl-color-gray-2);
+}
+
+.sidebar-content .top-level :is(a, summary) {
+  padding-block: .4rem;
+  line-height: 1.45;
+  border-radius: .4rem;
+}
+
+html[data-has-sidebar] main {
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem);
+    line-height: 1.18;
+  }
+
+  .component-heading h1 {
+    margin-top: .45rem;
+  }
+
+  .sl-markdown-content {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+
+  :is(p, li) a:not(.sl-link-button) {
+    text-underline-offset: .17em;
+  }
+
+  .sl-markdown-content > details {
+    padding: .75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: .65rem;
+  }
+
+  .sl-markdown-content > details[open] {
+    border-color: var(--sl-color-text-accent);
+  }
+
+  .sl-markdown-content > details > summary {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  .sl-link-card {
+    border-radius: .75rem;
+  }
+
+  .sl-link-card:is(:hover, :focus-within) {
+    border-color: var(--sl-color-text-accent);
+  }
+}
+
+html[lang='ja'][data-has-sidebar] main {
+  .sl-markdown-content {
+    line-height: 1.9;
+    line-break: strict;
+  }
+
+  :is(h1, h2, h3) {
+    line-height: 1.4;
+  }
+
+  @media (width < 30rem) {
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.35rem; }
+    h3 { font-size: 1.15rem; }
+    .sl-markdown-content > p:first-child { font-size: 1rem; }
+  }
 }
 
 html[data-has-sidebar] main .sl-markdown-content {
@@ -258,8 +332,16 @@ html:has(.install, .getting-started) {
     border-inline-start: 2px solid var(--brand);
   }
 
-  .getting-started .sl-link-card {
-    margin-top: 1.5rem;
+  .creator-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .75rem;
+  }
+
+  .creator-links .sl-link-card {
+    padding: 1rem;
+    align-items: center;
+    margin: 0;
   }
 
   .start-paths .sl-link-card {

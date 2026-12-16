@@ -1,0 +1,72 @@
+---
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+---
+
+<div class="placement">
+  <figure>
+    <figcaption>{ja ? 'Avatar の行にドロップ' : 'Drop the prefab on Avatar'}</figcaption>
+    <div>
+      <img
+        src="/img/guides/before.png"
+        width="360"
+        height="98"
+        alt={ja ? 'ヒエラルキーで Avatar の下に Armature と Body がある状態' : 'Avatar with Armature and Body in the Hierarchy'}
+      />
+    </div>
+  </figure>
+  <figure>
+    <figcaption>{ja ? '追加された Camera' : 'Camera appears under Avatar'}</figcaption>
+    <div>
+      <img
+        src="/img/guides/camera.png"
+        width="360"
+        height="98"
+        alt={ja ? 'Camera が Body と同じ深さに並んでいる状態' : 'Camera at the same indentation as Body'}
+      />
+    </div>
+  </figure>
+</div>
+
+<style>
+  .placement {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figure div {
+    position: relative;
+    max-width: 360px;
+    margin: 0;
+  }
+  figcaption {
+    font-weight: 600;
+    font-size: var(--sl-text-sm);
+    margin-bottom: .5rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    height: auto;
+  }
+  /* Mark the drop target and the new child without editing the captures. */
+  figure div::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 12%;
+    top: 14%;
+    width: 27%;
+    height: 22%;
+    border: 2px solid #ffa73e;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  figure + figure div::after {
+    inset-inline-start: 19%;
+    top: 63%;
+  }
+</style>

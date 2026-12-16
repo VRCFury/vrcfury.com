@@ -9,6 +9,8 @@ All materials on the renderer that use that property name receive the change. To
 
 **Apply to all renderers on avatar** extends the change to other meshes too. This can be useful for an avatar-wide lighting control.
 
+To replace the entire material in one slot, use [Material Swap](../material-swap/).
+
 ## Example
 
 Set `_Glossiness` to 1 on a lantern using Unity’s Standard shader for a polished finish.

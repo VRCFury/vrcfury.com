@@ -5,6 +5,7 @@ import FixFilter from './FixFilter.astro';
 import { aliases } from '../search.mjs';
 import { componentGroups } from '../componentGroups.mjs';
 import { actionGroups } from '../actionGroups.mjs';
+import { tutorials } from '../tutorials.mjs';
 
 const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
 const slug = entry.id.split('/').at(-1);
@@ -14,12 +15,19 @@ const group = groups.find(g => g.items.includes(slug));
 const id = entry.id.replace(/^ja\//, '');
 const english = lang === 'ja' ? await getEntry('docs', id) : undefined;
 const terms = aliases[id]?.[lang === 'ja' ? 1 : 0];
+const parent = tutorials.some(guide => guide.id === id) ? {
+  href: 'guides/',
+  label: lang === 'ja' ? 'チュートリアル一覧' : 'All tutorials',
+} : group && {
+  href: section + '/#' + (section === 'actions' ? 'group-' : '') + group.items[0],
+  label: lang === 'ja' ? group.ja : group.label,
+};
 ---
 
-{group ? (
+{parent ? (
   <div class="component-heading">
-    <a href={siteTitleHref + section + '/#' + (section === 'actions' ? 'group-' : '') + group.items[0]}>
-      <span aria-hidden="true">←</span> {lang === 'ja' ? group.ja : group.label}
+    <a href={siteTitleHref + parent.href}>
+      <span aria-hidden="true">←</span> {parent.label}
     </a>
     <PageTitle />
   </div>

@@ -7,6 +7,8 @@ A Unity animation clip can change several properties over time. Use a clip when 
 
 VRCFury first looks for the animated objects relative to the object with the component. If the clip targets a child of a prefab, you can move the whole prefab without rewriting the clip’s paths. [Full Controller](../../components/full-controller/) uses a similar lookup.
 
+To play a clip once as a prop appears, put it in the [toggle’s transition](../../components/toggle/#enable-transition-state). For a repeating motion with just two poses, [Smooth Loop Builder](../smooth-loop-builder/) can create the loop for you.
+
 ## Example
 
 Assign a clip that opens a lantern’s shutters before turning on the light. Use **Record** to capture changes in Unity.

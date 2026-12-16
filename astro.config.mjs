@@ -4,6 +4,7 @@ import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { componentGroups } from './src/componentGroups.mjs';
 import { actionGroups } from './src/actionGroups.mjs';
+import { tutorials } from './src/tutorials.mjs';
 
 function reference(section, label, ja, groups) {
   return {
@@ -54,7 +55,10 @@ export default defineConfig({
         replacesTitle: true,
       },
       customCss: ['./src/custom.css'],
-      components: { PageTitle: './src/components/PageTitle.astro' },
+      components: {
+        PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/DocsFooter.astro',
+      },
       editLink: { baseUrl: 'https://github.com/VRCFury/vrcfury.com/edit/main/' },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/VRCFury/VRCFury' },
@@ -79,10 +83,8 @@ export default defineConfig({
           collapsed: true,
           translations: { ja: 'ガイド' },
           items: [
-            'clothes',
-            'guides/outfits',
-            'guides/gestures',
-            'guides/controllers',
+            'guides',
+            ...tutorials.map(guide => guide.id),
             'artists',
             'quest',
             'gogoloco',

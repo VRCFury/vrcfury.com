@@ -1,5 +1,6 @@
 ---
 title: Set up hand gestures
+description: Make a smile and a closed-eye expression you can use separately or together.
 ---
 This pair of gestures lets you smile with one hand and close your eyes with the other. You can use either expression alone or both together.
 

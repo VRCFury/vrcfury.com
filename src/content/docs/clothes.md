@@ -1,5 +1,6 @@
 ---
 title: Make a clothing prefab
+description: Connect a clothing rig and match its fit to the avatar’s body sliders.
 ---
 
 Rigged clothing needs bones that match the avatar it was made for. If the artist already included a VRCFury setup, follow their installation instructions before adding another link.

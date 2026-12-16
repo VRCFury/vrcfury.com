@@ -10,6 +10,7 @@ hero:
 
 import { LinkCard } from '@astrojs/starlight/components';
 import StartPaths from '../../../components/StartPaths.astro';
+import PrefabPlacement from '../../../components/PrefabPlacement.astro';
 
 <div class="getting-started">
 
@@ -27,21 +28,34 @@ import StartPaths from '../../../components/StartPaths.astro';
   <dd>制作者から配置場所の指定がなければ、プロジェクトウィンドウからプレハブをヒエラルキーのアバター名の上にドラッグします。アバターの下に一段下がって表示されれば、正しく配置できています。</dd>
 </dl>
 
-VRCFuryはアバターのアップロード時に自動で動作します。
+<PrefabPlacement />
+
+この例ではアバター名が **Avatar**、小物が **Camera** です。Camera が Avatar と同じ階層に並んでいたら、ヒエラルキーで Camera を Avatar の上にドラッグします。
+
+VRCFury はアップロード時に自動で動作します。メニュー付きのプレハブなら、アップロード前に [Gesture Manager で動作を確認](../guides/accessories/#test-in-gesture-manager)できます。
 </section>
 
 <section id="creating">
 <h2>アバターやプレハブを制作する</h2>
 
-VRCFuryのコンポーネントを使うと、[衣装を着せたり](../clothes/)、[手の形に合わせて表情を変えたり](../components/gestures/)、[小物に専用のアニメーターやメニューを付けたり](../components/full-controller/)できます。
+VRCFury では[衣装を着せたり](../clothes/)、[手の形に合わせて表情を変えたり](../guides/gestures/)、[小物に専用のアニメーターやメニューを付けたり](../guides/controllers/)できます。
 
-<LinkCard title="VRCFuryのコンポーネント一覧" href="../components/" />
+<div class="creator-links">
+  <LinkCard title="チュートリアル一覧" href="../guides/" />
+  <LinkCard title="コンポーネント一覧" href="../components/" />
+</div>
 
 [プレハブを配布する](../artists/)場合は、プレハブ自体にコンポーネントを追加しておくと、設定も一緒に配布できます。
 
 ### Unityでコンポーネントを追加する
 
-[VRCFuryをインストール](../download/)したら、ヒエラルキーでアバターや設定したいオブジェクトを選びます。インスペクターの一番下にある **コンポーネントを追加** をクリックし、**VRCFury** を検索します。使いたいコンポーネントを選び、インスペクターで設定してください。
+[VRCFury をインストール](../download/)したら、ヒエラルキーで設定を追加するオブジェクトを選びます。インスペクターの一番下の **コンポーネントを追加** を押し、`VRCFury` で検索すると一覧が表示されます。`トグル VRCFury` のように名前を加えると候補を絞れます。
+
+[![コンポーネントの検索結果に表示されたトグル (VRCFury)](/img/guides/ja-find.png)](/img/guides/ja-find.png)
+
+候補を選ぶとインスペクターに設定が表示されます。例えば[カメラのスイッチ](../guides/accessories/)では、**トグル** でメニュー項目を作り、**オブジェクトのオン・オフ** でカメラを表示します。
+
+[![トグルで Camera をオンにする設定](/img/components/ja-toggle.png)](/img/components/ja-toggle.png)
 
 再生モードに入るときやアップロード時に、VRCFuryがアバターのコピーに設定を反映します。
 </section>

@@ -1,5 +1,6 @@
 ---
 title: Build an outfit selector
+description: Choose between a jacket and a hoodie with separate buttons or a single slider.
 ---
 For a few named outfits, separate menu buttons let you see which one is active. A radial slider fits more outfits under a single icon. Both approaches work with [linked clothing](../../clothes/).
 
@@ -9,6 +10,8 @@ For a few named outfits, separate menu buttons let you see which one is active. 
 2. Choose [Object Toggle](../../actions/object-toggle/) and **Turn On**. Drag in the jacket’s mesh object. Keep the object with the VRCFury setup active.
 3. Under **Options**, enable **Exclusive Tags** and enter `tops`.
 4. Repeat for a hoodie, using `Outfits/Hoodie` and the same tag.
+
+[![The jacket toggle shares the tops tag with the hoodie](/img/guides/outfits.png)](/img/guides/outfits.png)
 
 In Play Mode, select Jacket, then Hoodie. The jacket should disappear. Switch Hoodie off to check what the avatar wears when neither is selected. To keep a shirt on by default, add a shirt toggle with the same tag and enable **Exclusive Off State** on that toggle.
 
