@@ -17,7 +17,18 @@
   }, true);
 
   const url = new URL(location.href);
-  if (isJapanese(url.pathname) || url.searchParams.get('lang') === 'manual') return;
+  if (isJapanese(url.pathname)) {
+    // starlight-image-zoom hardcodes both labels and clones the dialog from a template.
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const button of document.querySelectorAll('.starlight-image-zoom-control[aria-label^="Zoom image"]')) {
+        button.ariaLabel = button.ariaLabel.replace(/^Zoom image/, '画像を拡大');
+      }
+      const dialog = document.querySelector('starlight-image-zoom template');
+      dialog?.content.querySelector('button')?.setAttribute('aria-label', '拡大表示を閉じる');
+    });
+    return;
+  }
+  if (url.searchParams.get('lang') === 'manual') return;
   let preferred;
   try {
     preferred = localStorage.getItem('locale');

@@ -2,7 +2,7 @@
 title: OGB haptics
 ---
 
-Enable `OGB Haptics` on the plug or socket and use an up-to-date [OscGoesBrrr](https://osc.toys/).
+Use the latest version of [OscGoesBrrr](https://osc.toys/). SPS haptics are on by default. If you need to turn them back on, choose **Tools → VRCFury → Settings → Enable SPS Haptics** in Unity. The checkbox on each plug and socket just shows the current setting.
 
 * Plug touch covers the plug’s length. Frotting detects other plugs.
 * Hand touch works on sockets attached to Hips when deformation is off or the plug collapses at some point along the path. A plain ring won’t react to hands.

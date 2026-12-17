@@ -15,7 +15,7 @@ Add **one `SPS Options` component to the avatar root** to configure the SPS menu
 
 The first two options are enabled by default. The last two are off by default. To remove all legacy lights and the extra legacy senders, disable all four options.
 
-The `Legacy Compatibility` menu toggle controls the legacy features that require it. While it is on, **only one socket can be active at a time**. With it off, multiple sockets can stay active. In `Legacy Mode Menu`, choose whether it starts on and whether its state is saved between worlds. Legacy Mode defaults to on.
+The `Legacy Mode` toggle in the expressions menu starts on by default. While it is on, **only one socket can be active at a time**. With it off, multiple sockets can stay active. In `Legacy Mode Menu`, choose whether it starts on and whether its state is saved between worlds.
 
 Disabling Legacy Mode in the menu does not remove the cost of including compatibility in the avatar. Use the checkboxes in SPS Options to remove features entirely. Individual sockets can still override their legacy Hole/Ring type or light offset when compatibility is included.
 
@@ -34,7 +34,8 @@ Auto Mode enables a socket when it touches a nearby plug and turns it off after 
 * It will not switch sockets while an automatically selected socket remains active. Move that socket away from the plug before selecting another.
 * It only turns off sockets that it turned on. A socket you enabled manually is not taken over by Auto Mode.
 * Legacy Mode's one-socket-at-a-time restriction still applies when Legacy Mode is on.
-* Only sockets with menu toggles are eligible. Uncheck `Include in Auto selection?` on an individual socket to exclude it.
+* Auto Mode checks the first **16 sockets** with a menu toggle and `Include in Auto selection?` enabled. If you have more than 16, uncheck this option on sockets you prefer to control manually.
+* Auto Mode skips a socket while one of your active plugs shares its closest humanoid bone. For example, an active plug on your right hand prevents Auto Mode from selecting a socket on that hand.
 
 Use `Include Auto Mode in Avatar` in SPS Options to include or remove Auto Mode, and choose its default and saved state.
 
@@ -42,15 +43,17 @@ Use `Include Auto Mode in Avatar` in SPS Options to include or remove Auto Mode,
 
 Under `SPS Menu`, set `Path Override` to move or rename the generated menu, such as `Props/SPS`. The default is `SPS`. You can also override its icon and save active sockets between worlds.
 
-When included, `Auto` appears before the socket toggles and `Legacy Compatibility` after them. There is no separate Options submenu or Stealth Mode.
+When included, `Auto` appears before the socket toggles and `Legacy Mode` after them. There is no separate Options submenu or Stealth Mode.
 
 ## Performance
 
-SPS3 uses contacts instead of grabpasses. Without depth/radius animations, legacy compatibility, haptics, or guided paths, a basic setup uses:
+SPS3 uses contacts instead of GrabPass. The table shows the cost per plug or socket without depth or radius animations, legacy compatibility, haptics, or guided paths.
 
 | Component | Senders | Receivers | Lights |
 | --- | --- | --- | --- |
 | Plug | 2 | 5 | 0 |
 | Socket | 1 | 0 | 0 |
 
-Animations, haptics, guided paths, compatibility options, and channel-changing actions can add contacts or lights. Disable compatibility options you do not need in SPS Options. Test your avatar in real worlds when evaluating performance.
+If you include Auto Mode and at least one socket is eligible, VRCFury adds **one shared receiver** for the whole avatar. It counts even if Auto Mode starts off.
+
+Channel-changing actions can also add contacts. Disable compatibility options you do not need in SPS Options. Test your avatar in real worlds when evaluating performance.
