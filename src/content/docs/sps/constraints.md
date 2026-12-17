@@ -14,7 +14,7 @@ SPS3 plugs and sockets work together without lights. If you don’t need older p
 
 ## Performance
 
-A disabled socket stops attracting plugs, but still counts toward contact and light limits. Check the [cost of compatibility](../compatibility/#performance) before duplicating a setup.
+A disabled socket stops attracting plugs, but still counts toward contact and light limits. Check the [contact and light counts](../performance/#common-setups) before duplicating a setup.
 
 ## Recommendation
 

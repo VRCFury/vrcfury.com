@@ -134,6 +134,33 @@
   }
 }
 
+.sl-markdown-content .sps-examples {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+
+.sl-markdown-content:has(#common-setups) table:has(th:nth-child(3)) :is(th, td):not(:first-child) {
+  white-space: nowrap;
+  text-align: center;
+  padding-inline: 0.5rem;
+}
+
+.sl-markdown-content table:has(.sps-examples) :is(th, td):not(:first-child) {
+  padding-inline: 0.45rem;
+  min-width: 4.25rem;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  vertical-align: top;
+  text-align: center;
+}
+
+.sl-markdown-content table:has(.sps-examples) th:not(:first-child) {
+  vertical-align: bottom;
+}
+
 .sl-markdown-content del {
   color: var(--sl-color-gray-2);
 }

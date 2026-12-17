@@ -17,6 +17,23 @@
   }, true);
 
   const url = new URL(location.href);
+  // Bookmarks from the combined SPS guide, including links opened on the same page.
+  if (url.pathname.endsWith('/sps/compatibility/')) {
+    function followMovedSection() {
+      const target = new URL(location.href);
+      if (target.hash === '#performance') {
+        target.pathname = target.pathname.replace(/compatibility\/$/, 'performance/');
+      } else if (target.hash === '#auto-mode' || target.hash === '#menu-settings') {
+        target.pathname = target.pathname.replace(/compatibility\/$/, 'menus/');
+      } else {
+        return false;
+      }
+      location.replace(target);
+      return true;
+    }
+    if (followMovedSection()) return;
+    window.addEventListener('hashchange', followMovedSection);
+  }
   if (isJapanese(url.pathname)) {
     // starlight-image-zoom hardcodes both labels and clones the dialog from a template.
     document.addEventListener('DOMContentLoaded', () => {

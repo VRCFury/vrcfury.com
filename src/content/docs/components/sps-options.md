@@ -9,7 +9,7 @@ The **SPS Menu** settings control where the generated menu appears. A blank **Pa
 
 ## Which sockets turn on?
 
-[Auto Mode](../../sps/compatibility/#auto-mode) checks up to 16 eligible [sockets](../sps-socket/) for nearby plugs. It skips sockets that share their closest humanoid bone with one of your active plugs. A socket you turned on yourself stays under manual control.
+[Auto Mode](../../sps/menus/#auto-mode) checks up to 16 eligible [sockets](../sps-socket/) for nearby plugs. It skips sockets that share their closest humanoid bone with one of your active plugs. A socket you turned on yourself stays under manual control.
 
 **Legacy Mode** limits you to one active socket. Switching it off in game leaves the extra contacts and lights on the avatar. Use the [compatibility settings](../../sps/compatibility/#legacy-compatibility-options) to leave unused features out of the build.
 

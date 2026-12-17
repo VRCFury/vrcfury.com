@@ -13,7 +13,7 @@ An [SPS Socket](../../components/sps-socket/) sets the entrance position and the
 
 ## Controlling the socket from a menu {#menu-toggle}
 
-With **Enable Menu Toggle** on, the socket can also take part in [Auto Mode](../compatibility/#auto-mode). To control the same switch from an Animator or OSC, select **Use a global parameter** and enter the exact parameter name. Each socket needs a different name, even if you put the switches in different submenus.
+With **Enable Menu Toggle** on, the socket can also take part in [Auto Mode](../menus/#auto-mode). To control the same switch from an Animator or OSC, select **Use a global parameter** and enter the exact parameter name. Each socket needs a different name, even if you put the switches in different submenus.
 
 **Additional Actions While Menu Item is Active** follows the switch, even when the socket GameObject is inactive. Use it for a prop or pose that should appear as soon as the switch turns on. For an effect that depends on a nearby plug, use [Depth Animations](../animations/).
 
