@@ -58,6 +58,7 @@ export default defineConfig({
       components: {
         PageTitle: './src/components/PageTitle.astro',
         Footer: './src/components/DocsFooter.astro',
+        Sidebar: './src/components/DocsSidebar.astro',
       },
       editLink: { baseUrl: 'https://github.com/VRCFury/vrcfury.com/edit/main/' },
       social: [

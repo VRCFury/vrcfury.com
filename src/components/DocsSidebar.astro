@@ -1,0 +1,48 @@
+---
+import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Sidebar />
+
+<script is:inline>
+  (() => {
+    const sidebar = document.getElementById('starlight__sidebar');
+    const hash = sidebar.querySelector('sl-sidebar-state-persist')?.dataset.hash;
+    if (!hash) return;
+
+    // Starlight overwrites its state with an empty sidebar on Home and Download.
+    const key = 'vrcfury-sidebar-' + hash;
+    const groups = [...sidebar.querySelectorAll('details')];
+    function save() {
+      if (!sidebar.clientHeight) return;
+      try {
+        sessionStorage.setItem(key, JSON.stringify({
+          open: groups.map(group => group.open),
+          scroll: sidebar.scrollTop,
+        }));
+      } catch {}
+    }
+
+    sidebar.addEventListener('click', event => {
+      if (event.target.closest('a')) save();
+    });
+    window.addEventListener('pagehide', save);
+
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(key));
+    } catch {}
+    if (!saved) return;
+
+    // Expanding the groups gradually would clamp the scroll offset to the
+    // height of the collapsed list, then move it as each group opens.
+    sidebar.setAttribute('data-restoring', '');
+    groups.forEach((group, index) => {
+      if (saved.open[index]) group.open = true;
+    });
+    const restore = () => { sidebar.scrollTop = saved.scroll; };
+    if (sidebar.clientHeight) restore();
+    else sidebar.addEventListener('toggle', restore, { once: true });
+    sidebar.removeAttribute('data-restoring');
+  })();
+</script>

@@ -1,9 +1,10 @@
 ---
-import Footer from '@astrojs/starlight/components/Footer.astro';
+import EditLink from '@astrojs/starlight/components/EditLink.astro';
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import { getEntry } from 'astro:content';
 import { tutorials } from '../tutorials.mjs';
 
-const { entry, lang, siteTitleHref } = Astro.locals.starlightRoute;
+const { entry, lang, siteTitleHref, pagination } = Astro.locals.starlightRoute;
 const id = entry.id.replace(/^ja\//, '');
 const matches = tutorials.filter(guide => guide.topics.includes(id));
 const links = await Promise.all(matches.map(async guide => {
@@ -21,12 +22,15 @@ const links = await Promise.all(matches.map(async guide => {
     {links.map(link => <a href={link.href}>{link.title}<span aria-hidden="true">→</span></a>)}
   </nav>
 )}
-<Footer />
-<p data-pagefind-ignore>
-  {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
-  <span class="heart" role="img" aria-label={lang === 'ja' ? 'ハート' : 'love'}>♥</span>
-  {lang !== 'ja' && ' by Senky'}
-</p>
+{(pagination.prev || pagination.next) && <Pagination />}
+<footer data-pagefind-ignore>
+  <span>
+    {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
+    <span class="heart" role="img" aria-label={lang === 'ja' ? 'ハート' : 'love'}>♥</span>
+    {lang !== 'ja' && ' by Senky'}
+  </span>
+  <EditLink />
+</footer>
 
 <style>
   nav {
@@ -48,12 +52,30 @@ const links = await Promise.all(matches.map(async guide => {
     text-decoration: none;
   }
   a:hover { text-decoration: underline; }
-  p {
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem .75rem;
     margin-top: auto;
     padding-top: 2rem;
-    text-align: center;
     font-size: var(--sl-text-base);
     color: var(--sl-color-gray-2);
+  }
+  footer :global(a) {
+    font-size: var(--sl-text-sm);
+    padding-inline-start: .75rem;
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+  }
+  @media (width < 22rem) {
+    footer {
+      flex-direction: column;
+    }
+    footer :global(a) {
+      padding-inline-start: 0;
+      border: 0;
+    }
   }
   .heart {
     color: #60a5fa;

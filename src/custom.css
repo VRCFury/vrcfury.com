@@ -645,12 +645,14 @@ html[data-has-hero]:not(:has(.home-title)) {
     }
   }
 
-  /* Filtering opens and closes whole groups on each keystroke. */
+  /* Restore the sidebar and filter results without animating every group. */
+  .sidebar-pane[data-restoring] details::details-content,
   main:has(.fix-filter input:focus) details::details-content {
     transition: none;
   }
 
-  .getting-started > section {
+  .getting-started > section,
+  .install [data-app]:not(label span) {
     transition: opacity 150ms, translate 180ms ease-out;
 
     @starting-style {
