@@ -99,7 +99,6 @@ export default defineConfig({
         Footer: './src/components/DocsFooter.astro',
         Sidebar: './src/components/DocsSidebar.astro',
       },
-      editLink: { baseUrl: 'https://github.com/VRCFury/vrcfury.com/edit/main/' },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/VRCFury/VRCFury' },
         { icon: 'discord', label: 'Discord', href: 'https://vrcfury.com/discord' },

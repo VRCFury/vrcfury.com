@@ -1,5 +1,5 @@
 ---
-import EditLink from '@astrojs/starlight/components/EditLink.astro';
+import { Icon } from '@astrojs/starlight/components';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import { getEntry } from 'astro:content';
 import { tutorials } from '../tutorials.mjs';
@@ -24,12 +24,9 @@ const links = await Promise.all(matches.map(async guide => {
 )}
 {(pagination.prev || pagination.next) && <Pagination />}
 <footer data-pagefind-ignore>
-  <span>
-    {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
-    <span class="heart" role="img" aria-label={lang === 'ja' ? 'ハート' : 'love'}>♥</span>
-    {lang !== 'ja' && ' by Senky'}
-  </span>
-  <EditLink />
+  {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
+  <Icon name="heart" class="heart" size="1.2em" label={lang === 'ja' ? 'ハート' : 'love'} />
+  {lang !== 'ja' && ' by Senky'}
 </footer>
 
 <style>
@@ -53,34 +50,15 @@ const links = await Promise.all(matches.map(async guide => {
   }
   a:hover { text-decoration: underline; }
   footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: .5rem .75rem;
+    text-align: center;
     margin-top: auto;
     padding-top: 2rem;
     font-size: var(--sl-text-base);
     color: var(--sl-color-gray-2);
   }
-  footer :global(a) {
-    font-size: var(--sl-text-sm);
-    padding-inline-start: .75rem;
-    border-inline-start: 1px solid var(--sl-color-gray-5);
-  }
-  @media (width < 22rem) {
-    footer {
-      flex-direction: column;
-    }
-    footer :global(a) {
-      padding-inline-start: 0;
-      border: 0;
-    }
-  }
   .heart {
     color: #60a5fa;
-    font-size: 1.15em;
-    line-height: 1;
+    vertical-align: -0.22em;
   }
   :global([data-theme='light']) .heart {
     color: #2563eb;
