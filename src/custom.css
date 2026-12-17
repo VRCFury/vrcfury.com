@@ -134,18 +134,39 @@
   }
 }
 
+.sl-markdown-content:has(#avatar-wide) table {
+  display: table;
+  width: 100%;
+}
+
+.sl-markdown-content:has(#avatar-wide) :is(th, td):not(:first-child, [colspan]) {
+  width: 16%;
+  padding-inline: 0.35rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sl-markdown-content:has(#avatar-wide) td[colspan] {
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 32rem) {
+  .sl-markdown-content:has(#avatar-wide) table {
+    font-size: 0.875rem;
+  }
+
+  .sl-markdown-content:has(#avatar-wide) :is(th, td) {
+    padding-inline: 0.25rem;
+  }
+}
+
 .sl-markdown-content .sps-examples {
   display: block;
   margin-top: 0.2rem;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--sl-color-gray-2);
-}
-
-.sl-markdown-content:has(#common-setups) table:has(th:nth-child(3)) :is(th, td):not(:first-child) {
-  white-space: nowrap;
-  text-align: center;
-  padding-inline: 0.5rem;
 }
 
 .sl-markdown-content table:has(.sps-examples) :is(th, td):not(:first-child) {
