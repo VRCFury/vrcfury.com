@@ -74,7 +74,7 @@ export default defineConfig({
       plugins: [starlightImageZoom({ showCaptions: false })],
       favicon: '/img/vrcf.png',
       logo: {
-        src: './static/img/banner.png',
+        src: './static/img/banner.svg',
         replacesTitle: true,
       },
       customCss: ['./src/custom.css'],
