@@ -1,0 +1,46 @@
+---
+import { readFile } from 'node:fs/promises';
+import { imageMetadata } from 'astro/assets/utils';
+import { Zoom } from 'starlight-image-zoom/components';
+
+interface Props {
+  src: string;
+  alt: string;
+  bounds: [x: number, y: number, width: number, height: number];
+  compact?: boolean;
+}
+
+const { src, alt, bounds, compact } = Astro.props;
+const [x, y, buttonWidth, buttonHeight] = bounds;
+const { width, height } = await imageMetadata(await readFile('static' + src));
+---
+
+<!-- Zoom copies the SVG, so the outline stays with the screenshot in the lightbox. -->
+<Zoom label={alt}>
+  <svg viewBox={`0 0 ${width} ${height}`} class:list={{ compact }}>
+    <image href={src} width={width} height={height} aria-label={alt} />
+    <rect
+      x={x}
+      y={y}
+      width={buttonWidth}
+      height={buttonHeight}
+      rx="10"
+      fill="none"
+      stroke="#ff971d"
+      stroke-width="4"
+    />
+  </svg>
+</Zoom>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+
+  :global(.sl-steps) svg.compact {
+    max-width: 30rem;
+  }
+</style>

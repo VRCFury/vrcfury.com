@@ -25,9 +25,9 @@ class Page(HTMLParser):
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         link = attrs.get('href') or attrs.get('src')
-        if tag == 'img' and link and link.startswith('/img/'):
+        if tag in ('img', 'image') and link and link.startswith('/img/'):
             self.screenshots.add(link)
-            if not attrs.get('alt'):
+            if not attrs.get('alt' if tag == 'img' else 'aria-label'):
                 errors.add(f'Missing alt text for {link}')
         if link and attrs.get('rel') != 'alternate':
             self.links.add(link)
