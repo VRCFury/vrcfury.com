@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="600" viewBox="0 0 2048 600">
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="787" viewBox="0 -50 2048 787">
   <title>VRCFury</title>
-  <path fill="#363636" d="M0 230 1685 0H2048V446.3L962.5 600H0Z"/>
+  <path fill="#363636" d="M0 230 2048 -50V446.3L0 737Z"/>
   <path d="M0 118.6 877.7 4 928.9 387.1 0 555.7Z"/>
 
   <g fill="#fff" fill-rule="evenodd">

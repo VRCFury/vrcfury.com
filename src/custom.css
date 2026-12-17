@@ -19,6 +19,11 @@
 
 .site-title img {
   height: calc(var(--sl-nav-height) - 1px);
+  /* Start at SVG y=0. The white C starts at 70.2 and the orange F ends at 488. */
+  --crop-height: 558.2;
+  aspect-ratio: 2048 / var(--crop-height);
+  object-fit: cover;
+  object-position: left calc(100% * 50 / (787 - var(--crop-height)));
 }
 
 /* Let the footer credit take the remaining space below short articles. */

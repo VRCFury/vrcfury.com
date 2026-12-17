@@ -1,0 +1,122 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+const assets = [
+  {
+    label: ja ? 'VRCFury バナー' : 'VRCFury banner',
+    file: 'vrcfury-banner',
+    width: 2048,
+    height: 787,
+  },
+  {
+    label: ja ? 'VRCFury アイコン' : 'VRCFury icon',
+    file: 'vrcfury-icon',
+    width: 512,
+    height: 512,
+  },
+];
+---
+
+<div class="assets not-content">
+  {assets.map(({ label, file, width, height }) => (
+    <figure>
+      <div class="preview">
+        <img src={`/img/${file}.svg`} alt={label} width={width} height={height} />
+      </div>
+      <figcaption>
+        <div>
+          <strong>{label}</strong>
+          <small>PNG · {width} × {height} px</small>
+        </div>
+        <div class="downloads">
+          {['svg', 'png'].map(format => (
+            <a
+              href={`/img/${file}.${format}`}
+              download
+              aria-label={ja
+                ? `${label}（${format.toUpperCase()}）をダウンロード`
+                : `Download ${label} (${format.toUpperCase()})`}
+            >
+              <Icon name="download" size="1.125rem" />
+              {format.toUpperCase()}
+            </a>
+          ))}
+        </div>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .assets {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.5rem;
+  }
+
+  figure {
+    margin: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: .75rem;
+    overflow: hidden;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: repeating-conic-gradient(#8881 0 25%, transparent 0 50%) 0 0 / 24px 24px var(--sl-color-gray-6);
+  }
+
+  .assets .preview img {
+    max-width: 100%;
+    max-height: 11rem;
+    width: auto;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1rem;
+    line-height: 1.5;
+    color: var(--sl-color-white);
+  }
+
+  small {
+    display: block;
+    color: var(--sl-color-gray-3);
+  }
+
+  .downloads {
+    display: flex;
+    gap: .5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding-inline: .875rem;
+    min-height: 2.75rem;
+    border-radius: .5rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+  }
+
+</style>

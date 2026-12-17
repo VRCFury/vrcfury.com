@@ -72,9 +72,9 @@ export default defineConfig({
     starlight({
       title: 'VRCFury',
       plugins: [starlightImageZoom({ showCaptions: false })],
-      favicon: '/img/vrcf.png',
+      favicon: '/img/vrcfury-icon.svg',
       logo: {
-        src: './static/img/banner.svg',
+        src: './static/img/vrcfury-banner.svg',
         replacesTitle: true,
       },
       customCss: ['./src/custom.css'],
@@ -170,6 +170,7 @@ export default defineConfig({
           translations: { ja: '技術資料' },
           items: ['technical/nomenclature', 'technical/wd', 'api', 'fixes'],
         },
+        'branding',
         {
           label: 'Support Discord',
           translations: { ja: 'サポート用Discord' },

@@ -42,6 +42,8 @@ Place the saved prefab on a clean avatar. Enter Play Mode with Gesture Manager, 
 
 Keep the manual version as a separate prefab. Nest it inside a second prefab with VRCFury components on the outer root. Label the two versions so buyers know to install only one.
 
+You can use the [VRCFury logos and icons](../branding/) on your product page to show which version uses VRCFury.
+
 ## More components {#learn-more-about-vrcfury-components}
 
 Browse [components](../components/) by purpose or [actions](../actions/) by what they change.
