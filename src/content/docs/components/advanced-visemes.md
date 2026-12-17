@@ -23,4 +23,4 @@ Clips, bones and material changes still use the Animator. These follow the selec
 2. Select the shape that opens the jaw, such as `JawOpen`. Set its value to the widest pose you want for this sound.
 3. Add [actions](../../actions/) for the other sounds. Try alternating “ah” and “oo” to check the difference between **aa** and **U**.
 
-[![JawOpen at 100 for the aa viseme](/img/components/advanced-visemes.png)](/img/components/advanced-visemes.png)
+![JawOpen at 100 for the aa viseme](/img/components/advanced-visemes.png)

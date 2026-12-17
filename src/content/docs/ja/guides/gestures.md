@@ -10,7 +10,7 @@ description: 右手で笑顔、左手で目を閉じる表情を作り、両手�
 2. **右手** と **ピース** を選び、[ブレンドシェイプ](../../actions/blendshape/)を追加します。
 3. 顔のレンダラーを指定し、**検索** で笑顔のシェイプを選んで値を設定します。
 
-[![右手のピースで Smile を有効にする設定](/img/components/ja-gestures.png)](/img/components/ja-gestures.png)
+![右手のピースで Smile を有効にする設定](/img/components/ja-gestures.png)
 
 ## 左手で目を閉じる {#close-the-eyes-with-the-other-hand}
 

@@ -11,7 +11,7 @@ description: メニューに個別のボタンか 1 本のスライダーを作�
 3. オプションから排他タグを有効にし、`tops` と入力します。
 4. パーカーにも同じタグを付け、パスを `Outfits/Hoodie` にします。
 
-[![ジャケットのトグルで排他タグに tops を指定](/img/guides/ja-outfits.png)](/img/guides/ja-outfits.png)
+![ジャケットのトグルで排他タグに tops を指定](/img/guides/ja-outfits.png)
 
 再生モードで Jacket の次に Hoodie を選ぶと、ジャケットが消えます。Hoodie もオフにして初期状態を確認します。何も選んでいないときにシャツを着せるには、同じタグでシャツのトグルを作り、そのトグルだけで排他オフ状態を有効にします。
 

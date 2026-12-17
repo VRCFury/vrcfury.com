@@ -9,4 +9,4 @@ description: "オブジェクトの表示と非表示を切り替えます。"
 
 [カメラ用のトグル](../../components/toggle/#examples)で Camera を **オンにする** に指定すると、ヒエラルキーで非表示にしていてもメニューから表示できます。
 
-[![オブジェクトのオン・オフ の設定例](/img/components/ja-toggle.png)](/img/components/ja-toggle.png)
+![オブジェクトのオン・オフ の設定例](/img/components/ja-toggle.png)

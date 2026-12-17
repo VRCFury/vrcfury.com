@@ -216,6 +216,9 @@ importers:
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1)
+      starlight-image-zoom:
+        specifier: ^0.16.3
+        version: 0.16.3(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1))(supports-color@8.1.1)(typescript@5.1.3))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1))(supports-color@8.1.1)
     devDependencies:
       node:
         specifier: runtime:26.5.0
@@ -684,9 +687,6 @@ packages:
 
   '@jridgewell/source-map@0.3.11':
     resolution: {integrity: sha512-ZMp1V8ZFcPG5dIWnQLr3NSI1MiCU7UETdS/A0G8V/XWHvJv3ZsFqutJn1Y5RPmAPX6F3BiE397OqveU/9NCuIA==}
-
-  '@jridgewell/sourcemap-codec@1.5.5':
-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
@@ -2138,6 +2138,12 @@ packages:
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
 
+  starlight-image-zoom@0.16.3:
+    resolution: {integrity: sha512-Bvpb+ybxeWsIGU9QilpguiokjctzMNjiEbAvQMyQakEzcjzB7t2q8EMu4k1aIjVaRfrchD1rdbe3Nq40iLCjkA==}
+    peerDependencies:
+      '@astrojs/starlight': '>=0.42.0'
+      astro: '>=7.2.10'
+
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
@@ -2726,8 +2732,8 @@ snapshots:
       hastscript: 9.0.1
       postcss: 8.5.8
       postcss-nested: 7.0.2(postcss@8.5.8)
-      unist-util-visit: 5.1.0
-      unist-util-visit-parents: 6.0.2
+      unist-util-visit: 5.2.0
+      unist-util-visit-parents: 6.1.0
 
   '@expressive-code/plugin-frames@0.44.4':
     dependencies:
@@ -2851,7 +2857,7 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
     optional: true
 
@@ -2864,15 +2870,12 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
     optional: true
 
-  '@jridgewell/sourcemap-codec@1.5.5':
-    optional: true
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
     optional: true
 
   '@mdx-js/mdx@3.1.1(supports-color@8.1.1)':
@@ -3549,11 +3552,11 @@ snapshots:
 
   hast-util-is-body-ok-link@3.0.1:
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
 
   hast-util-is-element@3.0.0:
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
 
   hast-util-minify-whitespace@1.0.1:
     dependencies:
@@ -3586,7 +3589,7 @@ snapshots:
       mdast-util-to-hast: 13.2.1
       parse5: 7.3.0
       unist-util-position: 5.0.0
-      unist-util-visit: 5.1.0
+      unist-util-visit: 5.2.0
       vfile: 6.0.3
       web-namespaces: 2.0.1
       zwitch: 2.0.4
@@ -3613,7 +3616,7 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.8
       '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       comma-separated-tokens: 2.0.3
       devlop: 1.1.0
       estree-util-attach-comments: 3.0.0
@@ -3666,7 +3669,7 @@ snapshots:
 
   hast-util-to-parse5@8.0.1:
     dependencies:
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       comma-separated-tokens: 2.0.3
       devlop: 1.1.0
       property-information: 7.1.0
@@ -3824,7 +3827,7 @@ snapshots:
       '@types/mdast': 4.0.4
       escape-string-regexp: 5.0.0
       unist-util-is: 6.0.1
-      unist-util-visit-parents: 6.0.2
+      unist-util-visit-parents: 6.1.0
 
   mdast-util-from-markdown@2.0.3(supports-color@8.1.1):
     dependencies:
@@ -3903,7 +3906,7 @@ snapshots:
   mdast-util-mdx-expression@2.0.1(supports-color@8.1.1):
     dependencies:
       '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3(supports-color@8.1.1)
@@ -3914,7 +3917,7 @@ snapshots:
   mdast-util-mdx-jsx@3.2.0(supports-color@8.1.1):
     dependencies:
       '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
       ccount: 2.0.1
@@ -3941,7 +3944,7 @@ snapshots:
   mdast-util-mdxjs-esm@2.0.1(supports-color@8.1.1):
     dependencies:
       '@types/estree-jsx': 1.0.5
-      '@types/hast': 3.0.4
+      '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3(supports-color@8.1.1)
@@ -3963,7 +3966,7 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       trim-lines: 3.0.1
       unist-util-position: 5.0.0
-      unist-util-visit: 5.1.0
+      unist-util-visit: 5.2.0
       vfile: 6.0.3
 
   mdast-util-to-markdown@2.1.2:
@@ -4524,7 +4527,7 @@ snapshots:
     dependencies:
       '@types/nlcst': 2.0.3
       nlcst-to-string: 4.0.0
-      unist-util-visit: 5.1.0
+      unist-util-visit: 5.2.0
 
   retext-stringify@4.0.0:
     dependencies:
@@ -4700,6 +4703,18 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
+  starlight-image-zoom@0.16.3(@astrojs/starlight@0.43.2(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1))(supports-color@8.1.1)(typescript@5.1.3))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1))(supports-color@8.1.1):
+    dependencies:
+      '@astrojs/starlight': 0.43.2(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(astro@7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1))(supports-color@8.1.1)(typescript@5.1.3)
+      astro: 7.4.14(@astrojs/markdown-remark@7.3.10(supports-color@8.1.1))(@types/node@26.6.11)(jiti@1.21.7)(terser@5.46.1)(yaml@2.9.1)
+      mdast-util-mdx-jsx: 3.2.0(supports-color@8.1.1)
+      rehype-raw: 7.0.0
+      satteri: 0.10.5
+      unist-util-visit: 5.2.0
+      unist-util-visit-parents: 6.1.0
+    transitivePeerDependencies:
+      - supports-color
+
   std-env@4.3.0: {}
 
   stringify-entities@4.0.4:
@@ -4733,7 +4748,7 @@ snapshots:
   terser@5.46.1:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.16.0
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
     optional: true

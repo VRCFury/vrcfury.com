@@ -9,4 +9,4 @@ Poiyomi Flipbook Frame selects one frame of a Poiyomi flipbook texture on the ch
 
 If frame 3 contains a star, set **Frame Number** to 3 to show it on the lantern.
 
-[![Poiyomi Flipbook Frame in the Unity Inspector](/img/actions/poiyomi-flipbook-frame.png)](/img/actions/poiyomi-flipbook-frame.png)
+![Poiyomi Flipbook Frame in the Unity Inspector](/img/actions/poiyomi-flipbook-frame.png)

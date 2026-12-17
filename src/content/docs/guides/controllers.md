@@ -10,7 +10,7 @@ A camera prefab can bring its own FX layer, menu, and zoom parameter. The person
 2. Create a Float named `Zoom` in the FX controller and in the expression parameters. Use the same name for the radial puppet in the expressions menu.
 3. Add [Full Controller](../../components/full-controller/) to Camera. Assign the FX controller, menu, and expression parameters. Set the menu prefix to `Props/Camera`.
 
-[![Camera controller, menu, and parameters on Full Controller](/img/components/full-controller.png)](/img/components/full-controller.png)
+![Camera controller, menu, and parameters on Full Controller](/img/components/full-controller.png)
 
 Leave Zoom out of **Global Parameters** unless another system needs to read it by that exact name.
 

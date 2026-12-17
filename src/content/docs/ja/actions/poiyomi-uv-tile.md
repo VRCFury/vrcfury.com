@@ -13,4 +13,4 @@ description: "UV タイル単位でメッシュを切り替えます。"
 
 持ち手をタイル (0, 0) に配置した場合は行と列を両方 0 にします。同じタイル内の面はすべて一緒に切り替わります。
 
-[![Poiyomi UV タイル の設定例](/img/actions/ja-poiyomi-uv-tile.png)](/img/actions/ja-poiyomi-uv-tile.png)
+![Poiyomi UV タイル の設定例](/img/actions/ja-poiyomi-uv-tile.png)

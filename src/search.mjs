@@ -1,8 +1,25 @@
+// Katakana and hiragana are parallel blocks in Unicode.
+export function hiragana(text) {
+  return text.normalize('NFKC').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+
+// Several pages share each of these words in their titles. Prefer the general
+// reference for a search like "Toggle", while still matching "Object Toggle".
+export const ranking = { metaWeights: { title: 3, topic: 8, english: 3 } };
+export const topics = {
+  'components/toggle': 'Toggle トグル',
+  'components/gestures': 'Gestures ジェスチャー',
+  'actions/blendshape': 'BlendShape ブレンドシェイプ',
+  'sps': 'SPS',
+  'components/sps-plug': 'Plug プラグ',
+  'components/sps-socket': 'Socket ソケット',
+};
+
 // Search terms people use before they know the name shown in the Inspector.
 export const aliases = {
   'components/toggle': [
     'Add a toggle, menu switch or submenu. Make a slider, radial puppet or on/off button. Change clothes with exclusive toggles.',
-    'トグルを追加、サブメニューを追加、スライダーを作る、メニュー切り替え、ラジアルパペット、オン・オフボタン、着替え、衣装を切り替える。',
+    'トグルで衣装を切り替える。サブメニューを追加する。スライダーやオン・オフボタンを作る。ラジアルパペット、着替え。',
   ],
   'components/move-menu-item': [
     'Move a menu item into a folder. Rename or delete a submenu.',
@@ -44,5 +61,5 @@ export const aliases = {
   'script-errors': ['Missing Script, compile errors.', 'スクリプトが見つからない、コンパイルエラー。'],
   'broken-wd': ['Toggle not working, stuck toggles, mixed WD.', 'トグルが動かない、トグルが戻らない、WD 混在。'],
   'quest': ['Android, mobile avatar sync.', 'Android、モバイル版の同期。'],
-  'download': ['Installation, package repository, VCC, ALCOM.', '導入方法、リポジトリ追加、VCC、ALCOM。'],
+  'sps': ['SPS setup, plugs and sockets.', 'SPS の設定、導入方法、使い方。'],
 };

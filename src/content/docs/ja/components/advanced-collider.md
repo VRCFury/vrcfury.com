@@ -19,4 +19,4 @@ description: "Avatar Descriptor の特定のコライダーを上書きします
 2. アバターのルートに高度なコライダーを追加します。一覧から `handR` を選び、Transform に Right Paw を指定します。
 3. スケールが 1 で直径 20 cm の丸い前足なら、半径を `0.1`、高さを `0` にします。
 
-[![右手のコライダーを Right Paw 中心の球に置き換える例](/img/components/ja-advanced-collider.png)](/img/components/ja-advanced-collider.png)
+![右手のコライダーを Right Paw 中心の球に置き換える例](/img/components/ja-advanced-collider.png)

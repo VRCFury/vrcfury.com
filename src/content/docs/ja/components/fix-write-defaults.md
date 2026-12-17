@@ -25,4 +25,4 @@ Write Defaults は、ステートで指定していないプロパティをど�
 2. アバターのルートに1つ追加します。修正モードを **自動** のままにして、下に表示される判定結果を確認します。
 3. 再生モードで上着をオンにしてからオフにします。同じメッシュを使うほかの衣装も試します。
 
-[![このアバターでは自動判定で WD オフが選ばれた例](/img/components/ja-fix-write-defaults.png)](/img/components/ja-fix-write-defaults.png)
+![このアバターでは自動判定で WD オフが選ばれた例](/img/components/ja-fix-write-defaults.png)

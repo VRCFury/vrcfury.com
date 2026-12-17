@@ -13,6 +13,6 @@ description: "複数ページに分かれたメニューの「次へ」ボタン
 
 アバターのルートにメニュー設定の上書きを1つ追加し、次のページに進むボタンの文字を `More` にします。アイコン欄に矢印の画像を入れることもできます。
 
-[![アイコンは空欄のまま文字を More にした例](/img/components/ja-override-menu-settings.png)](/img/components/ja-override-menu-settings.png)
+![アイコンは空欄のまま文字を More にした例](/img/components/ja-override-menu-settings.png)
 
 2ページ以上あるサブメニューを開いて新しい表示を確認します。

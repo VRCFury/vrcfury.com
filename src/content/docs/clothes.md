@@ -12,7 +12,7 @@ Rigged clothing needs bones that match the avatar it was made for. If the artist
 3. Enable **Recursive** to match the bones below Hips. If the garment starts at Chest instead, match Chest on both sides.
 4. Enter Play Mode and move an arm. Check that the sleeve follows the elbow and wrist.
 
-[![Armature Link from the clothing’s Hips to the avatar’s Hips](/img/components/armature-link.png)](/img/components/armature-link.png)
+![Armature Link from the clothing’s Hips to the avatar’s Hips](/img/components/armature-link.png)
 
 ### Clothes change size or flip over {#warning-about-mis-matched-rigs}
 
@@ -26,7 +26,7 @@ If the sweatshirt has its own waist shape, link it to the body slider so both me
 2. Add the sweatshirt’s Skinned Mesh Renderer to **Skinned meshes to link**. Include any other pieces that follow the same sliders.
 3. Check **Debug Info**. If the body uses `Waist` and the shirt uses `Waist_Shirt`, pair the two names in **Advanced Options**.
 
-[![The sweatshirt follows Waist on Body](/img/components/blendshape-link.png)](/img/components/blendshape-link.png)
+![The sweatshirt follows Waist on Body](/img/components/blendshape-link.png)
 
 ### Blinks and speech {#warning-about-visemes-and-blink-blendshapes}
 

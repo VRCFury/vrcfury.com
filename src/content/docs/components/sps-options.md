@@ -19,4 +19,4 @@ The **SPS Menu** settings control where the generated menu appears. A blank **Pa
 
 Add SPS Options once to the avatar root. Set **SPS Menu → Path Override** to `Props/SPS`. In the expressions menu, open **Props** to find the SPS submenu.
 
-[![SPS menu path set to Props/SPS with legacy and automatic selection settings](/img/components/sps-options.png)](/img/components/sps-options.png)
+![SPS menu path set to Props/SPS with legacy and automatic selection settings](/img/components/sps-options.png)

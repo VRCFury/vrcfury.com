@@ -9,7 +9,7 @@ An [SPS Socket](../../components/sps-socket/) sets the entrance position and the
 3. Rotate the socket until the orange arrow points inward.
 4. Select **Enable Menu Toggle** if you want to switch the socket on and off in game.
 
-[![Socket gizmo with the orange arrow pointing inward](/img/sps/socket-gizmo.png)](/img/sps/socket-gizmo.png)
+![Socket gizmo with the orange arrow pointing inward](/img/sps/socket-gizmo.png)
 
 ## Controlling the socket from a menu {#menu-toggle}
 
@@ -37,7 +37,7 @@ Click `Add Guided Path Node` to guide the plug through **up to 4 nodes after the
 
 In this two-node path, the plug disappears between the entrance and `Exit`. It reappears at `Exit` because **Collapse plug at exit** is off.
 
-[![A guided path with a 0.03 local radius offset limit at the entrance, collapse until Node 2 and an open exit](/img/components/sps-socket-nodes.png)](/img/components/sps-socket-nodes.png)
+![A guided path with a 0.03 local radius offset limit at the entrance, collapse until Node 2 and an open exit](/img/components/sps-socket-nodes.png)
 
 Avatar sockets can be placed under non-uniformly scaled bones. World sockets still require a hierarchy with uniform, positive scale.
 

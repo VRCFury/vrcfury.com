@@ -9,4 +9,4 @@ Disable Blinking gives animations control of **Eyes & Eyelids**. This pauses aut
 
 For a photo pose, add a closed-eye [BlendShape](../blendshape/) to the same list. This action alone won’t close the eyes.
 
-[![Disable Blinking in the Unity Inspector](/img/actions/disable-blinking.png)](/img/actions/disable-blinking.png)
+![Disable Blinking in the Unity Inspector](/img/actions/disable-blinking.png)

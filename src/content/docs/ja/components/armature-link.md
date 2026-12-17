@@ -31,7 +31,7 @@ description: "衣装の骨格をアバターに合わせたり、小物をボー
 
 スケールを合わせるときは、アバター側のボーンのワールドスケールに倍率を掛けます。**スケール倍率を自動で設定** は双方のルートのスケールを比較します。1 と 100 のような単位の違いには **倍率を 10 の累乗に制限** が便利です。倍率を直接指定するには自動設定をオフにします。
 
-[![Hips_Jacket を Hips にリンクし、子ボーンの接尾辞 _Jacket を無視してスケールだけを合わせる設定](/img/components/ja-armature-link-alignment.png)](/img/components/ja-armature-link-alignment.png)
+![Hips_Jacket を Hips にリンクし、子ボーンの接尾辞 _Jacket を無視してスケールだけを合わせる設定](/img/components/ja-armature-link-alignment.png)
 
 ### 上級者向けの設定 {#super-advanced-options}
 
@@ -61,7 +61,7 @@ description: "衣装の骨格をアバターに合わせたり、小物をボー
 2. **リンク元**に `Jacket/Armature/Hips` をドラッグし、**リンク先**で **アバターのボーン → Hips** を選びます。衣装の骨格が Spine から始まる場合は両方を Spine にします。
 3. デバッグ情報で腕のボーンの対応を確認します。再生モードで腕を上げ、肘に合わせて袖が動くか見てみましょう。
 
-[![リンク元は衣装の Hips、リンク先はアバターの Hips](/img/components/ja-armature-link.png)](/img/components/ja-armature-link.png)
+![リンク元は衣装の Hips、リンク先はアバターの Hips](/img/components/ja-armature-link.png)
 
 体型のスライダーに連動させるには[ブレンドシェイプリンク](../blendshape-link/)も使います。[衣装の取り付け手順](../../clothes/)で両方の使い方を紹介しています。
 

@@ -19,4 +19,4 @@ description: "1つのパペットで足指を曲げたり広げたりします�
 2. 下には指を丸める `ToesDown`、上には反らす `ToesUp` を指定します。
 3. 開く欄に `Spread` を指定します。メニューの **Toes** を左右どちらに動かしても指が開きます。
 
-[![Body の3つのブレンドシェイプを割り当てた例](/img/components/ja-toes-puppet.png)](/img/components/ja-toes-puppet.png)
+![Body の3つのブレンドシェイプを割り当てた例](/img/components/ja-toes-puppet.png)

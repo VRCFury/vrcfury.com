@@ -9,4 +9,4 @@ description: "元の大きさを基準に拡大・縮小します。"
 
 ランタン全体を2倍にするには、ガラス、枠、持ち手の親を指定します。
 
-[![スケール の設定例](/img/actions/ja-scale.png)](/img/actions/ja-scale.png)
+![スケール の設定例](/img/actions/ja-scale.png)

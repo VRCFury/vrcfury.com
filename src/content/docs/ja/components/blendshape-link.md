@@ -15,7 +15,7 @@ description: "体型のスライダーに合わせて衣装も変形させます
 
 ボーンの連動には[アーマチュアリンク](../armature-link/)を使います。[衣装の取り付け方](../../clothes/)で両方の設定を紹介しています。
 
-[![Body の Waist と Sweatshirt の Slim がリンクされたことを示すデバッグ情報](/img/components/ja-blendshape-link-pairs.png)](/img/components/ja-blendshape-link-pairs.png)
+![Body の Waist と Sweatshirt の Slim がリンクされたことを示すデバッグ情報](/img/components/ja-blendshape-link-pairs.png)
 
 ## 顔のアクセサリー {#face-accessories}
 
@@ -29,4 +29,4 @@ description: "体型のスライダーに合わせて衣装も変形させます
 2. 服のプレハブにブレンドシェイプリンクを追加し、体のメッシュがあるオブジェクトの名前 `Body` を入力します。
 3. 服の **Skinned Mesh Renderer** をリンク先のリストにドラッグします。ほかにも連動させたいパーツがあれば、行を追加します。
 
-[![Body と Sweatshirt に共通する Waist がデバッグ情報に表示された例](/img/components/ja-blendshape-link.png)](/img/components/ja-blendshape-link.png)
+![Body と Sweatshirt に共通する Waist がデバッグ情報に表示された例](/img/components/ja-blendshape-link.png)

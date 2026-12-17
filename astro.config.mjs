@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
+import { imageMetadata } from 'astro/assets/utils';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
+import starlightImageZoom from 'starlight-image-zoom';
 import { componentGroups } from './src/componentGroups.mjs';
 import { actionGroups } from './src/actionGroups.mjs';
 import { tutorials } from './src/tutorials.mjs';
+import { ranking } from './src/search.mjs';
 
 function reference(section, label, ja, groups) {
   return {
@@ -37,11 +40,30 @@ function headingIds() {
   };
 }
 
+// Public screenshots bypass Astro's image pipeline. Reserve their space before
+// they load so a link to a later heading lands in the right place.
+function screenshotSizes() {
+  return async function visit(node) {
+    if (node.type === 'image' && node.url.startsWith('/img/')) {
+      const file = new URL('./static' + node.url, import.meta.url);
+      const { width, height } = await imageMetadata(readFileSync(file));
+      node.data ??= {};
+      node.data.hProperties = {
+        ...node.data.hProperties,
+        width,
+        height,
+        loading: 'lazy',
+      };
+    }
+    if (node.children) await Promise.all(node.children.map(visit));
+  };
+}
+
 export default defineConfig({
   site: 'https://vrcfury.com',
   publicDir: './static',
   trailingSlash: 'always',
-  markdown: { processor: unified({ remarkPlugins: [headingIds] }) },
+  markdown: { processor: unified({ remarkPlugins: [headingIds, screenshotSizes] }) },
   redirects: {
     '/blog': '/',
     '/ja/blog': '/ja/',
@@ -49,14 +71,31 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'VRCFury',
+      plugins: [starlightImageZoom({ showCaptions: false })],
       favicon: '/img/vrcf.png',
       logo: {
         src: './static/img/banner.png',
         replacesTitle: true,
       },
       customCss: ['./src/custom.css'],
+      pagefind: {
+        index: {
+          excludeSelectors: [
+            // Pagefind still uses the title, but won't link to it again as a subsection.
+            'h1#_top',
+            'h1#_top span',
+            // The app picker always opens on Creator Companion. Index the
+            // introduction instead of combining both sets of instructions.
+            '.install [data-app]',
+            '#how-to-install-vrcfury',
+          ],
+        },
+        ranking,
+      },
       components: {
+        Hero: './src/components/DocsHero.astro',
         PageTitle: './src/components/PageTitle.astro',
+        Search: './src/components/DocsSearch.astro',
         Footer: './src/components/DocsFooter.astro',
         Sidebar: './src/components/DocsSidebar.astro',
       },

@@ -31,7 +31,7 @@ description: "オン・オフの切り替え、ボタン、スライダーを作
 
 笑顔の強さを調整するスライダーを作るには、**スライダーが 100% のとき** に[ブレンドシェイプ](../../actions/blendshape/)を追加し、値を `100` にします。**初期値（%）** を `25` にすると、スライダーは 25% の位置から始まります。
 
-[![初期値が 25% で、最大まで動かすと Smile が 100 になるスライダー](/img/components/ja-toggle-slider.png)](/img/components/ja-toggle-slider.png)
+![初期値が 25% で、最大まで動かすと Smile が 100 になるスライダー](/img/components/ja-toggle-slider.png)
 
 ### セキュリティ {#protect-with-security}
 
@@ -67,7 +67,7 @@ description: "オン・オフの切り替え、ボタン、スライダーを作
 
 終了クリップの途中で小物が消える場合は、**オブジェクトの有効化とマテリアルの設定を遷移にも適用** をオンにします。メインの表示やマテリアルの設定が遷移中も続きます。[小物のアニメーションの例](../../guides/animated-props/)では、開く動作と開いたままのポーズを分けています。
 
-[![Open Camera を再生し、Camera を表示したまま、オフにするとクリップを逆再生する設定](/img/components/ja-toggle-transition.png)](/img/components/ja-toggle-transition.png)
+![Open Camera を再生し、Camera を表示したまま、オフにするとクリップを逆再生する設定](/img/components/ja-toggle-transition.png)
 
 ### アニメーションを最後まで再生 {#run-animation-to-completion}
 
@@ -93,7 +93,7 @@ OSC や[フルコントローラー](../full-controller/#global-parameters)と�
 2. **トグルがオンのとき** で **アクションを追加 → オブジェクトのオン・オフ** を選び、**オンにする** のままヒエラルキーから Camera をドラッグします。
 3. 表情メニューの **Props → Camera** でカメラが表示され、もう一度選ぶと非表示になります。
 
-[![Props/Camera で Camera をオンにする設定](/img/components/ja-toggle.png)](/img/components/ja-toggle.png)
+![Props/Camera で Camera をオンにする設定](/img/components/ja-toggle.png)
 
 カメラの画面も同時に切り替えるには、アクションの下の **+** から[マテリアルの切り替え](../../actions/material-swap/)を追加します。
 

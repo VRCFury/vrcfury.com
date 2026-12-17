@@ -17,4 +17,4 @@ VRCFury はまずコンポーネントのあるオブジェクトを基準にパ
 
 ランタンの扉が開いてからライトが点くクリップを指定します。Unity で動きを作るには **アニメーションを記録** を使います。
 
-[![アニメーションクリップ の設定例](/img/actions/ja-animation-clip.png)](/img/actions/ja-animation-clip.png)
+![アニメーションクリップ の設定例](/img/actions/ja-animation-clip.png)

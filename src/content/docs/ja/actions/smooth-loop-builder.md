@@ -11,4 +11,4 @@ description: "2つの状態の間を往復します。"
 
 5秒で1回呼吸する場合、Breathe を A で 0、B で 100 にします。2.5秒で胸が最も膨らみます。
 
-[![なめらかなループの作成（呼吸など） の設定例](/img/actions/ja-smooth-loop-builder.png)](/img/actions/ja-smooth-loop-builder.png)
+![なめらかなループの作成（呼吸など） の設定例](/img/actions/ja-smooth-loop-builder.png)

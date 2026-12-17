@@ -22,4 +22,4 @@ The avatar root holds one PIN of **4 to 10 digits**, using **1 through 7**. Ente
 2. On the camera’s Toggle, enable [Protect with Security](../toggle/#protect-with-security).
 3. In the **Security** submenu, press **2 → 4 → 1 → 5** for this example. You can now turn on the camera.
 
-[![Example PIN 2415 on the avatar root](/img/components/security-pin-number.png)](/img/components/security-pin-number.png)
+![Example PIN 2415 on the avatar root](/img/components/security-pin-number.png)

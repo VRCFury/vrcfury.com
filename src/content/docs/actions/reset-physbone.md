@@ -9,4 +9,4 @@ Reset Physbone briefly switches the PhysBones on the selected object **and its c
 
 If a clip changes the length of a scarf, target the scarf’s PhysBone. Check for other PhysBones under it that would also reset.
 
-[![Reset Physbone in the Unity Inspector](/img/actions/reset-physbone.png)](/img/actions/reset-physbone.png)
+![Reset Physbone in the Unity Inspector](/img/actions/reset-physbone.png)

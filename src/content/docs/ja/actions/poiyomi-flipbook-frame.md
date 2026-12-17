@@ -9,4 +9,4 @@ description: "Poiyomi のテクスチャから1フレームを選びます。"
 
 フレーム 3 に星柄を入れておけば、フレーム番号を 3 にするとランタンに星柄が表示されます。
 
-[![Poiyomi フリップブックのフレーム の設定例](/img/actions/ja-poiyomi-flipbook-frame.png)](/img/actions/ja-poiyomi-flipbook-frame.png)
+![Poiyomi フリップブックのフレーム の設定例](/img/actions/ja-poiyomi-flipbook-frame.png)

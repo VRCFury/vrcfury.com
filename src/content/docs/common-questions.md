@@ -10,7 +10,7 @@ description: Solutions for Unity errors, missing dependencies and failed VRChat 
 
 Adding the repository makes VRCFury available to install. In **VRChat Creator Companion**, open **Manage Project** for the project you actually have open in Unity. If the VRCFury row still has a plus button, click it. In ALCOM, check the package list for that project.
 
-[![The plus button beside VRCFury in Creator Companion](/img/vcc-manage.png)](/img/vcc-manage.png)
+![The plus button beside VRCFury in Creator Companion](/img/vcc-manage.png)
 
 If the package is missing from the list, [add the repository](../download/). If it’s installed but the menu is missing, [check the Console](../script-errors/).
 

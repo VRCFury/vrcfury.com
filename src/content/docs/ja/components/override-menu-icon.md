@@ -17,4 +17,4 @@ description: "既存のメニュー項目のアイコンを差し替えます。
 2. プロジェクトウィンドウから新しいテクスチャを **アイコン** 欄にドラッグします。
 3. 表情メニューで Tools を開き、実際の表示サイズで確認します。最上位にも Camera があっても、そちらのアイコンは変わりません。
 
-[![パスを指定し、アイコン欄に画像を入れる例](/img/components/ja-override-menu-icon.png)](/img/components/ja-override-menu-icon.png)
+![パスを指定し、アイコン欄に画像を入れる例](/img/components/ja-override-menu-icon.png)

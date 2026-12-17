@@ -1,5 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { ranking } from '../../search.mjs';
 
 export function getStaticPaths() {
   return [
@@ -20,8 +21,12 @@ const title = Astro.params.lang === 'ja' ? '検索' : 'Search';
       <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
       <div id="search"></div>
       <script is:inline src="/pagefind/pagefind-ui.js"></script>
-      <script is:inline>
-        const search = new PagefindUI({ element: '#search', showImages: false });
+      <script define:vars={{ ranking }}>
+        const search = new PagefindUI({
+          element: '#search',
+          showImages: false,
+          ranking,
+        });
         const query = new URLSearchParams(location.search).get('q');
         if (query) search.triggerSearch(query);
       </script>

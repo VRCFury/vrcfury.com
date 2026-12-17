@@ -25,4 +25,4 @@ SPS ソケットは [SPS プラグ](../sps-plug/) が向かう位置と進行方
 2. 矢印を手の中に向けます。両側から[プラグ](../sps-plug/)を通せるよう、モードを **リング** にします。
 3. **半径オフセット** を有効にして太さに合わせて位置が変わるようにします。太さの違うプラグを通し、横から確認します。
 
-[![リングで半径オフセットを有効にした例](/img/components/ja-sps-socket.png)](/img/components/ja-sps-socket.png)
+![リングで半径オフセットを有効にした例](/img/components/ja-sps-socket.png)

@@ -23,4 +23,4 @@ description: "よく使う項目をフォルダーの先頭に移動します。
 1. アバターのルートにメニュー項目の並べ替えを追加し、`Tools/Camera` を選びます。
 2. 新しい位置を `0` にします。Tools を開くと右上に Camera が表示されます。ここから時計回りに数えます。
 
-[![Tools/Camera の位置を 0 に変更した例](/img/components/ja-reorder-menu-item.png)](/img/components/ja-reorder-menu-item.png)
+![Tools/Camera の位置を 0 に変更した例](/img/components/ja-reorder-menu-item.png)

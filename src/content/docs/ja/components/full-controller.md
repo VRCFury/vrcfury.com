@@ -33,7 +33,7 @@ VRChat SDK Avatars 3.10.6 以降では、プレハブを使って既存の素体
 
 次に[素体のブレンドシェイプを割り当てます](#blink-example)。メッシュがアバターのルート直下にある場合は、アバター全体の[発話と目の動き](#speech-and-eye-movement)も設定できます。下の例では、フェイストラッキング中にリップシンクの影響を弱めています。
 
-[![オブジェクトのパスに Body を指定し、ビジームの抑制の強さを 0.75 に設定した例](/img/components/ja-full-controller-face-base.png)](/img/components/ja-full-controller-face-base.png)
+![オブジェクトのパスに Body を指定し、ビジームの抑制の強さを 0.75 に設定した例](/img/components/ja-full-controller-face-base.png)
 
 ### 別のメッシュに独自の表情を設定する {#separate-mesh}
 
@@ -47,7 +47,7 @@ VRChat SDK Avatars 3.10.6 以降では、プレハブを使って既存の素体
 
 ハンドパペットの例ではセット名を `Puppet` にします。**Jaw** タブを開き、`JawOpen` にパペットの `OpenMouth` を割り当てます。アバターの口には別のブレンドシェイプを使えます。
 
-[![オブジェクト参照で Hand Puppet を指定し、JawOpen に OpenMouth を割り当てた例](/img/components/ja-full-controller-face-tracking.png)](/img/components/ja-full-controller-face-tracking.png)
+![オブジェクト参照で Hand Puppet を指定し、JawOpen に OpenMouth を割り当てた例](/img/components/ja-full-controller-face-tracking.png)
 
 トラッキングの値を Animator のパラメーターに渡すときなどは、**フェイストラッキングのパラメータビヘイビア** を使います。外部のコントローラーから元の名前で値を読みたい場合は、[グローバルパラメーター](#global-parameters)にも登録します。
 
@@ -95,7 +95,7 @@ FX の値が目標の90%に達するまでの秒数を指定します。ズー�
 
 **ソースオブジェクト** に SPS プラグかソケットの付いた GameObject を指定します。**パラメータ** で測定項目を選び、**取り込み先パラメータ** にコントローラーが読む名前を入力します。たとえばソケットの深さをローカル単位で FX の `Depth` に渡すには、**深さ** を選び、**単位** を **ローカル** にします。[SPS の測定値と単位](../../sps/animations/#inject-parameters)も参照してください。
 
-[![Camera/Zoom を非公開にし、Props/Camera/Lens を Lens に書き換え、ソケットの深さを Depth に取り込む詳細設定](/img/components/ja-full-controller-advanced.png)](/img/components/ja-full-controller-advanced.png)
+![Camera/Zoom を非公開にし、Props/Camera/Lens を Lens に書き換え、ソケットの深さを Depth に取り込む詳細設定](/img/components/ja-full-controller-advanced.png)
 
 ### アバターの設定 {#avatar-settings}
 
@@ -121,4 +121,4 @@ FX の値が目標の90%に達するまでの秒数を指定します。ズー�
 2. カメラの表情メニューを追加し、**統合先のパス** に `Props/Camera` を指定します。この中にズームとフラッシュが並びます。
 3. パラメーター欄に、メニューとコントローラーで使う名前を登録した Expression Parameters を追加します。
 
-[![カメラの FX コントローラー、メニュー、パラメーターの設定](/img/components/ja-full-controller.png)](/img/components/ja-full-controller.png)
+![カメラの FX コントローラー、メニュー、パラメーターの設定](/img/components/ja-full-controller.png)

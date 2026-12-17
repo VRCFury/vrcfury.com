@@ -11,4 +11,4 @@ FX のパラメーターをアニメーションで操作します。既存の B
 
 [フルコントローラー](../../components/full-controller/#global-parameters)でグローバルに指定した Glow を 1 にします。シェーダーの値だけなら[マテリアルプロパティ](../material-property/)を使えます。
 
-[![FX Float を設定 の設定例](/img/actions/ja-set-an-fx-float.png)](/img/actions/ja-set-an-fx-float.png)
+![FX Float を設定 の設定例](/img/actions/ja-set-an-fx-float.png)

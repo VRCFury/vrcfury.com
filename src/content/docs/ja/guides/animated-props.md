@@ -12,7 +12,7 @@ description: ランタンの扉が開く動きを記録し、表情メニュー�
 3. 記録用コピーの蝶番を選びます。アニメーションウィンドウで **Transform → Rotation** を追加し、最初のキーは閉じた角度にします。
 4. 再生位置を 0.5 秒進め、蝶番を開いた角度まで回します。アニメーションウィンドウの赤い録画ボタンを押して記録を終えます。
 
-[![トグルに Open Lantern を設定した状態](/img/actions/ja-animation-clip.png)](/img/actions/ja-animation-clip.png)
+![トグルに Open Lantern を設定した状態](/img/actions/ja-animation-clip.png)
 
 ## 動きを確認する {#test-the-timing}
 

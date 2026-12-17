@@ -9,4 +9,4 @@ description: "口のアニメーション中にリップシンクを止めます
 
 笑顔の[クリップ](../animation-clip/)と組み合わせると、話している間も口の形を保てます。
 
-[![ビジームを無効にする の設定例](/img/actions/ja-disable-visemes.png)](/img/actions/ja-disable-visemes.png)
+![ビジームを無効にする の設定例](/img/actions/ja-disable-visemes.png)

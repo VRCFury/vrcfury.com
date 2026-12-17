@@ -17,4 +17,4 @@ Place Touch Sender at the center of the part that should register a touch. Match
 
 For a round tip, leave **Height** at zero. For an elongated tip, measure the full length including both rounded ends. This example fits a 10 × 16 cm tip at unit scale.
 
-[![A capsule with Radius 0.05 and Height 0.16](/img/components/touch-sender.png)](/img/components/touch-sender.png)
+![A capsule with Radius 0.05 and Height 0.16](/img/components/touch-sender.png)

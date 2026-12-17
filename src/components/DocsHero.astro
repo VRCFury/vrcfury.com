@@ -1,0 +1,9 @@
+---
+import Hero from '@astrojs/starlight/components/Hero.astro';
+
+const { title } = Astro.locals.starlightRoute.entry.data;
+---
+
+<!-- The displayed headline includes decorative spans. Use the page name in search. -->
+<span hidden data-pagefind-meta={'title:' + title} />
+<Hero />

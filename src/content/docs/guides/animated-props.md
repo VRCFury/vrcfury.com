@@ -12,7 +12,7 @@ The lantern stays in place while its shutter swings open. For this example the s
 3. On the recording copy, select the hinge. In the Animation window, add its **Transform → Rotation** property. Keep the first key at the closed angle.
 4. Move the playhead forward half a second. Rotate the hinge to the open angle. Stop recording with the red record button in the Animation window.
 
-[![Open Lantern assigned to the toggle](/img/actions/animation-clip.png)](/img/actions/animation-clip.png)
+![Open Lantern assigned to the toggle](/img/actions/animation-clip.png)
 
 ## Test the timing
 

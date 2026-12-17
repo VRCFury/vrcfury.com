@@ -15,6 +15,6 @@ The [actions](../../actions/) run while VRChat reports a vowel (Viseme values **
 2. Add **Object Toggle**, choose **Turn On** and drag in Mic Light.
 3. Say a sustained “ah”, then pause. The light should stay on for the vowel and switch off during the pause.
 
-[![Turn On targets the headset’s Mic Light](/img/components/when-talking-state.png)](/img/components/when-talking-state.png)
+![Turn On targets the headset’s Mic Light](/img/components/when-talking-state.png)
 
 If the lamp shares a mesh with the headset, use a [Material Property action](../../actions/material-property/) to increase emission instead.

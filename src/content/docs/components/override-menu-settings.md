@@ -13,6 +13,6 @@ The settings on the avatar root apply to every page VRCFury adds. Individual con
 
 Add Override Menu Settings once to the avatar root. Enter `More` in **‘Next’ Text** and optionally drop an arrow texture into **‘Next’ Icon**.
 
-[![More replaces the Next label while the icon field is left empty](/img/components/override-menu-settings.png)](/img/components/override-menu-settings.png)
+![More replaces the Next label while the icon field is left empty](/img/components/override-menu-settings.png)
 
 Open a submenu with at least two pages to see the new label.

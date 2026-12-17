@@ -16,7 +16,7 @@ Gesture Manager または Av3Emulator で、アップロード前に動作を確
 
 自分同士で試すには VRChat の **Avatar Self Interact** を有効にします。
 
-<img src="/img/sps/self-interact.png" alt="Avatar Self Interact の設定" width="300" />
+![VRChat の設定で Avatar Self Interact をオンにした状態](/img/sps/self-interact.png)
 
 他のプレイヤーとの場合は、お互いにインタラクションを許可します。メニューを開くと相手のネームプレートに黄色い手が表示されます。
 

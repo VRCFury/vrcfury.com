@@ -9,4 +9,4 @@ description: "目の動きやまばたきを一時停止します。"
 
 撮影用のポーズでは、目を閉じる[ブレンドシェイプ](../blendshape/)も同じリストに追加します。このアクションだけでは目は閉じません。
 
-[![まばたきを無効にする の設定例](/img/actions/ja-disable-blinking.png)](/img/actions/ja-disable-blinking.png)
+![まばたきを無効にする の設定例](/img/actions/ja-disable-blinking.png)

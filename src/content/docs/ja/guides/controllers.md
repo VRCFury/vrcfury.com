@@ -10,7 +10,7 @@ description: カメラのズーム用スライダーと FX コントローラー
 2. FX コントローラーと表情パラメーターに Float の `Zoom` を作り、表情メニューのラジアルパペットにも同じ名前を指定します。
 3. Camera に[フルコントローラー](../../components/full-controller/)を追加し、FX コントローラー、メニュー、表情パラメーターを指定します。メニューの **統合先のパス** は `Props/Camera` にします。
 
-[![カメラのコントローラー、メニュー、パラメーター](/img/components/ja-full-controller.png)](/img/components/ja-full-controller.png)
+![カメラのコントローラー、メニュー、パラメーター](/img/components/ja-full-controller.png)
 
 外部から同じ名前で参照する必要がなければ、Zoom はグローバルパラメーターに追加しません。
 

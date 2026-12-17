@@ -31,7 +31,7 @@ Choose whether to match the target’s position, rotation, and scale. If you alr
 
 When aligning scale, the multiplier applies to the avatar bone’s world scale. **Automatic Scale Multiplier** compares the two root scales. **Restrict multiplier to powers of 10** is useful for unit differences such as 1 versus 100. Turn off automatic scaling to enter your own multiplier.
 
-[![Armature Link matches Hips_Jacket to Hips, ignores the _Jacket suffix on child bones and aligns scale only](/img/components/armature-link-alignment.png)](/img/components/armature-link-alignment.png)
+![Armature Link matches Hips_Jacket to Hips, ignores the _Jacket suffix on child bones and aligns scale only](/img/components/armature-link-alignment.png)
 
 ### Super Advanced Options
 
@@ -61,7 +61,7 @@ Check the destination and unmatched bones. Extra skirt or strap bones usually be
 2. Drag `Jacket/Armature/Hips` into **Link From**. Pick **Avatar Bone → Hips** under **Link To**. If the jacket’s skeleton starts at Spine, use Spine on both sides.
 3. Check **Debug Info** for the arm bones. In Play Mode, raise an arm and watch whether the sleeve follows the elbow.
 
-[![Link From uses the jacket’s Hips and Link To uses the avatar’s Hips](/img/components/armature-link.png)](/img/components/armature-link.png)
+![Link From uses the jacket’s Hips and Link To uses the avatar’s Hips](/img/components/armature-link.png)
 
 For body sliders, add [BlendShape Link](../blendshape-link/) too. The [clothing walkthrough](../../clothes/) shows how the two components work together.
 

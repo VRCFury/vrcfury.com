@@ -13,4 +13,4 @@ Drag the mesh into **Renderer**, then use **Search** to pick a shape and set its
 
 In [Gestures](../../components/gestures/), choose **Right** and **Victory**. Setting `Smile` on `Body` to 100 makes the avatar smile when you make a peace sign.
 
-[![BlendShape in the Unity Inspector](/img/components/gestures.png)](/img/components/gestures.png)
+![BlendShape in the Unity Inspector](/img/components/gestures.png)

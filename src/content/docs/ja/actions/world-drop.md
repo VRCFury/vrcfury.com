@@ -11,4 +11,4 @@ description: "移動しても小物をその場に残せます。"
 
 手のボーンの下にランタンを置き、[トグル](../../components/toggle/)をオンにするとテーブルに置けます。オフにすると手元に戻ります。
 
-[![ワールドにドロップ の設定例](/img/actions/ja-world-drop.png)](/img/actions/ja-world-drop.png)
+![ワールドにドロップ の設定例](/img/actions/ja-world-drop.png)

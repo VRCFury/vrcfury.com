@@ -21,6 +21,6 @@ description: "メニュー項目やサブメニューの場所や名前を変え
 2. 移動先に `Tools/Photo Camera` と入力します。
 3. 表情メニューで **Tools** を開きます。**Photo Camera** を選ぶと、元のカメラと同じ動作をします。
 
-[![Props/Camera を Tools/Photo Camera に移動する例](/img/components/ja-move-menu-item.png)](/img/components/ja-move-menu-item.png)
+![Props/Camera を Tools/Photo Camera に移動する例](/img/components/ja-move-menu-item.png)
 
 Props を丸ごと Tools の中に移す場合は、移動元を `Props`、移動先を `Tools/Props` にします。

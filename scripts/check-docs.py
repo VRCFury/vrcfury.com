@@ -17,6 +17,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = set()
         self.links = set()
+        self.screenshots = set()
         self.feed(path.read_text(encoding='utf8'))
 
     def handle_starttag(self, tag, attrs):
@@ -24,6 +25,10 @@ class Page(HTMLParser):
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         link = attrs.get('href') or attrs.get('src')
+        if tag == 'img' and link and link.startswith('/img/'):
+            self.screenshots.add(link)
+            if not attrs.get('alt'):
+                errors.add(f'Missing alt text for {link}')
         if link and attrs.get('rel') != 'alternate':
             self.links.add(link)
 
@@ -33,6 +38,14 @@ pages = {
     for file in dist.rglob('index.html')
 }
 for path, page in pages.items():
+    if not path.startswith('/ja/') and '/ja' + path in pages:
+        expected = set()
+        for screenshot in page.screenshots:
+            image = Path(screenshot)
+            translated = image.with_name('ja-' + image.name).as_posix()
+            expected.add(translated if (dist / translated.lstrip('/')).is_file() else screenshot)
+        for mismatch in expected ^ pages['/ja' + path].screenshots:
+            errors.add(f'Check screenshot translation on {path}: {mismatch}')
     for link in page.links:
         url = urlsplit(urljoin('https://vrcfury.com' + path, link))
         if url.netloc != 'vrcfury.com':

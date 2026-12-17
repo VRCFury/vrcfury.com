@@ -35,7 +35,7 @@ With **Fist** selected, the harder you squeeze the trigger or grip, the stronger
 
 For a clip, the grip controls playback position. When both hands provide a weight, the stronger grip wins. Weighted rows use a 0.05 second transition even if you set a custom duration.
 
-[![Right fist controls the strength of Smile with a gesture lock under Expressions/Smile](/img/components/gestures-weight.png)](/img/components/gestures-weight.png)
+![Right fist controls the strength of Smile with a gesture lock under Expressions/Smile](/img/components/gestures-weight.png)
 
 ## Example {#examples}
 
@@ -45,6 +45,6 @@ For a clip, the grip controls playback position. When both hands provide a weigh
 2. Add a [BlendShape action](../../actions/blendshape/). Drag the face renderer into **Renderer**, then use **Search** to find the smile shape.
 3. Set the value to `100` for a full smile. Lower it for a subtler expression.
 
-[![Right-hand Victory sets Smile on Body to 100](/img/components/gestures.png)](/img/components/gestures.png)
+![Right-hand Victory sets Smile on Body to 100](/img/components/gestures.png)
 
 If the base avatar also reacts to the same sign, see [Remove Built-in Hand Gestures](../remove-hand-gestures/). For a closed-eye expression, add [Disable Blinking](../../actions/disable-blinking/).

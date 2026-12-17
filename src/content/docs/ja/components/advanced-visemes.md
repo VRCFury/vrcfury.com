@@ -23,4 +23,4 @@ description: "発音に合わせて顎のボーンや口の形、画像を切り
 2. `JawOpen` など顎を開くシェイプを指定し、この音で口を最大まで開いたときの値にします。
 3. ほかの音にも[アクション](../../actions/)を割り当てます。「あ」「う」と交互に発音して **aa** と **U** の違いを確認します。
 
-[![aa で JawOpen を 100 にする例](/img/components/ja-advanced-visemes.png)](/img/components/ja-advanced-visemes.png)
+![aa で JawOpen を 100 にする例](/img/components/ja-advanced-visemes.png)

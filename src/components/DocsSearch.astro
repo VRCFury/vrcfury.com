@@ -1,0 +1,21 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+---
+
+<Search {...Astro.props} />
+
+<script>
+  // Pagefind supports Tab, but has no shortcut from the input to the first match.
+  const search = document.getElementById('starlight__search');
+  search?.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const items = [...search.querySelectorAll<HTMLElement>('.pagefind-ui__search-input, .pagefind-ui__result-link')];
+    const index = items.indexOf(event.target as HTMLElement);
+    if (index < 0) return;
+    const next = items[index + (event.key === 'ArrowDown' ? 1 : -1)];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+  });
+</script>

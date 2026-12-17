@@ -2,7 +2,7 @@
 import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
 import { getEntry } from 'astro:content';
 import FixFilter from './FixFilter.astro';
-import { aliases } from '../search.mjs';
+import { aliases, hiragana, topics } from '../search.mjs';
 import { componentGroups } from '../componentGroups.mjs';
 import { actionGroups } from '../actionGroups.mjs';
 import { tutorials } from '../tutorials.mjs';
@@ -15,6 +15,8 @@ const group = groups.find(g => g.items.includes(slug));
 const id = entry.id.replace(/^ja\//, '');
 const english = lang === 'ja' ? await getEntry('docs', id) : undefined;
 const terms = aliases[id]?.[lang === 'ja' ? 1 : 0];
+const title = entry.data.title;
+const reading = lang === 'ja' && group && hiragana(title);
 const parent = tutorials.some(guide => guide.id === id) ? {
   href: 'guides/',
   label: lang === 'ja' ? 'チュートリアル一覧' : 'All tutorials',
@@ -26,18 +28,20 @@ const parent = tutorials.some(guide => guide.id === id) ? {
 
 {parent ? (
   <div class="component-heading">
-    <a href={siteTitleHref + parent.href}>
+    <a href={siteTitleHref + parent.href} data-pagefind-ignore>
       <span aria-hidden="true">←</span> {parent.label}
     </a>
     <PageTitle />
   </div>
 ) : <PageTitle />}
 
-{english && english.data.title !== entry.data.title && (
-  <span hidden data-pagefind-weight="6">{english.data.title}</span>
+{topics[id] && <span hidden data-pagefind-meta={'topic:' + topics[id]} />}
+{english && english.data.title.normalize('NFKC') !== title.normalize('NFKC') && (
+  <span hidden data-pagefind-meta="english" data-pagefind-weight="6">{english.data.title}</span>
 )}
-<span hidden data-pagefind-weight="3">{entry.data.description}</span>
-{terms && <span hidden data-pagefind-weight="10">{terms}</span>}
+{entry.data.description && <span hidden data-pagefind-weight="3">{entry.data.description}</span>}
+{terms && <span hidden data-pagefind-weight="8">{terms}</span>}
+{reading && reading !== title && <span hidden data-pagefind-weight="6">{reading}</span>}
 {slug === 'fixes' && <FixFilter />}
 
 <script>

@@ -11,4 +11,4 @@ While the object is dropped, VRCFury disables constraints on the selected object
 
 Put a lantern under the hand bone. Turn on the [toggle](../../components/toggle/) to leave it on a table and turn it off to bring it back to your hand.
 
-[![World Drop in the Unity Inspector](/img/actions/world-drop.png)](/img/actions/world-drop.png)
+![World Drop in the Unity Inspector](/img/actions/world-drop.png)

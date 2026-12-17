@@ -21,4 +21,4 @@ description: "顔やマスク、マスコットにまばたきを設定します
 2. 顔のレンダラーを選び、`Blink` を `100` にします。左右のまぶたが別々なら、片目ずつアクションを追加します。
 3. 何度かまばたきを見て、詳細設定で閉じる速さと目を閉じている時間を調整します。
 
-[![Body の Blink で両目を閉じる例](/img/components/ja-blink-controller.png)](/img/components/ja-blink-controller.png)
+![Body の Blink で両目を閉じる例](/img/components/ja-blink-controller.png)

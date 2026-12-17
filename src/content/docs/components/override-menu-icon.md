@@ -17,4 +17,4 @@ A new [Toggle](../toggle/#set-custom-menu-icon) has its own icon setting. [Overr
 2. Drag the replacement texture from the Project window into **Icon**.
 3. Open Tools in the expressions menu to check the icon at menu size. If there’s another Camera at the top level, its icon stays the same.
 
-[![Select the menu path, then drop the texture into Icon](/img/components/override-menu-icon.png)](/img/components/override-menu-icon.png)
+![Select the menu path, then drop the texture into Icon](/img/components/override-menu-icon.png)

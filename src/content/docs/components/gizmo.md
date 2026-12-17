@@ -15,4 +15,4 @@ The object’s Transform sets the marker’s origin. **Text** labels the point, 
 2. Set **Sphere Radius** to `0.05` and **Arrow Length** to `0.12`. Adjust **Rotation** until the arrow points along the camera’s view.
 3. Select the [prefab](../../artists/) in the Scene view and check the direction from the side. The marker only appears in the editor.
 
-[![Lens label with a sphere radius of 0.05 and an arrow length of 0.12](/img/components/gizmo.png)](/img/components/gizmo.png)
+![Lens label with a sphere radius of 0.05 and an arrow length of 0.12](/img/components/gizmo.png)

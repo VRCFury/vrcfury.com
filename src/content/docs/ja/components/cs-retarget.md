@@ -15,6 +15,6 @@ CS Retarget はプレハブの VRC Constraint の対象を、装着先のアバ�
 
 **VRC Constraint** と同じオブジェクトに追加し、対象のボーンを **Hips** にします。ソースのリストは変わりません。
 
-[![対象のボーンに Hips を選んだ例](/img/components/ja-cs-retarget.png)](/img/components/ja-cs-retarget.png)
+![対象のボーンに Hips を選んだ例](/img/components/ja-cs-retarget.png)
 
 ビルド時に同じオブジェクト上のすべての VRC Constraint が Hips に作用します。別のボーンを動かすものはオブジェクトを分けてください。

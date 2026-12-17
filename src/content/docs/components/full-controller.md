@@ -33,7 +33,7 @@ In **Face Tracking Meshes**, choose **Object Path** and enter the path from the 
 
 You can now [map the avatar’s blendshapes](#blink-example). If the mesh is directly under the avatar root, you’ll also see [speech and eye movement settings](#speech-and-eye-movement) for the whole avatar. Here, lip sync has less influence while face tracking is active.
 
-[![Object Path set to Body, with Dampen Visemes selected and Dampen Amount set to 0.75](/img/components/full-controller-face-base.png)](/img/components/full-controller-face-base.png)
+![Object Path set to Body, with Dampen Visemes selected and Dampen Amount set to 0.75](/img/components/full-controller-face-base.png)
 
 ### Track a separate mesh {#separate-mesh}
 
@@ -47,7 +47,7 @@ In **Face Tracking Blendshape Sets**, click **+** to create a set. Map the track
 
 For the hand puppet, name the set `Puppet`. Open the **Jaw** tab and assign the puppet’s `OpenMouth` blendshape to `JawOpen`. The avatar’s own mouth can use a different shape.
 
-[![Hand Puppet selected by object reference with JawOpen mapped to OpenMouth](/img/components/full-controller-face-tracking.png)](/img/components/full-controller-face-tracking.png)
+![Hand Puppet selected by object reference with JawOpen mapped to OpenMouth](/img/components/full-controller-face-tracking.png)
 
 Use **Face Tracking Parameter Behaviours** for rules such as forwarding a tracking value to an Animator parameter. If an external controller needs to read that parameter by its original name, add it to [Global Parameters](#global-parameters).
 
@@ -95,7 +95,7 @@ Rules run in order. A prefix matches the object and its children, so `Arm` also 
 
 Choose the GameObject with an SPS plug or socket as the **Source Object**. Under **Parameter**, select the measurement you need. **Target Param** is the name your controller reads. For example, to pass a socket’s depth to an FX float called `Depth`, choose **Depth** and set **Units** to **Local**. See [SPS measurements and units](../../sps/animations/#inject-parameters).
 
-[![Advanced Options keeps Camera/Zoom private, rewrites Props/Camera/Lens to Lens and sends the socket’s local depth to Depth](/img/components/full-controller-advanced.png)](/img/components/full-controller-advanced.png)
+![Advanced Options keeps Camera/Zoom private, rewrites Props/Camera/Lens to Lens and sends the socket’s local depth to Depth](/img/components/full-controller-advanced.png)
 
 ### Avatar settings
 
@@ -121,4 +121,4 @@ In the **Eyes** tab, search for `EyeClosed`. Map `EyeClosedLeft` to `Blink_L` an
 2. Add the camera’s expressions menu under **Menu**. Set **Prefix** to `Props/Camera` to put both controls there.
 3. Under **Parameters**, add the expression parameters asset containing the names used by the menu and controller.
 
-[![Camera controller, menu prefix and parameters on one prefab](/img/components/full-controller.png)](/img/components/full-controller.png)
+![Camera controller, menu prefix and parameters on one prefab](/img/components/full-controller.png)

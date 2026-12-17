@@ -11,7 +11,7 @@ SPS Plug defines the part of a mesh that bends toward an [SPS Socket](../sps-soc
 2. Parent the plug to the bone nearest the base, or to the renderer for an unrigged mesh. Place it at the base with the curved end of the outline toward the tip.
 3. Compare the outline in the Scene view with **Debug Info**. Look for the correct renderer and material slots before adjusting the length or radius.
 
-[![Debug Info shows the Capsule renderer and its detected dimensions](/img/components/sps-plug.png)](/img/components/sps-plug.png)
+![Debug Info shows the Capsule renderer and its detected dimensions](/img/components/sps-plug.png)
 
 If the outline includes part of the body, mask the unwanted area in white. For a different resting pose, set it in **Post-Bake Actions** so it doesn’t affect the measurements.
 

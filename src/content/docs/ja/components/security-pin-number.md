@@ -22,4 +22,4 @@ description: "指定したトグルやオブジェクトに PIN を設定しま�
 2. カメラのトグルで[セキュリティの設定](../toggle/#protect-with-security)を有効にします。
 3. ゲーム内の **Security** で **2 → 4 → 1 → 5** の順に押します。これでカメラをオンにできます。
 
-[![アバターのルートで PIN を 2415 に設定した例](/img/components/ja-security-pin-number.png)](/img/components/ja-security-pin-number.png)
+![アバターのルートで PIN を 2415 に設定した例](/img/components/ja-security-pin-number.png)

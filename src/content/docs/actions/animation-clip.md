@@ -17,4 +17,4 @@ While recording, select the object in the Hierarchy and change the properties yo
 
 Assign a clip that opens a lantern’s shutters before turning on the light. Use **Record** to capture changes in Unity.
 
-[![Animation Clip in the Unity Inspector](/img/actions/animation-clip.png)](/img/actions/animation-clip.png)
+![Animation Clip in the Unity Inspector](/img/actions/animation-clip.png)

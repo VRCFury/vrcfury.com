@@ -17,4 +17,4 @@ description: "指のコライダーを使わずに小物でタッチゾーンを
 
 先端が丸い場合は高さをゼロにします。細長い場合は両端の丸い部分を含む全長を入力します。下の例はスケールが 1 で幅 10 cm、全長 16 cm の場合です。
 
-[![半径 0.05、高さ 0.16 のカプセル](/img/components/ja-touch-sender.png)](/img/components/ja-touch-sender.png)
+![半径 0.05、高さ 0.16 のカプセル](/img/components/ja-touch-sender.png)

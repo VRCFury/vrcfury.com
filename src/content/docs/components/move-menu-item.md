@@ -21,6 +21,6 @@ On the avatar root, **From Path** identifies the item in the combined menu. **Se
 2. Enter `Tools/Photo Camera` in **To Path**.
 3. Open **Tools** in the expressions menu. **Photo Camera** runs the same action as the original control.
 
-[![Moving Props/Camera to Tools/Photo Camera](/img/components/move-menu-item.png)](/img/components/move-menu-item.png)
+![Moving Props/Camera to Tools/Photo Camera](/img/components/move-menu-item.png)
 
 To move the entire Props submenu under Tools, use `Props` and `Tools/Props` instead.

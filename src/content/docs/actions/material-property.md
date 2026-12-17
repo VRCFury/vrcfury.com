@@ -19,4 +19,4 @@ For a texture, choose its scale and offset entry (`_MainTex_ST` for `_MainTex`).
 
 Set `_Glossiness` to 1 on a lantern using Unity’s Standard shader for a polished finish.
 
-[![Material Property in the Unity Inspector](/img/actions/material-property.png)](/img/actions/material-property.png)
+![Material Property in the Unity Inspector](/img/actions/material-property.png)

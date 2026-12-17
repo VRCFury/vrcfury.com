@@ -19,4 +19,4 @@ On the avatar root, **Collider** identifies the slot to replace. **Transform** s
 2. Add Advanced Collider to the avatar root. Click **Select**, pick `handR` and assign Right Paw as **Transform**.
 3. For a round paw 20 cm across at unit scale, set **Radius** to `0.1` and **Height** to `0`.
 
-[![Right Paw replaces the right hand collider with a sphere](/img/components/advanced-collider.png)](/img/components/advanced-collider.png)
+![Right Paw replaces the right hand collider with a sphere](/img/components/advanced-collider.png)

@@ -10,7 +10,7 @@ description: Unity のエラー、必要なパッケージの不足、VRChat へ
 
 リポジトリを追加しただけではプロジェクトにインストールされません。**VRChat Creator Companion** で、Unity で開いているプロジェクトの **Manage Project** を開きます。VRCFury の行にプラスボタンが残っていたらクリックしてください。ALCOM でも対象のプロジェクトのパッケージ一覧を確認します。
 
-[![Creator Companion の VRCFury の行にあるプラスボタン](/img/vcc-manage.png)](/img/vcc-manage.png)
+![Creator Companion の VRCFury の行にあるプラスボタン](/img/vcc-manage.png)
 
 一覧にない場合は[リポジトリを追加](../download/)します。導入済みなのにメニューが出ない場合は[コンソールを確認](../script-errors/)してください。
 

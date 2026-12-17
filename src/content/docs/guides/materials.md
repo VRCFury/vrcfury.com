@@ -17,7 +17,7 @@ This lantern has a metal frame and a glass shade. One menu switch will light up 
 2. Choose **Add Action → [Material Swap](../../actions/material-swap/)**. Drag the mesh from the Hierarchy into **Renderer**.
 3. Choose the slot that lists Glass. Drag Glowing Glass from the Project window into **Material**.
 
-[![The lantern’s first slot changes from Glass to Glowing Glass](/img/actions/material-swap.png)](/img/actions/material-swap.png)
+![The lantern’s first slot changes from Glass to Glowing Glass](/img/actions/material-swap.png)
 
 ## Try both materials
 

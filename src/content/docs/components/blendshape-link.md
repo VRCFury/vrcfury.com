@@ -15,7 +15,7 @@ By default, VRCFury checks for an exact match first. If that fails, it ignores s
 
 For bones, see [Armature Link](../armature-link/). [Linking clothes](../../clothes/) shows how to use both components together.
 
-[![Debug Info confirms that Waist on Body drives Slim on Sweatshirt](/img/components/blendshape-link-pairs.png)](/img/components/blendshape-link-pairs.png)
+![Debug Info confirms that Waist on Body drives Slim on Sweatshirt](/img/components/blendshape-link-pairs.png)
 
 ## Face accessories {#face-accessories}
 
@@ -29,4 +29,4 @@ For a mask, use the avatar’s face mesh as the base. Link each blink and mouth 
 2. Add BlendShape Link to the sweatshirt prefab. Enter the body mesh object’s name, `Body`.
 3. Drag the sweatshirt’s **Skinned Mesh Renderer** into **Skinned meshes to link**. Add a row for each additional piece that needs to follow the slider.
 
-[![Debug Info lists Waist as a match between Body and Sweatshirt](/img/components/blendshape-link.png)](/img/components/blendshape-link.png)
+![Debug Info lists Waist as a match between Body and Sweatshirt](/img/components/blendshape-link.png)

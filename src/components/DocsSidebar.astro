@@ -4,6 +4,19 @@ import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
 
 <Sidebar />
 
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>('#starlight__mobile-toc');
+  contents?.addEventListener('toggle', () => {
+    if (!contents.open) return;
+    const list = contents.querySelector<HTMLElement>('.dropdown');
+    const current = list?.querySelector<HTMLElement>('a[aria-current="true"]');
+    if (!list || !current) return;
+    // Scroll only the list. scrollIntoView can also move the article behind it.
+    list.scrollTop += current.getBoundingClientRect().top - list.getBoundingClientRect().top
+      - (list.clientHeight - current.offsetHeight) / 2;
+  });
+</script>
+
 <script is:inline>
   (() => {
     const sidebar = document.getElementById('starlight__sidebar');

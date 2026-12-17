@@ -15,4 +15,4 @@ description: "スライダーで複数のプリセットを切り替えます。
 
 1ページ目に Smile、2ページ目に Frown を指定すると表情を選べます。衣装の場合は[衣装の切り替え](../../guides/outfits/)をご覧ください。
 
-[![フリップブックビルダー の設定例](/img/actions/ja-flipbook-builder.png)](/img/actions/ja-flipbook-builder.png)
+![フリップブックビルダー の設定例](/img/actions/ja-flipbook-builder.png)

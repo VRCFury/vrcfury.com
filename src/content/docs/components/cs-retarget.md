@@ -15,6 +15,6 @@ If the chosen bone is missing, VRCFury removes the affected constraints. For a H
 
 Add CS Retarget to the object holding the **VRC Constraint**. Set **Bone to target** to **Hips**. The source list stays the same.
 
-[![Hips selected as the target bone](/img/components/cs-retarget.png)](/img/components/cs-retarget.png)
+![Hips selected as the target bone](/img/components/cs-retarget.png)
 
 Every VRC Constraint on that object now targets Hips at build time. Keep constraints for a different bone on a separate object.

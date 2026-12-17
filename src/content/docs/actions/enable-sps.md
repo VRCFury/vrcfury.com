@@ -9,4 +9,4 @@ Enable SPS lets a toggle or gesture control when an [SPS Plug](../../components/
 
 In a [Toggle](../../components/toggle/), drag the plug into the action. The mesh stays visible when the switch is off. To hide it as well, add [Object Toggle](../object-toggle/).
 
-[![Enable SPS in the Unity Inspector](/img/actions/enable-sps.png)](/img/actions/enable-sps.png)
+![Enable SPS in the Unity Inspector](/img/actions/enable-sps.png)

@@ -11,4 +11,4 @@ description: "反応するプラグとソケットの組み合わせを一時的
 
 普段はカスタムチャンネルだけを使うプラグを、トグルで図のように公開チャンネルに切り替えられます。
 
-[![SPS チャンネルの変更 の設定例](/img/actions/ja-change-sps-channels.png)](/img/actions/ja-change-sps-channels.png)
+![SPS チャンネルの変更 の設定例](/img/actions/ja-change-sps-channels.png)

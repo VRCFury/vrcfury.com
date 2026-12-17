@@ -11,4 +11,4 @@ description: "指定したスロットのマテリアルを差し替えます。
 
 スロット 0 の Glass を Glowing Glass に交換します。周囲も照らすには、ライト用の[オブジェクトのオン・オフ](../object-toggle/)を追加します。
 
-[![マテリアルの切り替え の設定例](/img/actions/ja-material-swap.png)](/img/actions/ja-material-swap.png)
+![マテリアルの切り替え の設定例](/img/actions/ja-material-swap.png)

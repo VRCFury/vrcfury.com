@@ -17,7 +17,7 @@ description: ランタンのメッシュはそのままで、透明なガラス�
 2. **アクションを追加** から[マテリアルの切り替え](../../actions/material-swap/)を選び、ヒエラルキーからメッシュを **レンダラー** にドラッグします。
 3. **スロット** で Glass の行を選びます。プロジェクトウィンドウから Glowing Glass を **マテリアル** にドラッグします。
 
-[![ランタンのスロット 0 の Glass を Glowing Glass に差し替える設定](/img/actions/ja-material-swap.png)](/img/actions/ja-material-swap.png)
+![ランタンのスロット 0 の Glass を Glowing Glass に差し替える設定](/img/actions/ja-material-swap.png)
 
 ## 両方の見た目を確認する {#try-both-materials}
 

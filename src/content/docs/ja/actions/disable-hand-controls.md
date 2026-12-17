@@ -9,4 +9,4 @@ description: "手の形に連動する操作を一時停止します。"
 
 握り方を変えるたびに[表情](../../components/gestures/)が変わる場合は、撮影用ポーズに追加します。メニューからポーズを解除できるようにしておきます。
 
-[![ハンド操作を無効にする の設定例](/img/actions/ja-disable-hand-controls.png)](/img/actions/ja-disable-hand-controls.png)
+![ハンド操作を無効にする の設定例](/img/actions/ja-disable-hand-controls.png)

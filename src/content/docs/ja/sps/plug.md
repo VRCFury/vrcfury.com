@@ -10,7 +10,7 @@ title: プラグの設定
 
 DPS/TPS の設定は引き継がれ、元の変形は無効になります。新しく作る場合は通常のシェーダーを使います。[DPS・TPS からの移行](../upgrade/#if-you-still-use-dps-or-tps)もご覧ください。
 
-[![平らな根元と丸い先端を示すプラグのギズモ](/img/sps/plug-gizmo.png)](/img/sps/plug-gizmo.png)
+![平らな根元と丸い先端を示すプラグのギズモ](/img/sps/plug-gizmo.png)
 
 ## プラグの設定項目 {#plug-options-worth-knowing}
 

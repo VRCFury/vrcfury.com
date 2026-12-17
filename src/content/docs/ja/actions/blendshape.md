@@ -11,4 +11,4 @@ description: "表情やメッシュの形状を調整します。"
 
 [ジェスチャー](../../components/gestures/)で **右手** と **ピース** を選び、Body の Smile を 100 にすると、右手でピースしたときに笑顔になります。
 
-[![ブレンドシェイプ の設定例](/img/components/ja-gestures.png)](/img/components/ja-gestures.png)
+![ブレンドシェイプ の設定例](/img/components/ja-gestures.png)

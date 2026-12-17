@@ -25,4 +25,4 @@ The [menu toggle](../../sps/socket/#menu-toggle) lets the wearer activate the so
 2. Point the arrow through the hand. Select **Ring** so the [plug](../sps-plug/) can pass through from either side.
 3. Enable **Radius Offset** to account for thickness. Try two different sizes and check the grip from the side.
 
-[![Ring with Radius Offset enabled](/img/components/sps-socket.png)](/img/components/sps-socket.png)
+![Ring with Radius Offset enabled](/img/components/sps-socket.png)

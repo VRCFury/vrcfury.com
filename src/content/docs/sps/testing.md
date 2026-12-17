@@ -16,7 +16,7 @@ Depth and radius animations can be tested in both emulators. Enable Scene lighti
 
 Ensure `Avatar Self Interact` is enabled in VRChat to use your own plugs and sockets.
 
-<img src="/img/sps/self-interact.png" alt="Avatar Self Interact" width="300" />
+![Avatar Self Interact enabled in VRChat settings](/img/sps/self-interact.png)
 
 For other players, check that interactions are allowed between you. You should see a yellow hand on their name card when your menu is open.
 

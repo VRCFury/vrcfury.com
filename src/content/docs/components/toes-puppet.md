@@ -19,4 +19,4 @@ For feet with toe bones, each direction can play a clip of the corresponding pos
 2. For **Down** choose the curled pose, `ToesDown`. For **Up** use `ToesUp`.
 3. Assign `Spread` to **Splay**. Move the **Toes** puppet left and right. Both directions spread the toes.
 
-[![Down, Up and Splay each drive a different shape on Body](/img/components/toes-puppet.png)](/img/components/toes-puppet.png)
+![Down, Up and Splay each drive a different shape on Body](/img/components/toes-puppet.png)

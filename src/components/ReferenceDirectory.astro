@@ -51,11 +51,13 @@ const groups = (section === 'actions' ? actionGroups : componentGroups).map(grou
 ))}
 
 <script>
+  import { hiragana } from '../search.mjs';
+
   const field = document.querySelector<HTMLElement>('.directory-filter');
   if (field) {
     const input = field.querySelector('input')!;
     const categories = field.nextElementSibling!.querySelectorAll('a');
-    const normalize = (text: string) => text.normalize('NFKC').toLowerCase();
+    const normalize = (text: string) => hiragana(text).toLowerCase();
     function update() {
       const words = normalize(input.value).trim().split(/\s+/);
       let matches = 0;

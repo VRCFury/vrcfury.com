@@ -9,4 +9,4 @@ description: "プラグの変形をオンにします。"
 
 [トグル](../../components/toggle/)のアクションにプラグを指定します。オフのときにメッシュも隠すには[オブジェクトのオン・オフ](../object-toggle/)も追加します。
 
-[![SPS を有効にする の設定例](/img/actions/ja-enable-sps.png)](/img/actions/ja-enable-sps.png)
+![SPS を有効にする の設定例](/img/actions/ja-enable-sps.png)

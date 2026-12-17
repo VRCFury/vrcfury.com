@@ -31,7 +31,7 @@ An ordinary slider defaults to 7 bits on those SDKs. For a Flipbook Builder, VRC
 
 To make a slider for a smile, set the [BlendShape action](../../actions/blendshape/) to `100` under **When slider is at 100%**. A **Default %** of `25` starts the slider a quarter of the way up.
 
-[![Expressions/Smile slider with Default % set to 25 and the Smile blendshape set to 100 at full strength](/img/components/toggle-slider.png)](/img/components/toggle-slider.png)
+![Expressions/Smile slider with Default % set to 25 and the Smile blendshape set to 100 at full strength](/img/components/toggle-slider.png)
 
 ### Protect with Security
 
@@ -67,7 +67,7 @@ Play a clip as the toggle turns on. Reverse that clip on the way out or supply a
 
 If a prop disappears before its exit clip finishes, enable **Extend object enabling and material settings into transitions**. This carries the main action’s visibility and material settings into the transitions. The [animated prop tutorial](../../guides/animated-props/) shows how to separate the opening motion from the pose the prop holds.
 
-[![Props/Camera plays Open Camera, keeps Camera active and reverses the clip when switched off](/img/components/toggle-transition.png)](/img/components/toggle-transition.png)
+![Props/Camera plays Open Camera, keeps Camera active and reverses the clip when switched off](/img/components/toggle-transition.png)
 
 ### Run Animation to Completion
 
@@ -93,7 +93,7 @@ Keep the action active only while the button is pressed.
 2. Under **When toggle is enabled**, choose **Add Action → Object Toggle**. Leave it on **Turn On** and drag Camera from the Hierarchy into the field.
 3. Select **Props → Camera** in the expressions menu to show the camera. Select it again to hide it.
 
-[![Turn On targets the Camera object under Props/Camera](/img/components/toggle.png)](/img/components/toggle.png)
+![Turn On targets the Camera object under Props/Camera](/img/components/toggle.png)
 
 To change the camera’s display at the same time, use **+** below the action to add a [Material Swap](../../actions/material-swap/).
 

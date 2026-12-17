@@ -23,4 +23,4 @@ Use [Touch Sender](../touch-sender/) if you only need haptics. Use [Advanced Col
 2. Add Global Collider there. Leave **Root Transform Override** empty to use the object you just positioned.
 3. Fit the capsule to the tip. At unit scale, `0.05` for **Radius** gives a width of 10 cm. The example uses `0.16` for **Height**.
 
-[![Tail collider with a radius of 0.05 and height of 0.16](/img/components/global-collider.png)](/img/components/global-collider.png)
+![Tail collider with a radius of 0.05 and height of 0.16](/img/components/global-collider.png)

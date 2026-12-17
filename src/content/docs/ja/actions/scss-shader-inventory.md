@@ -9,4 +9,4 @@ description: "SCSS のインベントリを番号で切り替えます。"
 
 持ち手がインベントリの 2 番なら、ランタンのレンダラーを選んで 2 を入力します。[マテリアルのスロット](../material-swap/)とは別の番号です。
 
-[![SCSS シェーダーインベントリ の設定例](/img/actions/ja-scss-shader-inventory.png)](/img/actions/ja-scss-shader-inventory.png)
+![SCSS シェーダーインベントリ の設定例](/img/actions/ja-scss-shader-inventory.png)

@@ -21,4 +21,4 @@ The zone follows the bone or object it’s attached to. **ID sent to OGB** ident
 2. Add SPS Touch Zone and enter `Shoulder` under **ID sent to OGB**.
 3. For a capsule 10 cm wide and 16 cm long at unit scale, enter `0.05` for **Radius** and `0.16` for **Height**. Check the outline in the Scene view.
 
-[![Shoulder touch zone with a capsule covering the shoulder](/img/components/sps-touch-zone.png)](/img/components/sps-touch-zone.png)
+![Shoulder touch zone with a capsule covering the shoulder](/img/components/sps-touch-zone.png)

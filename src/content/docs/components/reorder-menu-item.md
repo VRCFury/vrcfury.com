@@ -23,4 +23,4 @@ The **Menu Path** on the avatar root identifies the control. **New Position** co
 1. Add Reorder Menu Item to the avatar root and select `Tools/Camera`.
 2. Set **New Position** to `0`. Open Tools and look for Camera in the upper right. Positions count clockwise from there.
 
-[![Moving Tools/Camera to position zero](/img/components/reorder-menu-item.png)](/img/components/reorder-menu-item.png)
+![Moving Tools/Camera to position zero](/img/components/reorder-menu-item.png)

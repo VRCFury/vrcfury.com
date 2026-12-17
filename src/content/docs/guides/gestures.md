@@ -10,7 +10,7 @@ This pair of gestures lets you smile with one hand and close your eyes with the 
 2. Choose **Right** and **Victory**. Add a [BlendShape](../../actions/blendshape/) action.
 3. Drag in the face renderer. Use **Search** to pick the smile shape on your avatar and set its weight.
 
-[![Right-hand Victory with the Smile shape](/img/components/gestures.png)](/img/components/gestures.png)
+![Right-hand Victory with the Smile shape](/img/components/gestures.png)
 
 ## Close the eyes with the other hand
 

@@ -1,29 +1,23 @@
 ---
+import { Zoom } from 'starlight-image-zoom/components';
+
 const ja = Astro.locals.starlightRoute.lang === 'ja';
+const before = ja ? 'ヒエラルキーで Avatar の下に Armature と Body がある状態' : 'Avatar with Armature and Body in the Hierarchy';
+const after = ja ? 'Camera が Body と同じ深さに並んでいる状態' : 'Camera at the same indentation as Body';
 ---
 
 <div class="placement">
   <figure>
     <figcaption>{ja ? 'Avatar の行にドロップ' : 'Drop the prefab on Avatar'}</figcaption>
-    <div>
-      <img
-        src="/img/guides/before.png"
-        width="360"
-        height="98"
-        alt={ja ? 'ヒエラルキーで Avatar の下に Armature と Body がある状態' : 'Avatar with Armature and Body in the Hierarchy'}
-      />
-    </div>
+    <Zoom label={before}>
+      <img src="/img/guides/before.png" width="360" height="98" alt={before} />
+    </Zoom>
   </figure>
   <figure>
     <figcaption>{ja ? '追加された Camera' : 'Camera appears under Avatar'}</figcaption>
-    <div>
-      <img
-        src="/img/guides/camera.png"
-        width="360"
-        height="98"
-        alt={ja ? 'Camera が Body と同じ深さに並んでいる状態' : 'Camera at the same indentation as Body'}
-      />
-    </div>
+    <Zoom label={after}>
+      <img src="/img/guides/camera.png" width="360" height="98" alt={after} />
+    </Zoom>
   </figure>
 </div>
 
@@ -37,8 +31,7 @@ const ja = Astro.locals.starlightRoute.lang === 'ja';
   figure {
     margin: 0;
   }
-  figure div {
-    position: relative;
+  figure :global(starlight-image-zoom-zoomable) {
     max-width: 360px;
     margin: 0;
   }
@@ -54,7 +47,7 @@ const ja = Astro.locals.starlightRoute.lang === 'ja';
     height: auto;
   }
   /* Mark the drop target and the new child without editing the captures. */
-  figure div::after {
+  figure :global(starlight-image-zoom-zoomable)::after {
     content: '';
     position: absolute;
     inset-inline-start: 12%;
@@ -65,7 +58,7 @@ const ja = Astro.locals.starlightRoute.lang === 'ja';
     border-radius: 4px;
     pointer-events: none;
   }
-  figure + figure div::after {
+  figure + figure :global(starlight-image-zoom-zoomable)::after {
     inset-inline-start: 19%;
     top: 63%;
   }

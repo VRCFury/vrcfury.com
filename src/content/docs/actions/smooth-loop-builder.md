@@ -11,4 +11,4 @@ Each state supplies a pose. If a state contains an animation clip, the loop uses
 
 For a five-second breath, set Breathe to 0 in A and 100 in B. The chest reaches full expansion after 2.5 seconds.
 
-[![Smooth Loop Builder in the Unity Inspector](/img/actions/smooth-loop-builder.png)](/img/actions/smooth-loop-builder.png)
+![Smooth Loop Builder in the Unity Inspector](/img/actions/smooth-loop-builder.png)

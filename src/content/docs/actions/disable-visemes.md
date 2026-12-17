@@ -9,4 +9,4 @@ Disable Visemes gives animations control of **Mouth & Jaw**. Lip sync and [Advan
 
 Add this beside a smile [clip](../animation-clip/) to keep the mouth in the same pose while you speak.
 
-[![Disable Visemes in the Unity Inspector](/img/actions/disable-visemes.png)](/img/actions/disable-visemes.png)
+![Disable Visemes in the Unity Inspector](/img/actions/disable-visemes.png)

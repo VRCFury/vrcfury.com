@@ -17,4 +17,4 @@ description: "シェーダーの値を名前で指定して変更します。"
 
 Unity の Standard シェーダーを使うランタンの `_Glossiness` を 1 にすると、表面に光沢が出ます。
 
-[![マテリアルプロパティ の設定例](/img/actions/ja-material-property.png)](/img/actions/ja-material-property.png)
+![マテリアルプロパティ の設定例](/img/actions/ja-material-property.png)

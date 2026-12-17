@@ -21,4 +21,4 @@ A wink can include [Disable Blinking](../../actions/disable-blinking/) to keep t
 2. Select the face renderer and set `Blink` to `100`. If the eyelids have separate shapes, add one action per eye.
 3. Watch a few blinks. In **Advanced**, adjust the transition time for speed and the hold time for how long the eyes stay shut.
 
-[![Blinking State closes the eyelids with Body’s Blink shape](/img/components/blink-controller.png)](/img/components/blink-controller.png)
+![Blinking State closes the eyelids with Body’s Blink shape](/img/components/blink-controller.png)

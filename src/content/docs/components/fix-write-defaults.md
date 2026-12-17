@@ -25,4 +25,4 @@ The mode on the avatar root applies across the avatar. **Auto** reports its choi
 2. Add Fix Write Defaults once to the avatar root. Leave **Fix Mode** on **Auto** and read the result below it.
 3. Try switching the jacket on and off again in Play Mode. Test other outfits that affect the same mesh too.
 
-[![Auto selects WD off for this avatar](/img/components/fix-write-defaults.png)](/img/components/fix-write-defaults.png)
+![Auto selects WD off for this avatar](/img/components/fix-write-defaults.png)

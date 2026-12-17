@@ -9,7 +9,7 @@ title: ソケットの設定
 3. オレンジ色の矢印が内側を向くように回転します。
 4. ゲーム内から切り替えるには[ソケット](../../components/sps-socket/)でメニューのトグルを有効にします。
 
-[![内側を向くオレンジ色の矢印](/img/sps/socket-gizmo.png)](/img/sps/socket-gizmo.png)
+![内側を向くオレンジ色の矢印](/img/sps/socket-gizmo.png)
 
 ## メニューでの切り替え {#menu-toggle}
 
@@ -37,7 +37,7 @@ title: ソケットの設定
 
 この例では、入口から `Exit` までの間でプラグが見えなくなります。**出口でプラグを収縮させる** がオフなので、`Exit` で再び現れます。
 
-[![入口の半径オフセットを 0.03 に制限し、ノード 2 まで収縮させて出口で開くガイドパス](/img/components/ja-sps-socket-nodes.png)](/img/components/ja-sps-socket-nodes.png)
+![入口の半径オフセットを 0.03 に制限し、ノード 2 まで収縮させて出口で開くガイドパス](/img/components/ja-sps-socket-nodes.png)
 
 アバターでは親の軸ごとにスケールが違っても使えます。ワールドではすべての親に正の均一なスケールが必要です。
 

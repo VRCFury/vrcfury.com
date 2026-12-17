@@ -35,7 +35,7 @@ description: "手の形に合わせて表情やアニメーションを切り替
 
 クリップの場合は握る強さで再生位置が決まります。両手のウェイトがある場合は強く握ったほうを使います。この設定では、遷移時間を指定しても 0.05 秒で切り替わります。
 
-[![右手を握る強さで Smile を調節し、Expressions/Smile で表情を固定する設定](/img/components/ja-gestures-weight.png)](/img/components/ja-gestures-weight.png)
+![右手を握る強さで Smile を調節し、Expressions/Smile で表情を固定する設定](/img/components/ja-gestures-weight.png)
 
 ## 設定例 {#examples}
 
@@ -45,6 +45,6 @@ description: "手の形に合わせて表情やアニメーションを切り替
 2. [ブレンドシェイプ](../../actions/blendshape/)を追加し、顔のレンダラーを指定します。**検索** で笑顔のシェイプを選びます。
 3. 値を `100` にします。控えめな笑顔にしたい場合は値を下げます。
 
-[![右手のピースで Body の Smile を 100 にする例](/img/components/ja-gestures.png)](/img/components/ja-gestures.png)
+![右手のピースで Body の Smile を 100 にする例](/img/components/ja-gestures.png)
 
 元の表情も同時に出る場合は[標準のハンドジェスチャーを削除](../remove-hand-gestures/)を、目を閉じた表情には[まばたきの無効化](../../actions/disable-blinking/)を使います。

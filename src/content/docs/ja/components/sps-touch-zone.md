@@ -21,4 +21,4 @@ SPS タッチゾーンは、触れられた強さを [OscGoesBrrr](../../sps/hap
 2. SPS タッチゾーンを追加し、**OGB に送信する ID** に `Shoulder` と入力します。
 3. スケールが 1 で幅 10 cm、全長 16 cm のカプセルなら、半径を `0.05`、高さを `0.16` にします。シーンビューで範囲を確認します。
 
-[![肩に合わせたカプセルと Shoulder の ID](/img/components/ja-sps-touch-zone.png)](/img/components/ja-sps-touch-zone.png)
+![肩に合わせたカプセルと Shoulder の ID](/img/components/ja-sps-touch-zone.png)

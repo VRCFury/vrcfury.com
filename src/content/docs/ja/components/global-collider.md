@@ -23,4 +23,4 @@ SDK で条件に合うコライダーを作れない場合や、すでに 4 つ�
 2. そこにグローバルコライダーを追加し、ルート Transform の上書き欄は空のままにします。
 3. 先端に合わせて大きさを調整します。スケールが 1 なら半径 `0.05` で幅 10 cm になります。この例では高さを `0.16` にしています。
 
-[![半径 0.05、高さ 0.16 の尻尾用コライダー](/img/components/ja-global-collider.png)](/img/components/ja-global-collider.png)
+![半径 0.05、高さ 0.16 の尻尾用コライダー](/img/components/ja-global-collider.png)

@@ -10,7 +10,7 @@ The [SPS Plug](../../components/sps-plug/) marks the base of the deforming mesh 
 
 Use **Post-Bake Actions** for a different resting pose in game.
 
-[![Plug gizmo with its base at the flat end and its rounded cap at the tip](/img/sps/plug-gizmo.png)](/img/sps/plug-gizmo.png)
+![Plug gizmo with its base at the flat end and its rounded cap at the tip](/img/sps/plug-gizmo.png)
 
 Existing DPS/TPS materials are supported: SPS imports their settings and disables their original deformation when applying SPS deformation. A normal, non-deforming shader is still preferred. See [upgrading legacy content](../upgrade/#if-you-still-use-dps-or-tps).
 

@@ -13,4 +13,4 @@ Each channel change adds several contacts.
 
 For a plug normally limited to a custom channel, use a toggle to switch to the public channel shown here.
 
-[![Change SPS Channels in the Unity Inspector](/img/actions/change-sps-channels.png)](/img/actions/change-sps-channels.png)
+![Change SPS Channels in the Unity Inspector](/img/actions/change-sps-channels.png)

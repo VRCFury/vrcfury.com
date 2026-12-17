@@ -19,4 +19,4 @@ SPS オプションは、共通の SPS メニュー、ソケットの自動選�
 
 アバターのルートに SPS オプションを1つ追加します。**SPS メニュー → パスの上書き** に `Props/SPS` と入力すると、表情メニューの **Props** に SPS が入ります。
 
-[![Props/SPS のパスと旧式機能、自動モードの設定](/img/components/ja-sps-options.png)](/img/components/ja-sps-options.png)
+![Props/SPS のパスと旧式機能、自動モードの設定](/img/components/ja-sps-options.png)

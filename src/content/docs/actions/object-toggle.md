@@ -11,4 +11,4 @@ Older setups may use **Flip State (Deprecated)**, which reverses the state of th
 
 With **Turn On** targeting Camera, the [camera toggle](../../components/toggle/#examples) shows the camera even if you left it hidden in the Hierarchy.
 
-[![Object Toggle in the Unity Inspector](/img/components/toggle.png)](/img/components/toggle.png)
+![Object Toggle in the Unity Inspector](/img/components/toggle.png)

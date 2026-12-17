@@ -12,7 +12,7 @@ description: 衣装のボーンをアバターにつなぎ、体型スライダ�
 3. 再帰的にリンクして子ボーンも対応させます。Chest から始まる衣装なら両方とも Chest にします。
 4. 再生モードで腕を動かし、袖が肘と手首についてくるか確認します。
 
-[![衣装とアバターの Hips をリンクする設定](/img/components/ja-armature-link.png)](/img/components/ja-armature-link.png)
+![衣装とアバターの Hips をリンクする設定](/img/components/ja-armature-link.png)
 
 ### 衣装が伸縮したり上下逆になったりする場合 {#warning-about-mis-matched-rigs}
 
@@ -26,7 +26,7 @@ description: 衣装のボーンをアバターにつなぎ、体型スライダ�
 2. リンクするメッシュにトレーナーの Skinned Mesh Renderer を指定します。他のパーツも同様に追加します。
 3. デバッグ情報で対応を確認します。素体が `Waist`、衣装が `Waist_Shirt` なら、詳細設定でこの2つを組にします。
 
-[![Body の Waist に連動するトレーナー](/img/components/ja-blendshape-link.png)](/img/components/ja-blendshape-link.png)
+![Body の Waist に連動するトレーナー](/img/components/ja-blendshape-link.png)
 
 ### まばたきと口の動き {#warning-about-visemes-and-blink-blendshapes}
 

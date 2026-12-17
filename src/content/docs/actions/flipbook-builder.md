@@ -15,4 +15,4 @@ On SDKs with adjustable bit widths, a two-bit unsigned slider has three synchron
 
 Put Smile on page 1 and Frown on page 2. For several clothing presets, follow the [outfit selector guide](../../guides/outfits/).
 
-[![Flipbook Builder in the Unity Inspector](/img/actions/flipbook-builder.png)](/img/actions/flipbook-builder.png)
+![Flipbook Builder in the Unity Inspector](/img/actions/flipbook-builder.png)

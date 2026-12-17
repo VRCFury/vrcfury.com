@@ -125,6 +125,131 @@
   border-radius: .4rem;
 }
 
+/* Search metadata helps rank results but isn't part of the article. */
+:is(#search, #starlight__search) .pagefind-ui__result-tags { display: none; }
+
+#starlight__search {
+  --sl-search-corners: .75rem;
+  --sl-search-result-spacing: .75rem;
+
+  .pagefind-ui__result-inner {
+    overflow: clip;
+    border-radius: var(--sl-search-corners);
+    background: var(--sl-color-black);
+  }
+
+  .pagefind-ui__result-inner > .pagefind-ui__result-excerpt {
+    padding: 0 1rem .875rem var(--sl-search-result-pad-inline-start);
+    margin-top: -.5rem;
+  }
+
+  .pagefind-ui__result-nested {
+    border-top: 1px solid var(--sl-color-gray-6);
+  }
+
+  .pagefind-ui__result-inner :is(.pagefind-ui__result-title, .pagefind-ui__result-nested) {
+    outline-offset: -1px;
+  }
+
+  .pagefind-ui__result-excerpt {
+    font-size: .875rem;
+    line-height: 1.55;
+    margin-top: .25rem;
+  }
+
+  mark {
+    color: var(--sl-color-accent-high);
+    background: var(--sl-color-accent-low);
+    border-radius: .2rem;
+  }
+}
+
+@media screen and (width < 50rem) {
+  #starlight__search:lang(ja) {
+    --sl-search-cancel-space: 6rem;
+  }
+
+  /* Keep Starlight's popover, keyboard handling and localized menu label. */
+  html[data-has-sidebar] {
+    --menu-width: 7rem;
+    --bottom-inset: env(safe-area-inset-bottom, 0px);
+    --bottom-bar: calc(3.25rem + var(--bottom-inset));
+    scroll-padding-block: calc(var(--sl-nav-height) + 1rem) var(--bottom-bar);
+
+    header.header { padding-inline-end: var(--sl-nav-pad-x); }
+    site-search button[data-open-modal] { width: 2.75rem; height: 2.75rem; }
+    .main-frame { padding-block: var(--sl-nav-height) var(--bottom-bar); }
+    main { min-height: calc(100dvh - var(--sl-nav-height) - var(--bottom-bar)); }
+    .sidebar-pane { inset-block-end: var(--bottom-bar); }
+
+    .sl-menu-button {
+      inset: auto 0 0 auto;
+      width: var(--menu-width);
+      height: var(--bottom-bar);
+      padding: 0 0 var(--bottom-inset);
+      border-radius: 0;
+      border-top: 1px solid var(--sl-color-gray-5);
+      background: var(--sl-color-bg-nav);
+      color: var(--sl-color-white);
+      box-shadow: none;
+      align-items: center;
+      justify-content: center;
+      gap: .375rem;
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+    }
+
+    .sl-menu-button .sr-only { all: unset; }
+    .sl-menu-button svg { width: 1.125rem; height: 1.125rem; }
+    .sl-menu-button:has(~ :popover-open) { color: var(--brand); }
+
+    /* Starlight makes the article and its contents button inert while browsing the sidebar. */
+    &:not([data-has-toc]) .sl-menu-button,
+    .sl-menu-button:has(~ :popover-open) {
+      width: 100%;
+    }
+
+    .sidebar-content .top-level :is(a, summary),
+    .dropdown .isMobile a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
+  mobile-starlight-toc nav {
+    inset-block: auto 0;
+    padding-bottom: var(--bottom-inset);
+  }
+
+  #starlight__mobile-toc {
+    display: flex;
+    flex-direction: column-reverse;
+
+    summary {
+      width: calc(100% - var(--menu-width));
+      height: calc(var(--bottom-bar) - var(--bottom-inset) - 1px);
+      border-bottom: none;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+      font-size: var(--sl-text-sm);
+      cursor: pointer;
+    }
+
+    .toggle {
+      padding: 0;
+      gap: .25rem;
+      background: none;
+      border: 0;
+      font-weight: 600;
+    }
+
+    .display-current { color: var(--sl-color-gray-2); }
+    &:not([open]) .caret { transform: rotate(-90deg); }
+    .dropdown { max-height: min(65dvh, 28rem); }
+    a[aria-current="true"] { background: var(--sl-color-accent-low); }
+  }
+}
+
 html[data-has-sidebar] main {
   :is(h1, h2, h3) {
     text-wrap: balance;
@@ -230,17 +355,33 @@ html[data-has-sidebar] main .sl-markdown-content {
     border-radius: 50%;
   }
 
-  a:has(> img) {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    cursor: zoom-in;
+  img[src="/img/sps/self-interact.png"] {
+    width: min(100%, 22rem);
   }
 
   img {
+    height: auto;
     border-radius: 0.6rem;
     box-shadow: 0 3px 14px #0002;
     border: 1px solid var(--sl-color-gray-5);
+  }
+}
+
+/* The lightbox stops at native resolution. Most Inspector captures are already
+   that size in the article, so allow a little extra zoom when there's room. */
+starlight-image-zoom-zoomable {
+  vertical-align: middle;
+}
+
+.starlight-image-zoom-opened img.starlight-image-zoom-image {
+  --image-width: calc(attr(width type(<number>)) * 1px);
+  --image-height: calc(attr(height type(<number>)) * 1px);
+  scale: max(1, min(1.5, 96dvw / var(--image-width), 96dvh / var(--image-height)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  img.starlight-image-zoom-image {
+    transition-property: transform, scale;
   }
 }
 
@@ -531,67 +672,37 @@ html[data-has-hero]:not(:has(.home-title)) {
     font-size: 1.25rem;
   }
 
-  .sl-steps a:has(img) {
-    display: block;
-    position: relative;
-    cursor: zoom-in;
-  }
-
   .sl-steps img {
+    height: auto;
     border-radius: 0.5rem;
     width: 100%;
   }
 
-  .sl-steps a[href$="vcc-add.png"] {
-    max-width: 30rem;
-  }
-
   /* Keep the highlights out of the full-size screenshots. */
-  .sl-steps a:has(img)::after {
-    content: "";
-    position: absolute;
-    border: 2px solid #ff971d;
-    border-radius: 0.4rem;
-  }
+  .sl-steps starlight-image-zoom-zoomable {
+    &::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      border: 2px solid #ff971d;
+      border-radius: 0.4rem;
+    }
 
-  .sl-steps a[href$="vcc-add.png"]::after {
-    inset: 86% 3% 4% 59%;
-  }
+    &:has(img[src$="vcc-add.png"]) {
+      max-width: 30rem;
+      &::after { inset: 86% 3% 4% 59%; }
+    }
 
-  .sl-steps a[href$="vcc-start.png"]::after {
-    inset: 59% 7% 14% 77.7%;
-  }
+    &:has(img[src$="vcc-start.png"])::after { inset: 59% 7% 14% 77.7%; }
+    &:has(img[src$="vcc-manage.png"])::after { inset: 63% 6.5% 13% 90%; }
+    &:has(img[src$="alcom-add.png"])::after { inset: 66% 2% 8% 77.5%; }
+    &:has(img[src$="alcom-start.png"])::after { inset: 65% 13.5% 8% 76.7%; }
+    &:has(img[src$="alcom-manage.png"])::after { inset: 62% 5.9% 10% 90%; }
+    &:has(img[src$="alcom-apply.png"])::after { inset: 73.5% 2% 6% 87.2%; }
 
-  .sl-steps a[href$="vcc-manage.png"]::after {
-    inset: 63% 6.5% 13% 90%;
-  }
-
-  .sl-steps a[href$="alcom-add.png"]::after {
-    inset: 66% 2% 8% 77.5%;
-  }
-
-  &:lang(ja) .sl-steps a[href$="alcom-add.png"]::after {
-    left: 74%;
-  }
-
-  .sl-steps a[href$="alcom-start.png"]::after {
-    inset: 65% 13.5% 8% 76.7%;
-  }
-
-  &:lang(ja) .sl-steps a[href$="alcom-start.png"]::after {
-    right: 16.7%;
-  }
-
-  .sl-steps a[href$="alcom-manage.png"]::after {
-    inset: 62% 5.9% 10% 90%;
-  }
-
-  .sl-steps a[href$="alcom-apply.png"]::after {
-    inset: 73.5% 2% 6% 87.2%;
-  }
-
-  &:lang(ja) .sl-steps a[href$="alcom-apply.png"]::after {
-    left: 88.8%;
+    &:lang(ja):has(img[src$="alcom-add.png"])::after { left: 74%; }
+    &:lang(ja):has(img[src$="alcom-start.png"])::after { right: 16.7%; }
+    &:lang(ja):has(img[src$="alcom-apply.png"])::after { left: 88.8%; }
   }
 }
 
