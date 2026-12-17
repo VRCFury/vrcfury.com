@@ -1,42 +1,39 @@
 ---
 title: Download and Install
-description: Install VRCFury in your Unity project using the VRChat Creator Companion.
+description: Install VRCFury in your Unity project with VRChat Creator Companion or ALCOM.
 template: splash
 hero:
   title: Install <span>VRCFury</span>
-  tagline: Add the VRCFury repository to VRChat Creator Companion or ALCOM once. Install the package separately for each Unity project.
-  actions:
-    - text: Add to Creator Companion / ALCOM
-      link: vcc://vpm/addRepo?url=https%3A%2F%2Fvcc.vrcfury.com
-      icon: external
-    - text: Get Creator Companion
-      link: https://vrchat.com/download/vcc
-      variant: secondary
-      icon: download
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import StartPaths from '../../components/StartPaths.astro';
+import InstallActions from '../../components/InstallActions.astro';
 
 <div class="install">
+
+<InstallActions />
 
 <details>
 <summary>Didn’t open? Add the repository manually</summary>
 
-In Creator Companion, go to **Settings → Packages → Add Repository**. In ALCOM, go to **Repositories → Add Repository**. Paste this URL and add **VRCFury Repo**.
+<p data-app="vcc">In VRChat Creator Companion, go to **Settings → Packages → Add Repository**. Paste this URL and add **VRCFury Repo**.</p>
+<p data-app="alcom">In ALCOM, go to **Resources → Repositories → Add Repository**. Paste this URL and add **VRCFury Repo**.</p>
 
 ```text
 https://vcc.vrcfury.com
 ```
 </details>
 
-<h2 id="how-to-install-vrcfury">Finish setup in Creator Companion</h2>
+<h2 id="how-to-install-vrcfury">Finish setup in <span data-app="vcc">Creator Companion</span><span data-app="alcom">ALCOM</span></h2>
+
+<div data-app="vcc">
 
 <Steps>
 
 1. **Confirm the repository**
 
-   Click **Add to Creator Companion / ALCOM** above. If your browser asks for permission to open Creator Companion, allow it. Check that the repository is **VRCFury Repo** by **VRCFury Developers**, then click **I Understand, Add Repository**.
+   Click **Add to Creator Companion** above. If your browser asks to open VRChat Creator Companion, allow it. Check that the repository is **VRCFury Repo** by **VRCFury Developers**, then click **I Understand, Add Repository**.
 
    [![Creator Companion’s Add Repository dialog with the confirmation button at the bottom right](/img/vcc-add.png)](/img/vcc-add.png)
 
@@ -57,6 +54,37 @@ https://vcc.vrcfury.com
    You can also update VRCFury here.
 
 </Steps>
+</div>
+
+<div data-app="alcom">
+<Steps>
+
+1. **Confirm the repository**
+
+   Click **Add to ALCOM** above and allow your browser to open ALCOM. Check that the name is **VRCFury Repo** and the URL is `https://vcc.vrcfury.com`, then click **Add Repository**.
+
+   [![ALCOM shows the VRCFury repository URL and the Add Repository button](/img/alcom-add.png)](/img/alcom-add.png)
+
+   If you’ve already added the repository, check that it’s enabled under **Resources → Repositories**.
+
+2. **Choose your Unity project**
+
+   Save your work and close the project in Unity. In ALCOM, open **Projects** and click **Manage** next to your avatar project.
+
+   [![Manage beside Open Unity in the My Avatar project row](/img/alcom-start.png)](/img/alcom-start.png)
+
+3. **Install the package**
+
+   Search for **VRCFury** and click the **+** on the right.
+
+   [![The plus button on the VRCFury row in Manage Packages](/img/alcom-manage.png)](/img/alcom-manage.png)
+
+   Review the changes and click **Apply**. Once the installation finishes, click **Open Unity**.
+
+   [![ALCOM’s Apply Changes dialog lists VRCFury for installation](/img/alcom-apply.png)](/img/alcom-apply.png)
+
+</Steps>
+</div>
 
 ## After installation
 
@@ -68,15 +96,19 @@ https://vcc.vrcfury.com
 <details>
 <summary>I added the repository, but VRCFury isn’t installed</summary>
 
-Adding the repository puts VRCFury in the package list. To install it, open **Manage Project** in Creator Companion and click the **+** next to **VRCFury**.
+Adding the repository puts VRCFury in the package list. You still need to install it in each Unity project.
+
+<p data-app="vcc">Open **Manage Project** in Creator Companion and click the **+** next to **VRCFury**.</p>
+<p data-app="alcom">In ALCOM, click **Manage** next to your project, click the **+** next to **VRCFury**, then click **Apply**.</p>
 
 </details>
 <details>
 <summary>VRCFury isn’t in the package list</summary>
 
-In **Creator Companion**, open **Manage Project → Selected Repos** and make sure **VRCFury Repo** is checked. In **ALCOM**, check that **VRCFury Repo** is enabled under **Repositories**.
+<p data-app="vcc">In Creator Companion, open **Manage Project → Selected Repos** and make sure **VRCFury Repo** is checked.</p>
+<p data-app="alcom">In ALCOM, make sure **VRCFury Repo** is enabled under **Resources → Repositories**. Open **Manage** for your project and check that **Package Filters** includes VRCFury Repo.</p>
 
-If the repository is missing, [add it to Creator Companion or ALCOM](#_top), then search for `VRCFury` again.
+If the repository is missing, [add it](#_top), then search for `VRCFury` again.
 
 </details>
 <details>
@@ -91,7 +123,7 @@ If the menu is missing, open **Window → General → Console** and [check for s
 <details data-pagefind-ignore>
 <summary>Install VRCFury without Creator Companion or ALCOM <span>Unsupported</span></summary>
 
-**We no longer support or recommend the standalone installer.** Use [VRChat Creator Companion](#how-to-install-vrcfury) whenever possible.
+**We no longer support or recommend the standalone installer.** Use [Creator Companion or ALCOM](#_top) whenever possible.
 
 If you can’t use either app, download the [VRCFury Installer](https://vrcfury.com/installer) and import it into your Unity project. To check for updates, go to **Tools → VRCFury → Update VRCFury** in Unity.
 

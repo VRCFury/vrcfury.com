@@ -1,10 +1,12 @@
 :root {
+  --brand: #ff971d;
   --sl-color-accent-low: #492c08;
   --sl-color-accent: #bb6800;
   --sl-color-accent-high: #ffb64d;
 }
 
 :root[data-theme='light'] {
+  --brand: #b94d00;
   --sl-color-accent-low: #fff0dd;
   --sl-color-accent: #a94900;
   --sl-color-accent-high: #8a3900;
@@ -17,6 +19,77 @@
 
 .site-title img {
   height: calc(var(--sl-nav-height) - 1px);
+}
+
+:is(starlight-lang-select, starlight-theme-select, .install-actions) select:open + svg {
+  transform: rotate(180deg);
+}
+
+@supports (appearance: base-select) {
+  :is(starlight-lang-select, starlight-theme-select, .install-actions) {
+    select, select::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    select::picker(select) {
+      min-width: anchor-size(width);
+      width: max-content;
+      margin-block: .375rem;
+      padding: .25rem;
+      background: var(--sl-color-bg-nav);
+      color: var(--sl-color-white);
+      border: 1px solid var(--sl-color-gray-5);
+      border-radius: .75rem;
+      box-shadow: 0 8px 30px #0003;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Animate the gap so the picker slides away from the control in either direction. */
+      select::picker(select) {
+        transition:
+          opacity 80ms ease-in,
+          margin-block 80ms ease-in,
+          display 80ms allow-discrete,
+          overlay 80ms allow-discrete;
+      }
+
+      select:not(:open)::picker(select) {
+        pointer-events: none;
+        opacity: 0;
+        margin-block: 3px;
+      }
+
+      select:open::picker(select) {
+        transition-duration: 120ms;
+        transition-timing-function: ease-out;
+
+        @starting-style {
+          opacity: 0;
+          margin-block: 3px;
+        }
+      }
+    }
+
+    option {
+      padding: .5rem .75rem;
+      border-radius: .5rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    option:checked {
+      color: var(--brand);
+    }
+
+    option:hover, option:focus-visible {
+      background: var(--sl-color-gray-5);
+      outline: none;
+    }
+  }
 }
 
 .sl-markdown-content del {
@@ -151,12 +224,7 @@ html[data-has-sidebar] main .sl-markdown-content {
 /* Size the hero before the rest of the HTML arrives. Looking for the cards
    farther down the page briefly shows Starlight's left-aligned layout. */
 html[data-has-hero] {
-  --brand: #ff971d;
   --sl-color-text-accent: var(--brand);
-
-  &[data-theme='light'] {
-    --brand: #b94d00;
-  }
 
   .hero {
     display: block;
@@ -195,30 +263,31 @@ html[data-has-hero] {
     text-wrap: balance;
   }
 
-  .hero .actions {
+  :is(.hero, .install-actions) .actions {
     justify-content: center;
     gap: 0.75rem;
   }
 
-  .hero .sl-link-button {
+  :is(.hero, .install-actions) .sl-link-button {
+    margin: 0;
     border-radius: 0.6rem;
     font-weight: 650;
     font-size: 1rem;
     padding: 0.9rem 1.25rem;
   }
 
-  .hero .primary {
+  :is(.hero, .install-actions) .primary {
     color: #1b1005;
     background: #ff971d;
     border-color: transparent;
     flex-direction: row-reverse;
   }
 
-  .hero .primary:hover {
+  :is(.hero, .install-actions) .primary:hover {
     background: #ffb150;
   }
 
-  .hero .secondary {
+  :is(.hero, .install-actions) .secondary {
     border-color: var(--sl-color-gray-4);
   }
 
@@ -245,7 +314,7 @@ html[data-has-hero] {
   }
 
   .sl-link-card:is(:hover, :focus-within),
-  .hero .secondary:hover {
+  :is(.hero, .install-actions) .secondary:hover {
     border-color: var(--brand);
   }
 
@@ -254,6 +323,9 @@ html[data-has-hero] {
     .right-group starlight-lang-select select {
       width: 3.5rem;
       padding-inline: 1.75rem;
+      /* Only the language icon and caret fit in the narrow header. */
+      white-space: nowrap;
+      color: transparent;
     }
   }
 
@@ -267,12 +339,12 @@ html[data-has-hero] {
       display: none;
     }
 
-    .hero .sl-link-button {
+    :is(.hero, .install-actions) .sl-link-button {
       width: min(100%, 17rem);
       justify-content: center;
     }
 
-    &:not(:has(.home-title)) .hero .sl-link-button {
+    .install-actions .sl-link-button {
       width: min(100%, 23rem);
       text-align: center;
     }
@@ -293,8 +365,9 @@ html[data-has-hero]:not(:has(.home-title)) {
     word-break: keep-all;
   }
 
-  .hero .tagline {
-    max-width: 43rem;
+  .install:has(option[value="alcom"]:checked) [data-app="vcc"],
+  .install:not(:has(option[value="alcom"]:checked)) [data-app="alcom"] {
+    display: none;
   }
 
   .install, .getting-started {
@@ -350,11 +423,12 @@ html[data-has-hero]:not(:has(.home-title)) {
     margin: 0;
   }
 
-  .install > details:first-child > summary {
+  .install > details:first-of-type > summary {
     text-align: center;
+    text-wrap: balance;
   }
 
-  .install > details:first-child {
+  .install > details:first-of-type {
     border: 0;
     padding: 0;
     background: transparent;
@@ -449,7 +523,7 @@ html[data-has-hero]:not(:has(.home-title)) {
     max-width: 30rem;
   }
 
-  /* Outline the VCC controls without baking highlights into the screenshots. */
+  /* Keep the highlights out of the full-size screenshots. */
   .sl-steps a:has(img)::after {
     content: "";
     position: absolute;
@@ -468,6 +542,34 @@ html[data-has-hero]:not(:has(.home-title)) {
   .sl-steps a[href$="vcc-manage.png"]::after {
     inset: 63% 6.5% 13% 90%;
   }
+
+  .sl-steps a[href$="alcom-add.png"]::after {
+    inset: 66% 2% 8% 77.5%;
+  }
+
+  &:lang(ja) .sl-steps a[href$="alcom-add.png"]::after {
+    left: 74%;
+  }
+
+  .sl-steps a[href$="alcom-start.png"]::after {
+    inset: 65% 13.5% 8% 76.7%;
+  }
+
+  &:lang(ja) .sl-steps a[href$="alcom-start.png"]::after {
+    right: 16.7%;
+  }
+
+  .sl-steps a[href$="alcom-manage.png"]::after {
+    inset: 62% 5.9% 10% 90%;
+  }
+
+  .sl-steps a[href$="alcom-apply.png"]::after {
+    inset: 73.5% 2% 6% 87.2%;
+  }
+
+  &:lang(ja) .sl-steps a[href$="alcom-apply.png"]::after {
+    left: 88.8%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -483,7 +585,8 @@ html[data-has-hero]:not(:has(.home-title)) {
     transition: border-color 150ms, background-color 150ms, color 150ms;
   }
 
-  #starlight__mobile-toc .caret {
+  #starlight__mobile-toc .caret,
+  :is(starlight-lang-select, starlight-theme-select, .install-actions) select + svg {
     transition: transform 180ms ease;
   }
 

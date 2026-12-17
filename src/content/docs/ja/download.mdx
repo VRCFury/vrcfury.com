@@ -1,43 +1,40 @@
 ---
 title: ダウンロードとインストール
-description: VRChat Creator Companionを使ってUnityプロジェクトにVRCFuryを導入する方法
+description: VRChat Creator Companion または ALCOM を使って Unity プロジェクトに VRCFury をインストールする方法。
 template: splash
 hero:
   title: <span>VRCFury</span>をインストール
-  tagline: 初回はVRChat Creator CompanionまたはALCOMにVRCFuryのリポジトリを追加します。パッケージはUnityプロジェクトごとにインストールします。
-  actions:
-    - text: Creator Companion / ALCOM に追加
-      link: vcc://vpm/addRepo?url=https%3A%2F%2Fvcc.vrcfury.com
-      icon: external
-    - text: Creator Companionをダウンロード
-      link: https://vrchat.com/download/vcc
-      variant: secondary
-      icon: download
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import StartPaths from '../../../components/StartPaths.astro';
+import InstallActions from '../../../components/InstallActions.astro';
 
 <div class="install">
+
+<InstallActions />
   <span id="方法3-openupm"></span>
 
 <details>
 <summary>アプリが開かない場合は、手動でリポジトリを追加できます</summary>
 
-Creator Companionでは **Settings → Packages → Add Repository**、ALCOMでは **VPMリポジトリ → VPMリポジトリを追加** を開きます。以下のURLを貼り付け、**VRCFury Repo** と表示されることを確認して追加します。
+<p data-app="vcc">VRChat Creator Companion の **Settings → Packages → Add Repository** を開き、以下の URL を貼り付けて **VRCFury Repo** を追加します。</p>
+<p data-app="alcom">ALCOM の **パッケージ&テンプレート → VPMリポジトリ → VPMリポジトリを追加** を開き、以下の URL を貼り付けて **VRCFury Repo** を追加します。</p>
 
 ```text
 https://vcc.vrcfury.com
 ```
 </details>
 
-<h2 id="how-to-install-vrcfury">Creator Companionでの設定手順</h2>
+<h2 id="how-to-install-vrcfury"><span data-app="vcc">Creator Companion</span><span data-app="alcom">ALCOM</span> での設定手順</h2>
+
+<div data-app="vcc">
 
 <Steps>
 
 1. **リポジトリを確認する**
 
-   上の **Creator Companion / ALCOM に追加** をクリックします。ブラウザーに確認画面が表示されたら、Creator Companionを開くことを許可します。名前が **VRCFury Repo**、作成者が **VRCFury Developers** であることを確認し、**I Understand, Add Repository** をクリックします。
+   上の **Creator Companion に追加** をクリックします。ブラウザーに確認画面が表示されたら、VRChat Creator Companion を開くことを許可します。名前が **VRCFury Repo**、作成者が **VRCFury Developers** であることを確認し、**I Understand, Add Repository** をクリックします。
 
    [![Creator Companionのリポジトリ追加画面。右下に確認ボタンがあります。](/img/vcc-add.png)](/img/vcc-add.png)
 
@@ -58,6 +55,37 @@ https://vcc.vrcfury.com
    アップデートも同じ画面から行えます。
 
 </Steps>
+</div>
+
+<div data-app="alcom">
+<Steps>
+
+1. **リポジトリを確認する**
+
+   上の **ALCOM に追加** をクリックし、ブラウザーで ALCOM を開くことを許可します。リポジトリ名が **VRCFury Repo**、URL が `https://vcc.vrcfury.com` であることを確認し、**VPMリポジトリを追加** をクリックします。
+
+   [![VRCFury Repo の URL と「VPMリポジトリを追加」ボタン](/img/ja-alcom-add.png)](/img/ja-alcom-add.png)
+
+   すでに追加してある場合は、**パッケージ&テンプレート → VPMリポジトリ** で有効になっているか確認してください。
+
+2. **Unity プロジェクトを選ぶ**
+
+   Unity で作業を保存してプロジェクトを閉じます。ALCOM の **プロジェクト** 一覧で、アバターが入っているプロジェクトの **管理** をクリックします。
+
+   [![プロジェクト一覧で My Avatar の「Unityを開く」の隣にある「管理」ボタン](/img/ja-alcom-start.png)](/img/ja-alcom-start.png)
+
+3. **パッケージをインストールする**
+
+   **VRCFury** を検索し、右側の **+** をクリックします。
+
+   [![パッケージ管理で VRCFury の行の右側にあるプラスボタン](/img/ja-alcom-manage.png)](/img/ja-alcom-manage.png)
+
+   変更内容を確認して **適用** をクリックします。インストールが終わったら **Unityを開く** をクリックします。
+
+   [![「変更を適用」画面に表示された VRCFury と右下の「適用」ボタン](/img/ja-alcom-apply.png)](/img/ja-alcom-apply.png)
+
+</Steps>
+</div>
 
 ## インストールが終わったら
 
@@ -69,13 +97,17 @@ https://vcc.vrcfury.com
 <details>
 <summary>リポジトリを追加したのにインストールされていない</summary>
 
-リポジトリを追加すると、パッケージ一覧にVRCFuryが表示されます。インストールはプロジェクトごとに必要です。Creator Companionで対象のプロジェクトの **Manage Project** を開き、**VRCFury** の右にある **+** をクリックしてください。
+リポジトリを追加すると、パッケージ一覧に VRCFury が表示されます。インストールはプロジェクトごとに必要です。
+
+<p data-app="vcc">Creator Companion で対象のプロジェクトの **Manage Project** を開き、**VRCFury** の右にある **+** をクリックしてください。</p>
+<p data-app="alcom">ALCOM で対象のプロジェクトの **管理** を開き、**VRCFury** の右にある **+** をクリックしてから **適用** をクリックしてください。</p>
 
 </details>
 <details>
 <summary>パッケージ一覧にVRCFuryが表示されない</summary>
 
-**Creator Companion** では **Manage Project → Selected Repos** を開き、**VRCFury Repo** にチェックが入っているか確認してください。**ALCOM** では **VPMリポジトリ** で **VRCFury Repo** が有効になっているか確認してください。
+<p data-app="vcc">Creator Companion の **Manage Project → Selected Repos** で **VRCFury Repo** にチェックが入っているか確認してください。</p>
+<p data-app="alcom">ALCOM の **パッケージ&テンプレート → VPMリポジトリ** で **VRCFury Repo** が有効になっているか確認してください。プロジェクトの **管理** を開き、**パッケージフィルター** でも VRCFury Repo にチェックが入っているか確認します。</p>
 
 一覧にない場合は、[リポジトリを追加](#_top)してから、もう一度 `VRCFury` を検索してください。
 
@@ -92,7 +124,7 @@ VRCFuryをインストールしたプロジェクトを開いているか確認�
 <details data-pagefind-ignore>
 <summary id="方法2-vrcfury-installer">Creator CompanionやALCOMを使わずにインストールする <span>サポート対象外</span></summary>
 
-**単体インストーラーはサポート対象外であり、推奨していません。** できる限り[VRChat Creator Companion](#how-to-install-vrcfury)をお使いください。
+**単体インストーラーはサポート対象外であり、推奨していません。** できる限り [Creator Companion または ALCOM](#_top) をお使いください。
 
 どちらも使えない場合は、[VRCFury Installer](https://vrcfury.com/installer)をダウンロードしてUnityプロジェクトにインポートします。更新はUnityの **Tools → VRCFury → Update VRCFury** から確認できます。
 

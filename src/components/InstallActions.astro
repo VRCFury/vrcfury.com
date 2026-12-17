@@ -1,0 +1,118 @@
+---
+import { Icon, LinkButton } from '@astrojs/starlight/components';
+
+const ja = Astro.locals.starlightRoute.lang === 'ja';
+const apps = [
+  { id: 'vcc', name: 'Creator Companion', download: 'https://vrchat.com/download/vcc' },
+  { id: 'alcom', name: 'ALCOM', download: 'https://vrc-get.anatawa12.com/alcom/' },
+];
+---
+
+<div class="install-actions not-content" data-pagefind-ignore>
+  <label>
+    {!ja && 'using'}
+    {apps.map(app => <span data-app={app.id} aria-hidden="true">{app.name}</span>)}
+    {ja && 'を使用'}
+    <select id="install-app" aria-label={ja ? '使用するアプリ' : 'Package manager'}>
+      {apps.map(app => <option value={app.id}>{app.name}</option>)}
+    </select>
+    <Icon name="down-caret" size="1.25em" />
+  </label>
+  {apps.map(app => (
+    <div class="actions" data-app={app.id}>
+      <LinkButton href={`${app.id}://vpm/addRepo?url=https%3A%2F%2Fvcc.vrcfury.com`} icon="external">
+        {ja ? `${app.name} に追加` : `Add to ${app.name}`}
+      </LinkButton>
+      <LinkButton href={app.download} variant="secondary" icon="download">
+        {ja ? `${app.name} を入手` : `Get ${app.name}`}
+      </LinkButton>
+    </div>
+  ))}
+</div>
+
+<script is:inline>
+  (() => {
+    const picker = document.getElementById('install-app');
+    const app = new URLSearchParams(location.search).get('app');
+    if (app === 'alcom' || app === 'vcc') {
+      picker.value = app;
+    } else {
+      try {
+        if (localStorage.getItem('installApp') === 'alcom') picker.value = 'alcom';
+      } catch {}
+    }
+    picker.addEventListener('change', () => {
+      const url = new URL(location.href);
+      url.searchParams.set('app', picker.value);
+      history.replaceState(history.state, '', url);
+      try {
+        localStorage.setItem('installApp', picker.value);
+      } catch {}
+    });
+  })();
+</script>
+
+<style>
+  .install-actions {
+    text-align: center;
+    margin-top: -0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    gap: .35rem;
+    padding: .4rem .65rem .4rem 1rem;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 2rem;
+    color: var(--sl-color-gray-2);
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: border-color .15s;
+  }
+
+  label span {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  /* Give the native picker the whole pill, including the caption and arrow. */
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  label:hover, label:focus-within {
+    border-color: var(--brand);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  label :global(svg) {
+    pointer-events: none;
+  }
+
+  select::picker(select) {
+    position-area: block-end;
+    justify-self: anchor-center;
+    position-try-fallbacks: flip-block;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+</style>
