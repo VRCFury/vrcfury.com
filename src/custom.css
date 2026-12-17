@@ -130,6 +130,17 @@
   border-radius: .4rem;
 }
 
+.sidebar-content .top-level a[href^="https://"]::after {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: .35em;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M9 15 19 5m-4 0h4v4'/></svg>") center / contain no-repeat;
+}
+
 /* Search metadata helps rank results but isn't part of the article. */
 :is(#search, #starlight__search) .pagefind-ui__result-tags { display: none; }
 
