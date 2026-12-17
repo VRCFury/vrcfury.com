@@ -72,7 +72,7 @@ export default defineConfig({
     starlight({
       title: 'VRCFury',
       plugins: [starlightImageZoom({ showCaptions: false })],
-      favicon: '/img/vrcfury-icon.svg',
+      favicon: '/img/vrcfury-favicon.svg',
       logo: {
         src: './static/img/vrcfury-banner.svg',
         replacesTitle: true,

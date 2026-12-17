@@ -17,11 +17,25 @@
   margin-inline-start: calc(-1 * var(--sl-nav-pad-x));
 }
 
-.site-title img {
+.site-title {
   height: calc(var(--sl-nav-height) - 1px);
+  max-width: 100%;
+  overflow: clip;
   /* Start at SVG y=0. The white C starts at 70.2 and the orange F ends at 488. */
   --crop-height: 558.2;
   aspect-ratio: 2048 / var(--crop-height);
+}
+
+/* Render at twice the display size so Chrome smooths the angled lettering
+   when it scales the image layer down. */
+.site-title img {
+  flex: none;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  transform: scale(.5);
+  transform-origin: left center;
+  will-change: transform;
   object-fit: cover;
   object-position: left calc(100% * 50 / (787 - var(--crop-height)));
 }

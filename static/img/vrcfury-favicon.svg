@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>VRCFury</title>
+  <rect width="64" height="64" rx="10"/>
+  <path fill="#363636" d="M0 37 64 27V54A10 10 0 0 1 54 64H10A10 10 0 0 1 0 54Z"/>
+  <path fill="#fff" d="M3 14 17 11 23 26 35 7 60 3 41 15 18 44Z"/>
+  <path fill="#ff8a00" d="M35 27 61 16 56 28 40 33 36 39 53 35 48 45 32 48 17 61Z"/>
+</svg>
