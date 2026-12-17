@@ -27,6 +27,26 @@ Disabling Legacy Mode in the menu does not remove the cost of including compatib
 * SPS3 plugs targeting SPS2 sockets use the non-offset position rather than respecting SPS2 radius offset.
 * Legacy deformation compatibility does not guarantee legacy depth animations or haptics. Older DPS content may need upgrading to supply those features.
 
+## Shadows and screen effects
+
+An SPS3 plug can bend correctly while its shadow or a screen effect still shows the original shape. What matters is whether the plug detects the socket through **SPS3 contacts** or **DPS lights alone**. Turning on `Legacy Mode` alone doesn't cause this.
+
+| Follows the bend? | SPS3 | DPS |
+| --- | --- | --- |
+| Visible mesh | Yes | Yes |
+| Depth testing | Yes | Yes |
+| Cast shadows | Yes | No |
+| Camera depth | Yes | No |
+| Depth normals | No | No |
+| Motion vectors | No | No |
+
+Unity's `ShadowCaster` pass can't read DPS lights. Without contact data, it draws the original shape into both shadow maps and `_CameraDepthTexture`. This affects shadows from directional, spot, and point lights. It can also leave a second outline in depth-based effects such as depth of field or soft particles.
+
+Two limitations apply to **both socket types**.
+
+* Effects that read `_CameraDepthNormalsTexture`, including some forms of ambient occlusion, can pick up the original shape.
+* `_CameraMotionVectorsTexture` misses the bend itself and tracks the original shape when the whole plug moves. This can leave trails with motion blur or temporal anti-aliasing.
+
 ## Auto Mode
 
 Auto Mode enables a socket when it touches a nearby plug and turns it off after the plug moves away. It accepts your own plugs as well as other players' plugs.
