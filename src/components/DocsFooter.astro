@@ -22,6 +22,11 @@ const links = await Promise.all(matches.map(async guide => {
   </nav>
 )}
 <Footer />
+<p data-pagefind-ignore>
+  {lang === 'ja' ? 'Senky より愛を込めて ' : 'Made with '}
+  <span class="heart" role="img" aria-label={lang === 'ja' ? 'ハート' : 'love'}>♥</span>
+  {lang !== 'ja' && ' by Senky'}
+</p>
 
 <style>
   nav {
@@ -43,4 +48,19 @@ const links = await Promise.all(matches.map(async guide => {
     text-decoration: none;
   }
   a:hover { text-decoration: underline; }
+  p {
+    margin-top: auto;
+    padding-top: 2rem;
+    text-align: center;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-gray-2);
+  }
+  .heart {
+    color: #60a5fa;
+    font-size: 1.15em;
+    line-height: 1;
+  }
+  :global([data-theme='light']) .heart {
+    color: #2563eb;
+  }
 </style>

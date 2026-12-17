@@ -13,7 +13,7 @@ const apps = [
     {!ja && 'using'}
     {apps.map(app => <span data-app={app.id} aria-hidden="true">{app.name}</span>)}
     {ja && 'を使用'}
-    <select id="install-app" aria-label={ja ? '使用するアプリ' : 'Package manager'}>
+    <select id="install-app" autocomplete="off" aria-label={ja ? '使用するアプリ' : 'Package manager'}>
       {apps.map(app => <option value={app.id}>{app.name}</option>)}
     </select>
     <Icon name="down-caret" size="1.25em" />
@@ -29,28 +29,6 @@ const apps = [
     </div>
   ))}
 </div>
-
-<script is:inline>
-  (() => {
-    const picker = document.getElementById('install-app');
-    const app = new URLSearchParams(location.search).get('app');
-    if (app === 'alcom' || app === 'vcc') {
-      picker.value = app;
-    } else {
-      try {
-        if (localStorage.getItem('installApp') === 'alcom') picker.value = 'alcom';
-      } catch {}
-    }
-    picker.addEventListener('change', () => {
-      const url = new URL(location.href);
-      url.searchParams.set('app', picker.value);
-      history.replaceState(history.state, '', url);
-      try {
-        localStorage.setItem('installApp', picker.value);
-      } catch {}
-    });
-  })();
-</script>
 
 <style>
   .install-actions {
