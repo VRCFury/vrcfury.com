@@ -8,5 +8,3 @@ blockExoticSubdeps: true
 # Starlight 0.43.2 supplies the Markdown peer for MDX 8.2, which requires 0.5.
 overrides:
   '@astrojs/starlight@0.43.2>@astrojs/markdown-satteri': ^0.5.0
-allowBuilds:
-  sharp: false
