@@ -47,7 +47,8 @@ const apps = [
 <style>
   .install-actions {
     text-align: center;
-    margin-top: -0.875rem;
+    /* Bring the app choice up under the hero title across both content panels. */
+    margin-top: -2.5rem;
     margin-bottom: 1.5rem;
   }
 
@@ -56,23 +57,22 @@ const apps = [
     align-items: center;
     position: relative;
     gap: .35rem;
-    padding: .4rem .65rem .4rem 1rem;
-    background: var(--sl-color-bg-nav);
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 2rem;
+    padding: .5rem;
+    border-radius: .375rem;
     color: var(--sl-color-gray-2);
-    font-size: 1rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     line-height: 1.5;
     cursor: pointer;
-    transition: border-color .15s;
   }
 
   label span {
     color: var(--sl-color-white);
     font-weight: 600;
+    text-decoration: underline var(--brand);
+    text-underline-offset: .22em;
   }
 
-  /* Give the native picker the whole pill, including the caption and arrow. */
+  /* Give the native picker the whole line, including the caption and arrow. */
   select {
     position: absolute;
     inset: 0;
@@ -83,8 +83,8 @@ const apps = [
     cursor: pointer;
   }
 
-  label:hover, label:focus-within {
-    border-color: var(--brand);
+  label:is(:hover, :focus-within) span {
+    color: var(--brand);
   }
 
   label:has(:focus-visible) {
@@ -93,6 +93,7 @@ const apps = [
   }
 
   label :global(svg) {
+    color: var(--brand);
     pointer-events: none;
   }
 
