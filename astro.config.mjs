@@ -93,6 +93,7 @@ export default defineConfig({
         ranking,
       },
       components: {
+        SiteTitle: './src/components/DocsSiteTitle.astro',
         Hero: './src/components/DocsHero.astro',
         PageTitle: './src/components/PageTitle.astro',
         Search: './src/components/DocsSearch.astro',

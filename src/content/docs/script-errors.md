@@ -26,6 +26,10 @@ Reopen the project and let Unity finish compiling. If a downloaded prefab still 
 
 A crash or interrupted package update can leave Unity’s script cache out of date.
 
+**Restart Unity first.** VRCFury’s automatic repair may only need a restart to take effect.
+
+If scripts are still missing after the restart, rebuild the cache.
+
 1. Close Unity and back up the project.
 2. In the project folder, delete **only the Library folder**. Leave Assets, Packages and ProjectSettings in place.
 3. Reopen the project. Unity rebuilds the cache by importing the assets again, which can take a while.
